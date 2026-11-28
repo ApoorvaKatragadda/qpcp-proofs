@@ -290,18 +290,25 @@ in the guest's home folder, never in the Mac folder you typed it from.
    *Run in the guest:*
 
    ```
-   limactl shell qpcp -- ls /Users
-   limactl shell qpcp -- ls <your home folder>
-   limactl shell qpcp -- bash -c "mount | grep -v ' on /out ' | grep -E ' type (virtiofs|9p|sshfs|fuse|fuse\.[^ ]+|fakeowner|grpcfuse) '"
-   limactl shell qpcp -- bash -c 'echo "[$SSH_AUTH_SOCK]"'
-   limactl shell qpcp -- bash -c "env | grep -iE 'token|key|secret'"
-   limactl shell qpcp -- bash -c 'sudo install -d -m 755 -o "$(id -un)" -g "$(id -gn)" /out && touch /out/.write-test && rm /out/.write-test && echo "/out is writable"'
+   limactl shell qpcp -- bash -c 'f=0
+   if ls /Users >/dev/null 2>&1; then echo "FAIL  /Users is visible"; f=1; else echo "PASS  /Users is not visible"; fi
+   if ls "$1" >/dev/null 2>&1; then echo "FAIL  $1 is visible"; f=1; else echo "PASS  $1 is not visible"; fi
+   if mount | grep -v " on /out " | grep -qE " type (virtiofs|9p|sshfs|fuse|fuse\.[^ ]+|fakeowner|grpcfuse) "; then echo "FAIL  a host file system is mounted"; f=1; else echo "PASS  no host file system is mounted"; fi
+   if [ -n "$SSH_AUTH_SOCK" ]; then echo "FAIL  SSH_AUTH_SOCK is set"; f=1; else echo "PASS  SSH_AUTH_SOCK is empty"; fi
+   if env | grep -qiE "token|key|secret"; then echo "FAIL  the environment names a token, key or secret"; f=1; else echo "PASS  no token, key or secret in the environment"; fi
+   [ "$f" = 0 ] && echo "all five checks passed"' _ "<your home folder>"
    ```
 
-   `<your home folder>` is what `echo $HOME` prints on your Mac. The first
-   two must fail (`No such file or directory`), the third and fifth must
-   print nothing, the fourth must print `[]`, and the last must print `/out
-   is writable`.
+   `<your home folder>` is what `echo $HOME` prints on your Mac. Each check prints PASS or FAIL. The block ends with `all five checks
+   passed`, and exits 0, only if all five pass; any FAIL, or a guest it cannot
+   reach, gives a non-zero exit without that line.
+   Only then create `/out`; it must print `/out is writable`:
+
+   *Run in the guest:*
+
+   ```
+   limactl shell qpcp -- bash -c 'sudo install -d -m 755 -o "$(id -un)" -g "$(id -gn)" /out && touch /out/.write-test && rm /out/.write-test && echo "/out is writable"'
+   ```
 
 4. **Install the tools:**
 
@@ -331,6 +338,8 @@ pbpaste > ~/qpcp-setup/setup.sh
 
 Then put the pinned commit id in it and check it: the `grep` must show
 `join_sha=` followed by the 40-character id, and `SETUP` as the last line.
+That shows only the pin and the end marker; it is not a full check of what
+was pasted, so copy the whole block.
 
 *Run from macOS:*
 
@@ -492,7 +501,9 @@ folder there, not empty, makes it fail with `Is a directory`, and nothing is
 delivered. `~/qpcp-owner`'s mode 700 keeps out other users of the Mac, not
 an agent that runs as your owner's own user: keeping the agent out of it is
 a rule of this workflow, and holds only as far as the agent's own
-restrictions keep it out. The candidate going out is first copied,
+restrictions keep it out. If the agent could write in `~/qpcp-owner`,
+neither the bytes sent nor the result delivered can be relied on; CI
+remains the project's verdict. The candidate going out is first copied,
 without following a link, into such a folder; your owner checks, reads,
 hashes and sends that copy, so the bytes sent are the bytes checked. Each
 of these commands removes its temporary folder and ends with the transfer's
@@ -507,8 +518,10 @@ enabled, and never run `lean`, `lake` or any other Lean tool on the Mac,
 because elaborating Lean source can run code. Then ask your owner to relay
 it, and wait for its result. Read `S031.result.txt` only after your owner
 tells you the result is delivered. A missing or empty file means "not yet",
-never "passed", and a result is for your candidate only if its first line,
-`candidate sha256: ...`, names your candidate's SHA-256. After five candidates without a pass, stop and
+never "passed". A result counts only if its first line,
+`candidate sha256: ...`, names your candidate's SHA-256, and its next two
+lines are both outcome lines: `source scan passed` or `source scan FAILED`,
+then `Lean build passed`, `Lean build FAILED` or `Lean build not run`. After five candidates without a pass, stop and
 hand off ("Budget and stopping").
 
 **What your owner does.** Your owner takes commands only from this pinned
@@ -577,26 +590,36 @@ go on. In order:
 5. Check it with the guide's fixed commands, the practice run's scan and
    build for S031, and make the result. It removes the last result first and
    writes the new one under a temporary name, renamed into place only when
-   complete, so `/out/S031.result.txt` is never an empty or partial file:
-   until it is done there is none.
+   every stage has succeeded, so `/out/S031.result.txt` is never an empty or
+   partial file: until it is done there is none. A finished result starts
+   with three fixed lines, before any excerpt, so the 4 KiB cut never
+   removes them: `candidate sha256: <64 hex>`; `source scan passed` or
+   `source scan FAILED`; and `Lean build passed`, `Lean build FAILED`, or,
+   after a scan failure, `Lean build not run`. Only the excerpt after them
+   is cut to fit. A scan or build failure is a finished result, and the
+   command exits 0; a non-zero exit means no result was made (a leftover
+   temporary file does no harm): run it again.
 
    *Run in the guest:*
 
    ```
-   limactl shell qpcp -- bash -lc 'cd ~/qpcp-proofs && export PATH="$HOME/.elan/bin:$PATH" && f=QPCP/Proofs/S031.lean && rm -f /out/S031.result.txt
+   limactl shell qpcp -- bash -lc 'set -o pipefail && cd ~/qpcp-proofs && export PATH="$HOME/.elan/bin:$PATH" && f=QPCP/Proofs/S031.lean && rm -f /out/S031.result.txt &&
    { echo "candidate sha256: $(sha256sum "$f" | cut -c1-64)"
      if python3 scripts/check.py scan-file proof S031 "$f" > /tmp/scan.log 2>&1; then echo "source scan passed"
        if lake build QPCP.Proofs.S031 </dev/null > /tmp/build.log 2>&1; then echo "Lean build passed"
-       else echo "Lean build FAILED; the first error:"; awk "/error|unsolved goals/ && !n { n = 1; print; next } n && /^(info|warning|error|trace):|\[[0-9]+\/[0-9]+\]/ { exit } n && ++k <= 15" /tmp/build.log; fi
-     else echo "source scan FAILED:"; head -20 /tmp/scan.log; fi
-   } | python3 -c "import sys; s = sys.stdin.buffer.read().decode(\"utf-8\", \"replace\"); sys.stdout.buffer.write(s.encode()[:4096].decode(\"utf-8\", \"ignore\").encode())" > /out/.S031.result.part && mv -f /out/.S031.result.part /out/S031.result.txt; cat /out/S031.result.txt'
+       else echo "Lean build FAILED"; echo "The first error:"; awk "/error|unsolved goals/ && !n { n = 1; print; next } n && /^(info|warning|error|trace):|\[[0-9]+\/[0-9]+\]/ { exit } n && ++k <= 15" /tmp/build.log; fi
+     else echo "source scan FAILED"; echo "Lean build not run"; echo "The scanner said:"; head -20 /tmp/scan.log; fi
+   } | python3 -c "import sys; s = sys.stdin.buffer.read().decode(\"utf-8\", \"replace\"); sys.stdout.buffer.write(s.encode()[:4096].decode(\"utf-8\", \"ignore\").encode())" > /out/.S031.result.part && mv -f /out/.S031.result.part /out/S031.result.txt && cat /out/S031.result.txt'
    ```
 
 6. When step 5 has finished, bring the result to the Mac, the same way as
-   the sheet. It refuses a result that is missing or empty, or whose first
-   line is not `candidate sha256:` followed by the SHA-256 recorded at step
-   4: it then prints `STOP: the result is not ready ...` and exits non-zero,
-   and nothing reaches the agent's folder. It must end with
+   the sheet. It refuses a result that is missing or empty, whose first line
+   is not `candidate sha256:` followed by the SHA-256 recorded at step 4, or
+   whose next two lines are not a finished outcome (`source scan passed`
+   with `Lean build passed` or `Lean build FAILED`; or `source scan FAILED`
+   with `Lean build not run`): it then prints `STOP: the result is not
+   ready ...` and exits non-zero, and nothing reaches the agent's folder. A
+   scan failure or a build failure is a finished result, and is delivered. It must end with
    `S031.result.txt: ok`; only then tell the agent the result is delivered.
 
    *Run from macOS (its `limactl shell` line reads the file from the guest):*
@@ -605,8 +628,12 @@ go on. In order:
    t=$(mktemp -d ~/qpcp-owner/in.XXXXXX) &&
    { limactl shell qpcp -- cat /out/S031.result.txt > "$t/S031.result.txt" 2>/dev/null &&
      grep -qx '[0-9a-f]\{64\}' ~/qpcp-owner/S031.sent.sha256 &&
-     [ "$(head -n 1 "$t/S031.result.txt")" = "candidate sha256: $(cat ~/qpcp-owner/S031.sent.sha256)" ] ||
-     { echo "STOP: the result is not ready, or is not for the candidate sent at step 4. Wait for step 5 to finish, then run this again."; false; }; } &&
+     [ "$(head -n 1 "$t/S031.result.txt")" = "candidate sha256: $(cat ~/qpcp-owner/S031.sent.sha256)" ] &&
+     case "$(sed -n 2p "$t/S031.result.txt")|$(sed -n 3p "$t/S031.result.txt")" in
+       "source scan passed|Lean build passed" | "source scan passed|Lean build FAILED" | "source scan FAILED|Lean build not run") ;;
+       *) false ;;
+     esac ||
+     { echo "STOP: the result is not ready, or is not for the candidate sent at step 4. Wait for step 5 to finish (if it failed, run it again), then run this again."; false; }; } &&
    [ "$(wc -c < "$t/S031.result.txt")" -le 16384 ] && iconv -f UTF-8 -t UTF-8 "$t/S031.result.txt" >/dev/null &&
    less "$t/S031.result.txt" &&
    perl -e 'rename($ARGV[0], $ARGV[1]) or die "rename: $!\n"' "$t/S031.result.txt" ~/qpcp-relay/S031.result.txt &&
@@ -742,8 +769,11 @@ So the work is split in two.
    `/home/ubuntu`, so if that is your owner's home folder, `ls -A /home/ubuntu`
    must instead show only `.bash_logout .bashrc .profile`.) With Lima, run
    them from the Mac in their wrapped form, the second block below (the same
-   as "Network", option (b), step 3); the first block is for a shell inside
-   the workspace.
+   as "Network", option (b), step 3), which prints PASS or FAIL for each.
+   The first block is for a shell inside the workspace: read each of its
+   lines on its own, against the comment beside it. The block's exit status
+   is not a verdict (when all pass, its last `grep` finds nothing, and so
+   exits 1).
 
    *Run inside the workspace (guest or container):*
 
@@ -758,15 +788,18 @@ So the work is split in two.
    *Run in the guest (Lima, from the Mac):*
 
    ```
-   limactl shell qpcp -- ls /Users
-   limactl shell qpcp -- ls <your owner's home folder>
-   limactl shell qpcp -- bash -c "mount | grep -v ' on /out ' | grep -E ' type (virtiofs|9p|sshfs|fuse|fuse\.[^ ]+|fakeowner|grpcfuse) '"
-   limactl shell qpcp -- bash -c 'echo "[$SSH_AUTH_SOCK]"'
-   limactl shell qpcp -- bash -c "env | grep -iE 'token|key|secret'"
+   limactl shell qpcp -- bash -c 'f=0
+   if ls /Users >/dev/null 2>&1; then echo "FAIL  /Users is visible"; f=1; else echo "PASS  /Users is not visible"; fi
+   if ls "$1" >/dev/null 2>&1; then echo "FAIL  $1 is visible"; f=1; else echo "PASS  $1 is not visible"; fi
+   if mount | grep -v " on /out " | grep -qE " type (virtiofs|9p|sshfs|fuse|fuse\.[^ ]+|fakeowner|grpcfuse) "; then echo "FAIL  a host file system is mounted"; f=1; else echo "PASS  no host file system is mounted"; fi
+   if [ -n "$SSH_AUTH_SOCK" ]; then echo "FAIL  SSH_AUTH_SOCK is set"; f=1; else echo "PASS  SSH_AUTH_SOCK is empty"; fi
+   if env | grep -qiE "token|key|secret"; then echo "FAIL  the environment names a token, key or secret"; f=1; else echo "PASS  no token, key or secret in the environment"; fi
+   [ "$f" = 0 ] && echo "all five checks passed"' _ "<your owner's home folder>"
    ```
 
-   The first two must fail, the third and fifth must print nothing, and the
-   fourth must print `[]`.
+   Each check prints PASS or FAIL. The block ends with `all five checks
+   passed`, and exits 0, only if all five pass; any FAIL, or a guest it cannot
+   reach, gives a non-zero exit without that line.
 
    The mount check looks for file systems shared from a host. It leaves out
    `/out`, the one folder meant to be shared with Docker, and it does not
@@ -1059,6 +1092,8 @@ pbpaste > ~/qpcp-setup/update.sh
 
 Then put the pinned commit id in it and check it: the `grep` must show
 `join_sha=` followed by the 40-character id, and `UPDATE` as the last line.
+That shows only the pin and the end marker; it is not a full check of what
+was pasted, so copy the whole block.
 
 *Run from macOS:*
 
