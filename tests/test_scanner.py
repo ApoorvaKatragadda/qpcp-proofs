@@ -11,8 +11,9 @@ output is safe to print in a CI log.
 Then, on a throwaway clone with this checkout's scripts (#114): a merged
 lemma whose program has since closed still passes the record scan
 (`scan-all`), with the proofs and refutations around it; admission still
-refuses a new lemma for a closed program; and a merged lemma whose program
-is no longer in programs.json at all is refused.
+refuses a new lemma for a closed program, also on a maintainer's pull
+request (`scan-all <base>`, as check.yml runs it, #175); and a merged lemma
+whose program is no longer in programs.json at all is refused.
 """
 
 import json
@@ -108,7 +109,28 @@ def record_scan_cases():
         code, out = scan("scan", base)
         report("admission (scan, as CI runs it), closed program: a new lemma is refused",
                code == 1 and "not an open program" in out, out)
+        # The maintainer's path (#175): check.yml runs `scan-all <base>` over the whole tree of a
+        # maintainer's pull request. A lemma new on it (absent from the base) gets the admission
+        # rules, so a program closed THEN a new lemma added is refused.
+        code, out = scan("scan-all", base)
+        report("maintainer path (scan-all <base>), program closed then a new lemma added: refused",
+               code == 1 and "not an open program" in out, out)
+        code, out = scan("scan-all")
+        report("the same tree with no base (verify-main's merged record): the closed program is not re-checked",
+               code == 0 and out.startswith("ACCEPTED"), out)
+        head = subprocess.run([*GIT, "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        code, out = scan("scan-all", head)
+        report("maintainer path, a lemma the base already has: the closed program is not re-checked",
+               code == 0 and out.startswith("ACCEPTED"), out)
+        code, out = scan("scan-all", "0" * 40)
+        report("maintainer path with a base that cannot be read: a fault, never a relaxed scan",
+               code == 2 and "cannot read the base" in out, out)
         run("reset", "-q", "--hard", base)
+
+        # Merged lemma, program closed afterwards, on the maintainer path: still accepted.
+        code, out = scan("scan-all", base)
+        report("maintainer path, lemma merged THEN its program closed (no new lemma): accepted",
+               code == 0 and "lemma" in out, out)
 
         # A merged lemma whose program is gone from programs.json is still refused.
         programs(lambda d: [p for p in d if p["id"] != "foundations"])
@@ -116,6 +138,11 @@ def record_scan_cases():
         code, out = scan("scan-all")
         report("record scan, program removed from programs.json: refused",
                code == 1 and "is not a program in programs.json" in out, out)
+    # check.yml's maintainer branch passes its trusted base to scan-all.
+    wf = (ROOT / ".github" / "workflows" / "check.yml").read_text()
+    good = 'python3 scripts/check.py scan-all "$BASE_SHA"' in wf and "\n            python3 scripts/check.py scan-all\n" not in wf
+    fails += not good
+    print(f"  {'ok  ' if good else 'FAIL'}  check.yml runs scan-all with the pull request's base on maintainer pull requests")
     return fails
 
 
