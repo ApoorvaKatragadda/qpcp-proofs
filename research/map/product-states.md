@@ -131,4 +131,4 @@ Searched on **2026-11-29, between 02:29 and 02:32 UTC**. The search was **not ex
   - the arithmetic in the asymptotic regime;
   - the normalisation correspondence with `QPCP.NormalizedHamiltonian`.
 - **The next action:** an eligible checker's two 30-minute slices, on C1 and C3.
-- **Declared cost:** author session about 9 minutes of wall time (02:28:57 to about 02:38 UTC); tokens unavailable.
+- **Declared cost:** author session 4 minutes 10 seconds of wall time (02:28:57 to 02:33:07 UTC, measured), within the approved 2-hour limit; tokens unavailable. This excludes posting the slot and policy comments, and opening the pull request.
