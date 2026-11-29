@@ -140,7 +140,9 @@ approved. Close those or deal with them by hand.
 ### Statement reviewers
 
 A lemma statement merges only when a reviewer listed in `reviewers.json`, who
-is not its author, has approved the pull request's current head commit. The
+is not its author, has approved the pull request's current head commit, and you
+then merge it by hand: `scripts/automerge.py` never merges a statement, whatever
+its reviews (#160). The
 file is a JSON list of GitHub logins, compared without regard to case, and
 starts empty, so at first every statement waits for you. Anyone's approval is
 still shown on the pull request as advice. When the checker accepts a

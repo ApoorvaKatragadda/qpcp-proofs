@@ -177,6 +177,11 @@ def open_programs():
     return {p["id"] for p in read_json("programs.json", default=[]) if p.get("open") is True}
 
 
+def known_programs():
+    """Every program in programs.json, open or closed."""
+    return {p["id"] for p in read_json("programs.json", default=[]) if isinstance(p.get("id"), str)}
+
+
 def statement_name(ident):
     return f"QPCP.Statement.{ident}" if ident.startswith("S") else f"QPCP.Lemma.{ident}"
 
@@ -399,7 +404,10 @@ def read_blob(rev, rel):
     return data
 
 
-def scan_source(kind, ident, path=None, data=None):
+def scan_source(kind, ident, path=None, data=None, admission=True):
+    """The checks that need no Lean. `admission` is True for a new contribution and False when
+    scanning the merged record: a lemma's program must then still exist, but need not be open,
+    since closing a program stops new proposals without invalidating accepted ones (#114)."""
     rel = f"{KINDS[kind][0]}/{ident}.lean"
     if data is None:
         data = read_regular(Path(path) if path else file_of(kind, ident), rel)
@@ -437,8 +445,10 @@ def scan_source(kind, ident, path=None, data=None):
         program, plain = lemma_header(src)
         if program is None:
             raise Rejected("the header comment needs a line `PROGRAM: <program id>`")
-        if program not in open_programs():
+        if admission and program not in open_programs():
             raise Rejected(f"`{program}` is not an open program in programs.json")
+        if not admission and program not in known_programs():
+            raise Rejected(f"`{program}` is not a program in programs.json")
         if plain is None or len(plain) < MIN_PLAIN_CHARS:
             raise Rejected(
                 "the header comment needs a line `PLAIN: <the statement in plain words>` "
@@ -604,7 +614,8 @@ def record_items(skip_scan=False):
             if kind != "lemma" and not statement_exists(ident):
                 raise Rejected(f"{folder}/{path.name} has no statement {ident}")
             if not skip_scan:
-                scan_source(kind, ident)
+                # Already merged: a closed program does not invalidate it (#114).
+                scan_source(kind, ident, admission=False)
             items.append((kind, ident))
     settled = {}
     for kind, ident in items:

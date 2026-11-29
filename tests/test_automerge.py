@@ -9,7 +9,6 @@ No network: a fake API answers the issue lookups.
 import importlib.util
 import json
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -79,49 +78,74 @@ CASES = [
     ("modified, not added", pr("QPCP/Proofs/S030.lean", change="MODIFIED"), [], "skip", "not added"),
     ("draft", pr("QPCP/Proofs/S030.lean", draft=True), [], "skip", "draft"),
     ("not a contribution path", pr("scripts/check.py"), [], "skip", "not a contribution file"),
-    ("lemma with no approval", pr("QPCP/Lemmas/L70.lean"), ["carol"], "skip", "no approving statement review"),
-    ("lemma approved only by an unlisted user", pr("QPCP/Lemmas/L70.lean", reviews=[("mallory", HEAD)]),
-     ["carol"], "skip", "advisory"),
-    ("lemma approved by an unlisted user, empty reviewers.json", pr("QPCP/Lemmas/L70.lean", reviews=[("carol", HEAD)]),
-     [], "skip", "advisory"),
+    # A statement is never merged automatically (#160), whatever its reviews and
+    # whoever is listed as a statement reviewer.
+    ("lemma with no approval", pr("QPCP/Lemmas/L70.lean"), ["carol"], "skip", "never automatically"),
     ("lemma approved by a listed reviewer", pr("QPCP/Lemmas/L70.lean", reviews=[("carol", HEAD)]),
-     ["carol"], "lemma", ""),
-    ("listed reviewer, login case differs", pr("QPCP/Lemmas/L70.lean", reviews=[("Carol", HEAD)]),
-     ["cAROL"], "lemma", ""),
-    ("listed reviewer approved an older commit", pr("QPCP/Lemmas/L70.lean", reviews=[("carol", "b" * 40)]),
-     ["carol"], "skip", "no approving statement review"),
-    ("author is listed and approves own lemma", pr("QPCP/Lemmas/L70.lean", reviews=[("alice", HEAD)]),
-     ["alice"], "skip", "no approving statement review"),
-    ("author approves own lemma under other case", pr("QPCP/Lemmas/L70.lean", reviews=[("ALICE", HEAD)]),
-     ["alice"], "skip", "no approving statement review"),
-    ("bot approval does not count", pr("QPCP/Lemmas/L70.lean", reviews=[("github-actions[bot]", HEAD)]),
-     ["github-actions[bot]"], "skip", "no approving statement review"),
-    ("lemma for someone else's proposal", pr("QPCP/Lemmas/L71.lean", reviews=[("carol", HEAD)]),
-     ["carol"], "skip", "opened by someone else"),
+     ["carol"], "skip", "never automatically"),
+    ("lemma approved by two listed reviewers", pr("QPCP/Lemmas/L70.lean", reviews=[("carol", HEAD), ("dave", HEAD)]),
+     ["carol", "dave"], "skip", "never automatically"),
+    ("lemma approved by an unlisted user", pr("QPCP/Lemmas/L70.lean", reviews=[("mallory", HEAD)]),
+     ["carol"], "skip", "never automatically"),
+    ("lemma for someone else's proposal, approved", pr("QPCP/Lemmas/L71.lean", reviews=[("carol", HEAD)]),
+     ["carol"], "skip", "never automatically"),
 ]
+
+
+class WriteApi(FakeApi):
+    """Records every write; a statement must be refused before any."""
+    def __init__(self, issues):
+        super().__init__(issues)
+        self.writes = []
+
+    def write(self, method, path, body=None):
+        self.writes.append((method, path))
+
+
+def decide(p, allowed):
+    """automerge.decide, with `allowed` as the listed statement reviewers. Since #160 the
+    script reads no reviewer list at all; on the code before it, the list is supplied here,
+    so that a listed reviewer's approval is the strongest case the old code would merge."""
+    if hasattr(am, "trusted_reviewers"):
+        return am.decide(p, API, {}, {a.lower() for a in allowed})
+    return am.decide(p, API, {})
 
 
 def main():
     fails = 0
     for desc, p, allowed, want, text in CASES:
-        action, detail = am.decide(p, API, {}, {a.lower() for a in allowed})
+        action, detail = decide(p, allowed)
         detail_s = detail if isinstance(detail, str) else json.dumps(detail)
         good = action == want and text in detail_s
         fails += not good
         print(f"  {'ok  ' if good else 'FAIL'}  {desc}: {action} ({detail_s[:90]})")
 
-    with tempfile.TemporaryDirectory() as d:
-        for content, want in [("[]", set()), ('["Carol", " dave ", 3, ""]', {"carol", "dave"}),
-                              ("not json", set()), ('{"carol": true}', set())]:
-            Path(d, "reviewers.json").write_text(content)
-            got = am.trusted_reviewers(Path(d))
-            good = got == want
-            fails += not good
-            print(f"  {'ok  ' if good else 'FAIL'}  reviewers.json {content!r} -> {sorted(got)}")
-        Path(d, "reviewers.json").unlink()
-        good = am.trusted_reviewers(Path(d)) == set()
-        fails += not good
-        print(f"  {'ok  ' if good else 'FAIL'}  missing reviewers.json trusts nobody")
+    # No path merges a statement: across every shape of lemma pull request (authors,
+    # reviews, files, checks), decide only ever skips it.
+    shapes = []
+    for number, author in ((70, "alice"), (71, "bob"), (70, "carol")):
+        for reviews in ((), (("carol", HEAD),), (("carol", HEAD), ("alice", HEAD)), (("dave", "b" * 40),)):
+            for check in ("SUCCESS", "FAILURE"):
+                shapes.append(pr(f"QPCP/Lemmas/L{number}.lean", author=author, reviews=reviews, check=check))
+    kinds = {decide(p, ["carol", "dave", "alice"])[0] for p in shapes}
+    good = kinds == {"skip"}
+    fails += not good
+    print(f"  {'ok  ' if good else 'FAIL'}  no lemma pull request of {len(shapes)} shapes is merged: {sorted(kinds)}")
+
+    # And the merge step itself refuses a statement, before any write.
+    api = WriteApi(ISSUES)
+    try:
+        am.apply(pr("QPCP/Lemmas/L70.lean"), "lemma",
+                 {"ident": "L70", "issue": 70, "author": "alice", "reviewers": ["carol"], "title": "Proposal: x"}, api)
+        refused = False
+    except ValueError:
+        refused = True
+    good = refused and api.writes == []
+    fails += not good
+    print(f"  {'ok  ' if good else 'FAIL'}  apply() refuses a statement with no write: refused={refused}, writes={api.writes}")
+    good = "lemma" not in getattr(am, "MERGEABLE", ("lemma",)) and set(getattr(am, "MERGEABLE", ())) == {"proof", "refutation"}
+    fails += not good
+    print(f"  {'ok  ' if good else 'FAIL'}  the only mergeable kinds are proof and refutation: {getattr(am, 'MERGEABLE', None)}")
     print(f"failed {fails}")
     return 1 if fails else 0
 
