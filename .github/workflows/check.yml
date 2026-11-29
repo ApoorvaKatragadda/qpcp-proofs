@@ -85,7 +85,9 @@ jobs:
           set -euo pipefail
           if [ "$PR_AUTHOR" = "$REPO_OWNER" ]; then
             echo "Maintainer pull request: re-checking the whole record, every contribution sandboxed."
-            python3 scripts/check.py scan-all
+            # With the base: a lemma new on this pull request gets the admission rules,
+            # an open program included, even from the maintainer (#114, #175).
+            python3 scripts/check.py scan-all "$BASE_SHA"
             python3 -I scripts/sandbox_verify.py record
             exit 0
           fi

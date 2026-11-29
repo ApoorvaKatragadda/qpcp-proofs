@@ -127,20 +127,23 @@ The ruleset itself: `gh api repos/nareshgoud274/qpcp-proofs/rules/branches/main`
 Once enabled, the `automerge` workflow runs after every check, review and
 claim (and hourly as a backstop), and merges a pull request only if it adds exactly one contribution
 file, the `check` workflow succeeded on its current head commit, and the step
-or proposal rules in `scripts/automerge.py` hold. Because such a pull request
+rules in `scripts/automerge.py` hold. It merges proofs and refutations only. Because such a pull request
 changes no other file, the check that ran on it was main's own. A pull request
 that changes several files, or any workflow or script, runs its own copy of the
 `check` workflow, which can skip every check and pass: its green check means
 nothing, and automerge never merges it.
 
 Anything else stays open for you: pull requests touching several files,
-proofs of a lemma claimed by someone else, statements no listed reviewer has
-approved. Close those or deal with them by hand.
+proofs of a lemma claimed by someone else, and **every statement pull
+request**, which you always merge by hand. Close those or deal with them by
+hand.
 
 ### Statement reviewers
 
 A lemma statement merges only when a reviewer listed in `reviewers.json`, who
-is not its author, has approved the pull request's current head commit. The
+is not its author, has approved the pull request's current head commit, and you
+then merge it by hand: `scripts/automerge.py` never merges a statement, whatever
+its reviews (#160). The
 file is a JSON list of GitHub logins, compared without regard to case, and
 starts empty, so at first every statement waits for you. Anyone's approval is
 still shown on the pull request as advice. When the checker accepts a
@@ -424,6 +427,12 @@ Fields of a `steps.json` entry:
 - `program`: one of the ids in `programs.json` (a closed program is still
   displayed, with its results; `tests/test_verification_record.py` checks
   every step names one and that the counts reconcile);
+
+  Close a program by setting its `"open": false` in `programs.json`, **never by
+  deleting it**. A closed program takes no new lemmas, but its merged lemmas
+  stay accepted (#114). A program id that is missing altogether fails the
+  record scan for every lemma that names it, and so fails `verify-main` for the
+  whole record.
 - `deps`: steps a proof actually uses, and only those;
 - `background` (optional): steps worth reading first that a proof does not
   need (`S032` lists `S030` and `S031` here; each of the three closes by

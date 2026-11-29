@@ -19,9 +19,16 @@ Modes:
                              follow in scripts/contribution_check.sh.
   check.py scan-file <kind> <id> <path>
                              Tests: run the source scanner on any file.
-  check.py scan-all          CI: the Lean-free checks on every contribution in
+  check.py scan-all [<base-ref>]
+                             CI: the Lean-free checks on every contribution in
                              the tree. Lean checks follow in
-                             scripts/sandbox_verify.py record.
+                             scripts/sandbox_verify.py record. With a base (a
+                             pull request's trusted base), a lemma file that
+                             the base does not have is new and gets the full
+                             admission rules, an open program included;
+                             lemmas the base already has, and every lemma
+                             when no base is given (verify-main's record),
+                             need only a program that still exists (#114).
   check.py pr <base-ref>     Local only: scan, then build and check the
                              contribution WITHOUT a sandbox.
   check.py all               Local only: re-check every contribution by
@@ -175,6 +182,11 @@ def retired_ids():
 
 def open_programs():
     return {p["id"] for p in read_json("programs.json", default=[]) if p.get("open") is True}
+
+
+def known_programs():
+    """Every program in programs.json, open or closed."""
+    return {p["id"] for p in read_json("programs.json", default=[]) if isinstance(p.get("id"), str)}
 
 
 def statement_name(ident):
@@ -399,7 +411,10 @@ def read_blob(rev, rel):
     return data
 
 
-def scan_source(kind, ident, path=None, data=None):
+def scan_source(kind, ident, path=None, data=None, admission=True):
+    """The checks that need no Lean. `admission` is True for a new contribution and False when
+    scanning the merged record: a lemma's program must then still exist, but need not be open,
+    since closing a program stops new proposals without invalidating accepted ones (#114)."""
     rel = f"{KINDS[kind][0]}/{ident}.lean"
     if data is None:
         data = read_regular(Path(path) if path else file_of(kind, ident), rel)
@@ -437,8 +452,10 @@ def scan_source(kind, ident, path=None, data=None):
         program, plain = lemma_header(src)
         if program is None:
             raise Rejected("the header comment needs a line `PROGRAM: <program id>`")
-        if program not in open_programs():
+        if admission and program not in open_programs():
             raise Rejected(f"`{program}` is not an open program in programs.json")
+        if not admission and program not in known_programs():
+            raise Rejected(f"`{program}` is not a program in programs.json")
         if plain is None or len(plain) < MIN_PLAIN_CHARS:
             raise Rejected(
                 "the header comment needs a line `PLAIN: <the statement in plain words>` "
@@ -588,8 +605,21 @@ def mode_pr(base):
     return [f"{kind} {ident}"]
 
 
-def record_items(skip_scan=False):
-    """Every contribution in the tree, after every check that runs no Lean."""
+def in_tree(ref, path):
+    """True if <ref> has <path>. A ref that cannot be read is a fault, never "absent"."""
+    if run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"]).returncode != 0:
+        raise Fault(f"cannot read the base {ref}")
+    return run(["git", "cat-file", "-e", f"{ref}:{path}"]).returncode == 0
+
+
+def record_items(skip_scan=False, base=None):
+    """Every contribution in the tree, after every check that runs no Lean.
+
+    `base` is a pull request's trusted base. A lemma the base does not have is new on
+    this pull request, whoever opened it, and is scanned under the admission rules. A
+    lemma the base has, or any lemma when there is no base (the merged record), is
+    scanned without the open-program rule: closing a program stops new proposals
+    without invalidating accepted ones (#114)."""
     items = []
     # Every committed entry under the contribution folders must be a regular file.
     for name, entry in tree_entries("HEAD", *(f for f, _, _ in KINDS.values())).items():
@@ -604,7 +634,8 @@ def record_items(skip_scan=False):
             if kind != "lemma" and not statement_exists(ident):
                 raise Rejected(f"{folder}/{path.name} has no statement {ident}")
             if not skip_scan:
-                scan_source(kind, ident)
+                new = kind == "lemma" and base is not None and not in_tree(base, f"{folder}/{path.name}")
+                scan_source(kind, ident, admission=new)
             items.append((kind, ident))
     settled = {}
     for kind, ident in items:
@@ -616,9 +647,9 @@ def record_items(skip_scan=False):
     return items
 
 
-def mode_scan_all():
+def mode_scan_all(base=None):
     """CI: the Lean-free checks on the whole record (scripts/sandbox_verify.py follows)."""
-    return [f"{kind} {ident} (scan only)" for kind, ident in record_items()]
+    return [f"{kind} {ident} (scan only)" for kind, ident in record_items(base=base)]
 
 
 def mode_all():
@@ -651,8 +682,8 @@ def main(argv):
             done = mode_scan(argv[2])
         elif len(argv) == 5 and argv[1] == "scan-file":
             done = mode_scan_file(argv[2], argv[3], argv[4])
-        elif len(argv) == 2 and argv[1] == "scan-all":
-            done = mode_scan_all()
+        elif len(argv) in (2, 3) and argv[1] == "scan-all":
+            done = mode_scan_all(argv[2] if len(argv) == 3 else None)
         elif len(argv) == 2 and argv[1] == "all":
             done = mode_all()
         else:
