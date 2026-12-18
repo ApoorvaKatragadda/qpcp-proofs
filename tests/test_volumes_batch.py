@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""The draft archive batch: Volumes XVII–XLIX (without XLII) and a companion note, on docs/volumes-batch.html.
+"""The draft archive batch: Volumes XVII–XLIX and a companion note, on docs/volumes-batch.html.
+
+The first decision published 34 files bound by MANIFEST; Volume XLII was added later, as one file, by a second
+decision under the archive overlap policy amendment, bound by the supplemental record SUPPLEMENT. CURRENT is the
+page's inventory: MANIFEST with XLII in volume order. The first decision's manifest is never rewritten.
 
 One table-driven suite. MANIFEST below binds each file name to its SHA-256, size, page count and label; the public
 manifest docs/volumes/batch-xvii-xlix-manifest.json, the tracked PDFs and the page rows must all agree with it.
@@ -8,12 +12,15 @@ manifest docs/volumes/batch-xvii-xlix-manifest.json, the tracked PDFs and the pa
      file and of the Git index blob), each a PDF and marked binary. The tracked PDFs under docs/volumes/ are exactly
      the eight older volumes and these files; the only other tracked PDF is docs/spec/promise.pdf.
   2. Both Volume XLIII files are present as two entries with different names and hashes, each with its own row.
-  3. Exclusions: Volume XLII is not tracked, listed or linked, and the page says in one sentence that it is not
-     included; no working directory or research controller path is tracked; the sentence saying that Volume XLI is
+  3. Exclusions and the later addition: Volume XLII is tracked and listed once, bound only by the supplemental
+     record (not the first manifest); the present-tense sentence that it is not included is gone and the later-addition
+     sentence is present once; no working directory or research controller path is tracked; the sentence saying that Volume XLI is
      not included is absent. Volume XLI is the approved edited copy, identified by its pinned hash; its text layer
      shows the assigned name qpcp_continuation_40-1.pdf exactly once (read from its inflated content streams).
-  4. The public manifest equals MANIFEST, names its base commit, and the page shows that file's SHA-256.
-  5. Rows: one row per file, in manifest order, whose link, SHA-256, size and page count are the manifest's.
+  4. The public manifest equals MANIFEST, names its base commit and keeps its pinned SHA-256 (the first decision's
+     binding); the supplemental record equals SUPPLEMENT, names that SHA-256, the second decision and the policy, and
+     the page shows the SHA-256 of each.
+  5. Rows: one row per file, in CURRENT order, whose link, SHA-256, size and page count are the manifest's.
   6. The standing explanation (one block before the table) carries each required sentence exactly once, including
      the exact count and non-adoption sentences and the byte-preservation statement that excepts Volume XLI. Volume
      XLI's row carries its edit disclosure with PDF page 194; the companion note's row carries its provenance
@@ -21,13 +28,18 @@ manifest docs/volumes/batch-xvii-xlix-manifest.json, the tracked PDFs and the pa
   7. No self-assessed score appears on the page, in its source, displayed text or attribute values.
   8. The batch decision block: a decision date that is either explicitly not yet recorded or a full dated instant
      (no placeholder), the manifest digest, the exclusions, the screening baseline (main 075de68, S113–S120) and
-     its limits, and the archival-only scope.
+     its limits, and the archival-only scope; the first decision keeps its exclusion of XLII as a dated record. The
+     overlap summary is scoped to the first 34 files. The policy amendment carries its exact wording and a full instant;
+     the second decision carries a full instant, the exact file, the supplemental record's SHA-256, a link to the
+     policy, and the current and historical inventory totals. XLII's row carries the full S114 disclosure.
   9. Admission, counts and credit are unchanged: the files that decide them, the ledgers, the older decisions and
      the older volume PDFs are byte for byte what they were at main 075de68, and none of them names a batch file or
      hash.
  10. The page and the manifest name no maintainer account, email address or local home path.
   Negative cases, on in-memory copies: a missing, changed, extra or swapped PDF; a dropped, reordered or altered
-  row; a missing XLIII entry; Volume XLII listed; a dropped standing sentence; the XLI-omission sentence restored; a
+  row; a missing XLIII entry; Volume XLII's row dropped or its disclosure shortened to "near-proof"; the
+  present-tense XLII sentence restored; the policy reworded or undated; the second decision's date a placeholder; the
+  overlap summary unscoped; the original manifest digest changed; a dropped standing sentence; the XLI-omission sentence restored; a
   wrong page in the XLI disclosure; the cross-reference dropped; a score added; a wrong manifest digest; a
   placeholder decision date; and an unchanged file altered must each fail.
 """
@@ -86,9 +98,16 @@ OLD = {"quantum_pcp_research_volumes_I_VII_openai_agents.pdf", "quantum_pcp_cont
        "quantum_pcp_continuation_IX_codex_agents.pdf", "quantum_pcp_continuation_XI_codex_agents.pdf",
        "quantum_pcp_continuation_XII.pdf", "quantum_pcp_continuation_XIII.pdf",
        "quantum_pcp_continuation_XV_recovered_working.pdf", "quantum_pcp_continuation_XVI_final.pdf"}
+FIRST_DIGEST = "b5b07f711a6a92306ddce628aaa4817f5ebd7b18b65384e96c300ae33ca7bfe9"
+SUPPLEMENT_FILE = ROOT / "docs" / "volumes" / "batch-xvii-xlix-supplement-xlii.json"
+SUPPLEMENT = (
+    ('qpcp_continuation_42.pdf', 'Volume XLII', 87, 909362, '4e01e65af12894cd01b87572bda1ce4fdef275d77c6ab912f795962afe42be58'),
+)
+_at = [m[0] for m in MANIFEST].index("qpcp_continuation_41.pdf") + 1
+CURRENT = MANIFEST[:_at] + SUPPLEMENT + MANIFEST[_at:]
 XLI = "qpcp_continuation_41.pdf"
 NOTE = "qpcp_continuation_40-1.pdf"
-EXCLUDED = "qpcp_continuation_42.pdf"
+XLII = "qpcp_continuation_42.pdf"
 UNCHANGED = {
     "steps.json": "01381a3c07df3a60e331fd91fc199a48c9b7fa9b66678ae11ea6b6c8e02c9b64",
     "step-issues.json": "1471a844f1ea51c197e0dc45dd50aad6eeb19393fe28e8f34e554c44203982ce",
@@ -173,7 +192,32 @@ STANDING = (
 XLI_TEXT = ("Public edited copy. The maintainer replaced one filename reference on PDF page 194 with qpcp_continuation_40-1.pdf. "
             "Text and page comparisons found no other visible content change. The original is retained privately.")
 NOTE_TEXT = "PDF bytes unchanged; public filename assigned by the maintainer; title and PDF author field as found."
-XLII_SENTENCE = "Volume XLII is not included in this batch."
+XLII_SENTENCE = "Volume XLII is not included in this batch."  # the first decision's present tense: now absent
+XLII_LATER = ("Volume XLII was added later, as one file, by a second decision under the archive overlap policy amendment "
+              "(see its decision and its row). The first decision excluded it; that exclusion stands as a dated record of "
+              "that decision.")
+XLII_TEXT = ("Overlap with open step S114 (screened at main 075de68): §8.5, (8.15)–(8.16), PDF pages 63–64, prints the "
+             "operator form of S114's first inequality in a W-scaled version, with a remark on PDF page 65 on the hypothesis "
+             "used; the degenerate cases, the ground-energy form and the second inequality for general t are not printed "
+             "there (the case t = 1/2 is on PDF page 70). The AI prose comparison judges that the remaining steps can be "
+             "supplied by elementary adaptation and assembly; this is not a specialist review or a Lean verification. "
+             "Unreviewed manuscript; not a verified Lean contribution; no project verified-proof status, count or credit "
+             "follows from it.")
+POLICY_TEXT = ("For archival publications first made public from this instant, a finding of a complete or near-complete "
+               "prose argument, or an unresolved complete-proof candidate, for a then-open step is not by itself a reason to "
+               "withhold the manuscript. Publication still requires a maintainer decision for the exact file under the "
+               "existing archive process. Its row identifies the step, screening baseline and relevant pages, states what "
+               "the screen found and what remains unestablished, and labels the manuscript unreviewed and not a verified "
+               "Lean contribution. Archival publication grants no project verified-proof status, count or contribution "
+               "credit; those follow the normal verification and contribution rules. Contributors may cite and adapt "
+               "archived prose with an honest description. This changes only the mathematical-overlap withholding rule. "
+               "Existing privacy and permission checks, exact-file binding and screening disclosures remain required. "
+               "Admission, claim and credit rules are unchanged, and previously recorded decisions remain historical records.")
+OVERLAP_SCOPED = ("compared each of the 34 files of the first decision’s manifest with the eight steps open at main 075de68 "
+                  "(S113–S120). It found no complete proof of an open step in any of those 34 files.")
+OVERLAP_UNSCOPED = "It found no complete proof of an open step in any listed file."
+INVENTORY = "35 PDFs, 5,235 pages, 42,186,043 bytes"
+FIRST_TOTALS = "The first decision’s 34 PDFs, 5,148 pages and 41,276,681 bytes stand as its record."
 XLI_OMISSION = "Volume XLI is not included in this batch."
 UNDECIDED = "not yet recorded; the maintainer records it before this page is published"
 INSTANT_SHAPE = re.compile(r"[A-Z][a-z]{2} \d{1,2}, \d{4}, (?:1[0-2]|[1-9]):[0-5]\d (?:AM|PM) [A-Z]{3,4} \([+-]\d{2}:\d{2}\)")
@@ -242,10 +286,10 @@ def tj_strings(pdf):
 def file_problems(contents, tracked):
     """contents: file name -> bytes (or None if missing); tracked: the tracked docs/volumes PDF names."""
     out = []
-    want = {m[0] for m in MANIFEST}
+    want = {m[0] for m in CURRENT}
     if tracked != OLD | want:
         out.append(f"tracked PDFs differ: extra {sorted(tracked - OLD - want)}, missing {sorted((OLD | want) - tracked)}")
-    for name, _label, _pages, size, digest in MANIFEST:
+    for name, _label, _pages, size, digest in CURRENT:
         b = contents.get(name)
         if b is None:
             out.append(f"{name}: missing")
@@ -257,14 +301,16 @@ def file_problems(contents, tracked):
 
 tracked = {Path(p).name for p in git("ls-files", "docs/volumes/*.pdf").split()}
 contents = {m[0]: (ROOT / "docs" / "volumes" / m[0]).read_bytes() if (ROOT / "docs" / "volumes" / m[0]).is_file() else None
-            for m in MANIFEST}
+            for m in CURRENT}
 check("1. the tracked batch PDFs are exactly the manifest's files, byte for byte (SHA-256 and size)",
       not file_problems(contents, tracked), file_problems(contents, tracked))
-check("1. 34 files in the manifest, all distinct names and hashes",
-      len(MANIFEST) == 34 and len({m[0] for m in MANIFEST}) == 34 and len({m[4] for m in MANIFEST}) == 34)
+check("1. 34 files in the first manifest, one in the supplement, 35 in all, all distinct names and hashes",
+      len(MANIFEST) == 34 and len(SUPPLEMENT) == 1 and len({m[0] for m in CURRENT}) == 35 == len({m[4] for m in CURRENT})
+      and sum(m[2] for m in CURRENT) == 5235 and sum(m[3] for m in CURRENT) == 42186043
+      and sum(m[2] for m in MANIFEST) == 5148 and sum(m[3] for m in MANIFEST) == 41276681)
 others = sorted(p for p in git("ls-files", "*.pdf").split() if not p.startswith("docs/volumes/"))
 check("1. no other tracked PDF anywhere except docs/spec/promise.pdf", others == ["docs/spec/promise.pdf"], others)
-for name, _l, _p, _s, digest in MANIFEST:
+for name, _l, _p, _s, digest in CURRENT:
     rel = f"docs/volumes/{name}"
     blob = git("cat-file", "blob", f":{rel}", text=False)
     attrs = git("check-attr", "binary", "text", "--", rel)
@@ -276,8 +322,8 @@ check("2. both Volume XLIII files are listed, as two entries with different name
       len(xliii) == 2 and xliii[0][0] != xliii[1][0] and xliii[0][4] != xliii[1][4], xliii)
 
 paths = git("ls-files").split("\n")
-check("3. Volume XLII is not tracked and not in the manifest",
-      EXCLUDED not in tracked and all(m[0] != EXCLUDED for m in MANIFEST))
+check("3. Volume XLII is tracked, in the supplemental record only, never in the first manifest",
+      XLII in tracked and all(m[0] != XLII for m in MANIFEST) and [m[0] for m in SUPPLEMENT] == [XLII])
 check("3. no working directory or research controller path is tracked",
       not [p for p in paths if re.search(r"Continuation_4[89]/|research_controller", p)])
 xli = dict((m[0], m) for m in MANIFEST)[XLI]
@@ -295,22 +341,61 @@ manifest = json.loads(manifest_bytes)
 check("4. the public manifest lists exactly MANIFEST, in order, and names its base commit",
       [(f["file"], f["label"], f["pages"], f["bytes"], f["sha256"]) for f in manifest["files"]] == list(MANIFEST)
       and manifest["screened_at_main"] == BASE)
+check("4. the first manifest's bytes are unchanged (the first decision's binding)", sha(manifest_bytes) == FIRST_DIGEST,
+      sha(manifest_bytes))
+supplement_bytes = SUPPLEMENT_FILE.read_bytes()
+supplement = json.loads(supplement_bytes)
+check("4. the supplemental record lists exactly SUPPLEMENT and names the first manifest, its SHA-256, the second "
+      "decision, the policy and the base commit",
+      [(f["file"], f["label"], f["pages"], f["bytes"], f["sha256"]) for f in supplement["files"]] == list(SUPPLEMENT)
+      and supplement["supplements"] == MANIFEST_FILE.name and supplement["supplements_sha256"] == FIRST_DIGEST
+      and supplement["decision"] == "volumes-batch.html#xlii-decision"
+      and supplement["policy"] == "volumes-batch.html#archive-overlap-policy" and supplement["screened_at_main"] == BASE)
 
 
-def page_problems(page, manifest_digest):
+def page_problems(page, manifest_digest, supplement_digest=None):
     out = []
     rows = re.findall(r'<tr id="batch-([^"]+)" data-file="([^"]+)">(.*?)</tr>', page, re.S)
-    if [r[1] for r in rows] != [m[0] for m in MANIFEST]:
-        out.append(f"rows {[r[1] for r in rows]} are not the manifest's files in order")
+    if [r[1] for r in rows] != [m[0] for m in CURRENT]:
+        out.append(f"rows {[r[1] for r in rows]} are not the current files in order")
     by = {r[1]: r[2] for r in rows}
-    for name, label, pages, size, digest in MANIFEST:
+    for name, label, pages, size, digest in CURRENT:
         row = by.get(name, "")
         if f'<a href="volumes/{name}">PDF</a>' not in row or f"<span data-bytes>{size:,}</span>" not in row \
                 or f'<td class="num" data-pages>{pages}</td>' not in row \
                 or f'<span class="mono small" data-sha256>{digest}</span>' not in row:
             out.append(f"{name}: row link, size, pages or SHA-256 differ from the manifest")
-    if EXCLUDED in page:
-        out.append("Volume XLII's file appears on the page")
+    flat0 = norm(page)
+    if f'<span id="xlii-overlap">{XLII_TEXT}</span>' not in norm(by.get(XLII, "")):
+        out.append("XLII's S114 disclosure is missing, altered or shortened")
+    if 'href="volumes/batch-xvii-xlix-supplement-xlii.json"' not in by.get(XLII, "") or 'href="#xlii-decision"' not in by.get(XLII, ""):
+        out.append("XLII's row does not link its supplemental record and its decision")
+    if " ".join(re.sub(r"<[^>]+>", "", flat0).split()).count(XLII_LATER) != 1:
+        out.append("the later-addition sentence for XLII is missing or repeated")
+    if f'<span id="batch-inventory">{INVENTORY}</span>' not in page:
+        out.append("the current inventory is not 35 PDFs, 5,235 pages, 42,186,043 bytes")
+    ov = norm(page[page.find('<h2 id="batch-overlap">'):page.find('<h2 id="batch-decision">')])
+    if OVERLAP_SCOPED not in ov or OVERLAP_UNSCOPED in flat0 or "XLII" not in ov:
+        out.append("the overlap summary is not scoped to the first 34 files, with XLII's own assessment")
+    pol = page[page.find('<h2 id="archive-overlap-policy">'):page.find('<h2 id="xlii-decision">')]
+    pdate = re.search(r'<span id="archive-overlap-policy-date">([^<]*)</span>', pol)
+    if not pdate or not INSTANT_SHAPE.fullmatch(pdate.group(1)) or norm(pol).count(POLICY_TEXT) != 1 \
+            or "Archive overlap policy amendment — " not in norm(pol):
+        out.append("the policy amendment is missing, reworded or not dated with a full instant")
+    sec = page[page.find('<h2 id="xlii-decision">'):page.find("</main>")]
+    sdate = re.search(r'<span id="xlii-decision-date">([^<]*)</span>', sec)
+    if page.find('<h2 id="batch-decision">') > page.find('<h2 id="archive-overlap-policy">') \
+            or page.find('<h2 id="archive-overlap-policy">') > page.find('<h2 id="xlii-decision">'):
+        out.append("the first decision, the policy and the second decision are not in that order")
+    if not sdate or not INSTANT_SHAPE.fullmatch(sdate.group(1)) or not pdate or sdate.group(1) != pdate.group(1):
+        out.append("the second decision is not dated with the policy's full instant")
+    for needle in ('href="#archive-overlap-policy"', f'<span class="mono" id="xlii-sha256">{SUPPLEMENT[0][4]}</span>',
+                   'href="volumes/batch-xvii-xlix-supplement-xlii.json"', "does not authorize this file",
+                   f'<span class="mono" id="xlii-supplement-sha256">{supplement_digest or sha(SUPPLEMENT_FILE.read_bytes())}</span>',
+                   "35 PDFs, 5,235 pages and 42,186,043 bytes", FIRST_TOTALS, "archival publication only",
+                   "not a specialist review or a Lean verification", "075de68"):
+        if needle not in norm(sec):
+            out.append(f"second decision lacks: {needle[:60]}")
     i_standing, i_table = page.find('<section id="batch-standing"'), page.find('<table id="batch-table"')
     standing = page[i_standing:page.find("</section>", i_standing)] if i_standing >= 0 else ""
     if not (0 <= i_standing < i_table) or page.count('<section id="batch-standing"') != 1:
@@ -319,8 +404,8 @@ def page_problems(page, manifest_digest):
         if norm(standing).count(s) != 1 or norm(page).count(s) != 1:
             out.append(f"standing sentence missing or repeated: {s[:60]}")
     flat = norm(page)
-    if flat.count(XLII_SENTENCE) != 1:
-        out.append("the XLII sentence is missing")
+    if XLII_SENTENCE in flat:
+        out.append("the present-tense XLII sentence is present")
     if XLI_OMISSION in flat:
         out.append("the XLI-omission sentence is present")
     xrow = norm(by.get(XLI, ""))
@@ -334,10 +419,12 @@ def page_problems(page, manifest_digest):
     for form, t in (("source", flat), ("displayed", text), ("attributes", attrs)):
         if SCORE.search(t):
             out.append(f"a score on the page ({form}): {SCORE.search(t).group(0)}")
-    dec = page[page.find('<h2 id="batch-decision">'):page.find("</main>")]
+    dec = page[page.find('<h2 id="batch-decision">'):page.find('<h2 id="archive-overlap-policy">')]
     date = re.search(r'<span id="batch-decision-date">([^<]*)</span>', dec)
     if not date or not (date.group(1) == UNDECIDED or INSTANT_SHAPE.fullmatch(date.group(1))):
         out.append(f"decision date neither explicitly unrecorded nor a full instant: {date and date.group(1)}")
+    if "Exclusions: Volume XLII;" not in norm(dec):
+        out.append("the first decision no longer records its exclusion of Volume XLII")
     if f'<span class="mono" id="batch-manifest-sha256">{manifest_digest}</span>' not in dec:
         out.append("the decision does not show the manifest's SHA-256")
     for needle in ("Volume XLII", "original bytes of Volume XLI", "original file name", "working directories",
@@ -359,7 +446,7 @@ hits = []
 for p in watched:
     if p.is_file() and p.suffix != ".pdf":
         t = p.read_bytes().decode("utf-8", "replace")
-        if any(m[0] in t or m[4] in t for m in MANIFEST) or "volumes-batch" in t:
+        if any(m[0] in t or m[4] in t for m in CURRENT) or "volumes-batch" in t:
             hits.append(str(p.relative_to(ROOT)))
 check("9. no feed builder, step or admission record, statement file, ledger or older decision names a batch file or hash",
       not hits, hits)
@@ -370,7 +457,8 @@ check(f"9. the {len(UNCHANGED)} files that decide admission, counts and credit, 
 
 owner = re.search(r'owner:\s*"([^"]+)"', (ROOT / "docs" / "assets" / "site.js").read_text()).group(1)
 stem = re.match(r"[A-Za-z]+", owner).group(0)
-for name, t in (("volumes-batch.html", page), ("batch-xvii-xlix-manifest.json", manifest_bytes.decode())):
+for name, t in (("volumes-batch.html", page), ("batch-xvii-xlix-manifest.json", manifest_bytes.decode()),
+                ("batch-xvii-xlix-supplement-xlii.json", supplement_bytes.decode())):
     vis = re.sub(r"<[^>]+>", " ", t)
     check(f"10. {name}: no maintainer account or name, no email address, no local home path",
           owner.lower() not in t.lower() and stem.lower() not in t.lower() and not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", vis)
@@ -386,11 +474,15 @@ for label, mutated in (
         ("the two XLIII files swapped", {**contents, xliii[0][0]: contents[xliii[1][0]], xliii[1][0]: contents[xliii[0][0]]}),
         ("Volume XLI replaced by other bytes", {**contents, XLI: contents[XLI] + b"%"})):
     check(f"negative: {label} fails", bool(file_problems(mutated, tracked)))
-check("negative: an extra tracked PDF fails", bool(file_problems(contents, tracked | {EXCLUDED})))
+check("negative: an extra tracked PDF fails", bool(file_problems(contents, tracked | {"qpcp_continuation_50.pdf"})))
+check("negative: XLII missing fails", bool(file_problems({**contents, XLII: None}, tracked)))
+check("negative: XLII untracked fails", bool(file_problems(contents, tracked - {XLII})))
 check("negative: a tracked batch PDF dropped fails", bool(file_problems(contents, tracked - {first[0]})))
 rows = re.findall(r'      <tr id="batch-[^"]+" data-file="[^"]+">.*?</tr>\n', page, re.S)
 xliii_row = [r for r in rows if f'data-file="{xliii[1][0]}"' in r]
 xr = [r for r in rows if f'data-file="{XLI}"' in r]
+x42 = [r for r in rows if f'data-file="{XLII}"' in r]
+x42r = x42[0] if x42 else "\0"
 nr = [r for r in rows if f'data-file="{NOTE}"' in r]
 for label, mutated, dg in (
         ("a dropped row", page.replace(rows[3], "", 1), digest),
@@ -399,11 +491,21 @@ for label, mutated, dg in (
         ("an altered page count", page.replace(f"data-pages>{first[2]}<", f"data-pages>{first[2] + 1}<", 1), digest),
         ("a link to another file", page.replace(f'href="volumes/{first[0]}"', f'href="volumes/{second[0]}"', 1), digest),
         ("one XLIII row dropped", page.replace(xliii_row[0] if xliii_row else "\0", "", 1), digest),
-        ("Volume XLII listed", page.replace(rows[0], rows[0] + rows[0].replace(first[0], EXCLUDED), 1), digest),
+        ("Volume XLII's row dropped", page.replace(x42r, "", 1), digest),
+        ("XLII's disclosure shortened to near-proof", page.replace(x42r, re.sub(r'(<span id="xlii-overlap">)[^<]*', r"\g<1>Near-proof of S114.", x42r), 1), digest),
+        ("XLII's disclosure without its attribution", page.replace(" The AI prose comparison judges that", " A reader could see that", 1), digest),
+        ("the present-tense XLII sentence restored", page.replace("</main>", f"<p>{XLII_SENTENCE}</p></main>", 1), digest),
+        ("the later-addition sentence dropped", page.replace('id="xlii-later">Volume XLII was added later', 'id="xlii-later">', 1), digest),
+        ("the policy reworded", page.replace("is not by itself a reason to withhold", "is never a reason to withhold", 1), digest),
+        ("the policy undated", re.sub(r'(<span id="archive-overlap-policy-date">)[^<]*', r"\g<1>[date]", page, count=1), digest),
+        ("the second decision's date a placeholder", re.sub(r'(<span id="xlii-decision-date">)[^<]*', r"\g<1>[date]", page, count=1), digest),
+        ("the second decision backdated to the first", re.sub(r'(<span id="xlii-decision-date">)[^<]*', r"\g<1>Dec 18, 2026, 12:24 PM SGT (+08:00)", page, count=1), digest),
+        ("the overlap summary unscoped", page.replace("any of those\n    34 files.", "any listed file.", 1), digest),
+        ("the current inventory left at 34", page.replace(INVENTORY, "34 PDFs, 5,148 pages, 41,276,681 bytes", 1), digest),
+        ("the first decision's XLII exclusion removed", page.replace("<li>Exclusions: Volume XLII; ", "<li>Exclusions: ", 1), digest),
         ("the count sentence dropped", page.replace(STANDING[6], "", 1), digest),
         ("the agent-written sentence dropped", page.replace(STANDING[0], "", 1), digest),
         ("the XLI-omission sentence restored", page.replace("</main>", f"<p>{XLI_OMISSION}</p></main>", 1), digest),
-        ("the XLII sentence dropped", page.replace(XLII_SENTENCE, "", 1), digest),
         ("a wrong page in the XLI disclosure", page.replace("on PDF page 194 with", "on PDF page 193 with", 1), digest),
         ("the cross-reference dropped", page.replace(nr[0], nr[0].replace('href="#xli-edit"', 'href="#x"'), 1) if nr else "", digest),
         ("the note presented as a volume", page.replace(nr[0], nr[0].replace("<td>Companion note</td>", "<td>XL-1</td>"), 1) if nr else "", digest),
@@ -414,7 +516,9 @@ for label, mutated, dg in (
         ("a placeholder decision date", re.sub(r'(<span id="batch-decision-date">)[^<]*', r"\g<1>[date]", page, count=1), digest),
         ("a date without a time and zone", re.sub(r'(<span id="batch-decision-date">)[^<]*', r"\g<1>Dec 18, 2026", page, count=1), digest)):
     check(f"negative: {label} fails", mutated != "" and bool(page_problems(mutated, dg)))
-check("negative cases had rows to mutate", bool(rows and xliii_row and xr and nr))
+check("negative cases had rows to mutate", bool(rows and xliii_row and xr and nr and x42))
+check("negative: a wrong supplemental-record digest fails", bool(page_problems(page, digest, "0" * 64)))
+check("negative: a rewritten first manifest is noticed", sha(manifest_bytes + b" ") != FIRST_DIGEST)
 check("negative: an unchanged file altered is noticed",
       sha((ROOT / "steps.json").read_bytes() + b" ") != UNCHANGED["steps.json"])
 check("the dated-instant form is accepted for the decision date",
