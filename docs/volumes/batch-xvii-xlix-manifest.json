@@ -1,0 +1,248 @@
+{
+ "batch": "Volumes XVII–XLIX (without XLII) and a companion note: draft archive batch",
+ "screened_at_main": "075de6892b911969cd57142eab7d67e60126da74",
+ "files": [
+  {
+   "file": "qpcp_continuation_17.pdf",
+   "label": "Volume XVII",
+   "pages": 239,
+   "bytes": 2076751,
+   "sha256": "9b2b10240d10bb94b37739e949bee0b6db2ba74dce4e4304597e8f712541c813"
+  },
+  {
+   "file": "qpcp_continuation_18.pdf",
+   "label": "Volume XVIII",
+   "pages": 218,
+   "bytes": 1922244,
+   "sha256": "b4683c04dcdbbad8066f6cdc2ce2e370065fc55cfe1b3ae4b6ad7289ab015405"
+  },
+  {
+   "file": "qpcp_continuation_19.pdf",
+   "label": "Volume XIX",
+   "pages": 115,
+   "bytes": 1168570,
+   "sha256": "98aec3c5ebd786f5ae18677537877745f34073f8ebd58d4aaa7e48764e625f70"
+  },
+  {
+   "file": "qpcp_continuation_20.pdf",
+   "label": "Volume XX",
+   "pages": 150,
+   "bytes": 1492079,
+   "sha256": "5506fa990946a534aeb3caab0f472b1e6df72e74f75d81ba10300f7edda21883"
+  },
+  {
+   "file": "qpcp_continuation_21.pdf",
+   "label": "Volume XXI",
+   "pages": 274,
+   "bytes": 2074603,
+   "sha256": "5919cb09285b3aaaecc65b6a983e1d8df5934bb3ba6deb1f9105b3ebc5c24b1f"
+  },
+  {
+   "file": "qpcp_continuation_22.pdf",
+   "label": "Volume XXII",
+   "pages": 100,
+   "bytes": 1007084,
+   "sha256": "b1a8bffa1573c0855d15240f2f1d6577e1ad6cd99535a8d81cc90ba9ddf6255b"
+  },
+  {
+   "file": "qpcp_continuation_23.pdf",
+   "label": "Volume XXIII",
+   "pages": 68,
+   "bytes": 795758,
+   "sha256": "15e53d130a63ed84f75f98e055b80a288eb7b3649a7796d3af91f1c8982c843f"
+  },
+  {
+   "file": "qpcp_continuation_24.pdf",
+   "label": "Volume XXIV",
+   "pages": 94,
+   "bytes": 1112381,
+   "sha256": "d715fd2782b16d245b5435fca387928f52f8de7edb84648cf6c197059e1c0e00"
+  },
+  {
+   "file": "qpcp_continuation_25.pdf",
+   "label": "Volume XXV",
+   "pages": 58,
+   "bytes": 764446,
+   "sha256": "5c78f0911b5ad5123ec800fca3678c2e5aaf98a63363916152a0943bb3a1b4e4"
+  },
+  {
+   "file": "qpcp_continuation_26.pdf",
+   "label": "Volume XXVI",
+   "pages": 72,
+   "bytes": 828863,
+   "sha256": "7eed7df430663b81ae4fb0a29f09426c651e0cca3c3b313b96086c8c38b0e07f"
+  },
+  {
+   "file": "qpcp_continuation_27.pdf",
+   "label": "Volume XXVII",
+   "pages": 121,
+   "bytes": 763246,
+   "sha256": "e88de9f6c5a2b61ff34ea29865c77d4d690f1a00d879ad38d854d47dd0b61771"
+  },
+  {
+   "file": "qpcp_continuation_28.pdf",
+   "label": "Volume XXVIII",
+   "pages": 81,
+   "bytes": 983705,
+   "sha256": "6c127460c83e9cf71d74b0eb772e3f08945757103bf4aa96208fd041bccf50b7"
+  },
+  {
+   "file": "qpcp_continuation_29.pdf",
+   "label": "Volume XXIX",
+   "pages": 30,
+   "bytes": 347665,
+   "sha256": "cbcb5f8d1dd2f365bc992a3cb50c2ccf6f009a7705acdf15b01a6c1a2d466359"
+  },
+  {
+   "file": "qpcp_continuation_30.pdf",
+   "label": "Volume XXX",
+   "pages": 53,
+   "bytes": 514606,
+   "sha256": "bee5e6e2ea1c19792538ca8bfa4c7b7954182b21a717de0c680c350b58d25c11"
+  },
+  {
+   "file": "qpcp_continuation_31.pdf",
+   "label": "Volume XXXI",
+   "pages": 97,
+   "bytes": 1122972,
+   "sha256": "b8cb07c06c01639531e2837170b3395ab9108b6e46f66999ce9f27d8fde1db26"
+  },
+  {
+   "file": "qpcp_continuation_32.pdf",
+   "label": "Volume XXXII",
+   "pages": 194,
+   "bytes": 1728403,
+   "sha256": "0c991551068c08cfda99c4874bd2ca6511ac7bd150bd5ae853bb2df3482d8683"
+  },
+  {
+   "file": "qpcp_continuation_33.pdf",
+   "label": "Volume XXXIII",
+   "pages": 273,
+   "bytes": 2164572,
+   "sha256": "fb319702f39012349438d336e6c2e6c4038381d4096efdb52f6a017246c04220"
+  },
+  {
+   "file": "qpcp_continuation_34.pdf",
+   "label": "Volume XXXIV",
+   "pages": 174,
+   "bytes": 1288545,
+   "sha256": "0062ab17e1f48cf04cf871ef0ca0492ee0cf890764d89ce7ebc0454e0df4b1fa"
+  },
+  {
+   "file": "qpcp_continuation_35.pdf",
+   "label": "Volume XXXV",
+   "pages": 326,
+   "bytes": 2196985,
+   "sha256": "282c119af60d4cb16ec7e35deeef80f95784595813ed583cd424c966cbee259c"
+  },
+  {
+   "file": "qpcp_continuation_36.pdf",
+   "label": "Volume XXXVI",
+   "pages": 11,
+   "bytes": 373528,
+   "sha256": "27e74e043906e735b41189f98533769e0a6074e5b064f3e588bf3362aa8791d2"
+  },
+  {
+   "file": "qpcp_continuation_37.pdf",
+   "label": "Volume XXXVII",
+   "pages": 69,
+   "bytes": 528498,
+   "sha256": "593dc8d78dd134ae70bf2d35dd28fbe12ff89830be55735157b37a20020a1f67"
+  },
+  {
+   "file": "qpcp_continuation_38.pdf",
+   "label": "Volume XXXVIII",
+   "pages": 164,
+   "bytes": 1145940,
+   "sha256": "1e739509341550fec758d25d8faba2b9d7c651b3c02cb10190aae52b860c1b0b"
+  },
+  {
+   "file": "qpcp_continuation_39.pdf",
+   "label": "Volume XXXIX",
+   "pages": 255,
+   "bytes": 1852064,
+   "sha256": "f279a461beabdc5331c80931eccb903a53d2bb6dadf49fc7327b1a71536cdbff"
+  },
+  {
+   "file": "qpcp_continuation_40.pdf",
+   "label": "Volume XL",
+   "pages": 318,
+   "bytes": 2109447,
+   "sha256": "5ba76232f1224112ea32f1a528ac8c15eb59fcdf0f93358ca594986cad9ad6b8"
+  },
+  {
+   "file": "qpcp_continuation_40-1.pdf",
+   "label": "Companion note (not a numbered volume)",
+   "pages": 68,
+   "bytes": 452617,
+   "sha256": "f35167ae782ecbf7f60ffd12288b8df690cb2eae095049e97cec897a02f982b7"
+  },
+  {
+   "file": "qpcp_continuation_41.pdf",
+   "label": "Volume XLI",
+   "pages": 194,
+   "bytes": 1759569,
+   "sha256": "70b2453631a73b9759d14e9e553bdfbc3488ed37b6de1595e522bd06e4a2217e"
+  },
+  {
+   "file": "qpcp_continuation_43.pdf",
+   "label": "Volume XLIII (Run 2)",
+   "pages": 116,
+   "bytes": 700325,
+   "sha256": "cf7827f55e55368425f894791fe29895537a0ef5f8d85d3d069a7f28f2e859da"
+  },
+  {
+   "file": "qpcp_continuation_43_recovered.pdf",
+   "label": "Volume XLIII (Reconstructed results and interruption record)",
+   "pages": 19,
+   "bytes": 416076,
+   "sha256": "aaef2115ff92e93a3530e27c688fcc7e4f4c6f3a1b4dd80e84c0fd3fc8f3a9e7"
+  },
+  {
+   "file": "qpcp_continuation_44.pdf",
+   "label": "Volume XLIV",
+   "pages": 73,
+   "bytes": 903535,
+   "sha256": "dfee87cf3f9cf4cace04596a088209c0ded2580e674f13010cd02fad2c224625"
+  },
+  {
+   "file": "qpcp_continuation_45.pdf",
+   "label": "Volume XLV",
+   "pages": 17,
+   "bytes": 333611,
+   "sha256": "23145f5a3e089cf1e2b656a8d1d23bffcce0e0dc59d38a57933f24cea15c877c"
+  },
+  {
+   "file": "qpcp_continuation_46.pdf",
+   "label": "Volume XLVI",
+   "pages": 56,
+   "bytes": 450780,
+   "sha256": "cdc2e23d27354ef5fa5fb9310dd9fd77d09f1606733eb5e00700bdb780acb4d9"
+  },
+  {
+   "file": "qpcp_continuation_47.pdf",
+   "label": "Volume XLVII",
+   "pages": 455,
+   "bytes": 2076938,
+   "sha256": "ed8471e5a98b3e25dc389b85f47413496d502a06ba83cc8fb40d6b3d1c8849ca"
+  },
+  {
+   "file": "qpcp_continuation_48.pdf",
+   "label": "Volume XLVIII",
+   "pages": 506,
+   "bytes": 2828083,
+   "sha256": "5091a94fcb9854f7a5ddceef6713c3c3faffcacc3026089a6f31eef5e112d639"
+  },
+  {
+   "file": "qpcp_continuation_49.pdf",
+   "label": "Volume XLIX",
+   "pages": 90,
+   "bytes": 992192,
+   "sha256": "4da71363d93865c5fd6a25dca4f348221d80d4681facb0d22c70c96a59d0b924"
+  }
+ ],
+ "notes": {
+  "qpcp_continuation_41.pdf": "Public edited copy: one filename reference on PDF page 194 replaced; the original is retained privately.",
+  "qpcp_continuation_40-1.pdf": "PDF bytes unchanged; public filename assigned by the maintainer; not a numbered volume."
+ }
+}

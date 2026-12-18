@@ -598,6 +598,9 @@ jobs:
       - name: The volumes index (one block at the top listing exactly the tracked volume PDFs in order, with titles, page counts and links only; every link resolves; page counts match the PDFs)
         run: python3 -I tests/test_volumes_index.py
 
+      - name: Draft archive batch (Volumes XVII–XLIX and a companion note) files, rows and boundaries
+        run: python3 -I tests/test_volumes_batch.py
+
       - name: The API request meter (adds no requests; its exceptions are caught; the step summary is written only to a regular file, without blocking; endpoints allowlisted)
         run: python3 -I tests/test_api_meter.py
 

@@ -18,6 +18,10 @@ volume, in order, with titles, page counts and links only.
      a volume published as a working draft (Volume XV) carries " · working draft" after its page count and no
      other item does, and no word that would make a claim (proved, verified, reviewed, overlap, credit, step and
      the like) appears in it.
+  7. The draft archive batch (Volumes XVII–XLIX and a companion note) is one last item, of exactly BATCH_ITEM: a
+     link to its own page (docs/volumes-batch.html), with "draft" in its label. Its PDFs are the files listed in
+     docs/volumes/batch-xvii-xlix-manifest.json; they are tracked, linked from that page (tests/test_volumes_batch.py
+     checks the files, hashes and rows), and not listed one by one in this block.
   Negative cases, on copies of the page text and with a fake tracked-file list: a dropped item, an extra item
   for an untracked file, a wrong page count, a claim word, a broken anchor, a broken decision link, a reordered
   list, a dropped or misplaced "working draft" marker and any other marker must each fail.
@@ -39,6 +43,12 @@ VOLUMES = (
     ("Volume XV", "quantum_pcp_continuation_XV_recovered_working.pdf", 132, "volume-xv", "volumes-xv-decision.html"),
     ("Volume XVI", "quantum_pcp_continuation_XVI_final.pdf", 165, "volume-xvi", "volumes-xvi-decision.html"),
 )
+# The batch item (the last item of the block) and the batch's PDFs, read from its public manifest.
+BATCH_ITEM = ('<li>Volumes XVII–XLIX and a companion note: draft archive batch, 34 PDFs, 5,148 pages · '
+              '<a href="volumes-batch.html">batch page</a></li>')
+BATCH_TEXT = "Volumes XVII–XLIX and a companion note: draft archive batch, 34 PDFs, 5,148 pages · batch page"
+BATCH_FILES = {f["file"] for f in __import__("json").loads(
+    (ROOT / "docs" / "volumes" / "batch-xvii-xlix-manifest.json").read_text())["files"]}
 # The one marker the block may carry, and the volumes that carry it (each a working draft by its own account).
 MARKER = "working draft"
 MARKED = {"Volume XV"}
@@ -94,11 +104,15 @@ def index_checks(page, tracked):
                 at))
     items = ITEM.findall(block)
     n_li = block.count("<li")
-    out.append(("2. every list item has the title, PDF link, page count, section link and decision link form",
-                len(items) == n_li, (len(items), n_li)))
+    out.append(("7. the batch item appears exactly once, as the last item, in exactly its form",
+                block.count(BATCH_ITEM) == 1 and block.rstrip().endswith(BATCH_ITEM + "\n    </ul>\n  </nav>")
+                and (ROOT / "docs" / "volumes-batch.html").is_file(), block[-300:]))
+    out.append(("2. every other list item has the title, PDF link, page count, section link and decision link form",
+                len(items) == n_li - 1, (len(items), n_li)))
     linked = [i[1] for i in items]
-    out.append(("2. the block links exactly the tracked PDFs, one item each",
-                set(linked) == tracked and len(linked) == len(set(linked)), (sorted(linked), sorted(tracked))))
+    out.append(("2. the block links exactly the tracked PDFs outside the batch, one item each, and the batch's PDFs are tracked",
+                set(linked) == tracked - BATCH_FILES and len(linked) == len(set(linked)) and BATCH_FILES <= tracked
+                and not set(linked) & BATCH_FILES, (sorted(linked), sorted(tracked - BATCH_FILES))))
     out.append(("2. in the order I–VII, VIII, IX, XI, XII, XIII, XV, XVI, with those titles",
                 [(i[0], i[1]) for i in items] == [(v[0], v[1]) for v in VOLUMES], [(i[0], i[1]) for i in items]))
     by_name = {v[1]: v for v in VOLUMES}
@@ -122,7 +136,7 @@ def index_checks(page, tracked):
                 all(p >= 0 for p in pos) and pos == sorted(pos) and page.index('id="download-status"') < pos[0], pos))
     text = plain(block)
     expected = "Published volumes " + " ".join(
-        f"{t}: PDF, {p} pages · {MARKER + ' · ' if t in MARKED else ''}section · decision" for t, _, p, _, _ in VOLUMES)
+        f"{t}: PDF, {p} pages · {MARKER + ' · ' if t in MARKED else ''}section · decision" for t, _, p, _, _ in VOLUMES) + " " + BATCH_TEXT
     out.append(("6. the block's text is exactly titles, page counts and link labels", text == expected, text))
     out.append(("6. no claim word appears in the block", not CLAIM_WORDS.search(text), CLAIM_WORDS.search(text) and CLAIM_WORDS.search(text).group(0)))
     return out
@@ -130,12 +144,13 @@ def index_checks(page, tracked):
 
 page = (ROOT / "docs" / "volumes.html").read_text()
 tracked = tracked_pdfs()
-check("0. the tracked PDFs are the eight published files", tracked == {v[1] for v in VOLUMES}, sorted(tracked))
+check("0. the tracked PDFs are the eight published files and the 34 batch files", tracked == {v[1] for v in VOLUMES} | BATCH_FILES
+      and len(BATCH_FILES) == 34, sorted(tracked))
 for desc, okay, detail in index_checks(page, tracked):
     check(desc, okay, detail)
 
 block = (block_of(page) or [""])[0]
-items = re.findall(r"      <li>.*?</li>\n", block)
+items = [i for i in re.findall(r"      <li>.*?</li>\n", block) if BATCH_ITEM not in i]
 
 
 def negative(label, mutated, tracked_set=tracked):
@@ -159,6 +174,13 @@ if block and len(items) == len(VOLUMES):
     negative("the working-draft marker dropped", page.replace(items[6], items[6].replace(" · working draft", "", 1), 1))
     negative("the working-draft marker on another volume", page.replace(items[5], items[5].replace("270 pages · ", "270 pages · working draft · ", 1), 1))
     negative("another marker in place of it", page.replace(items[6], items[6].replace("working draft", "final", 1), 1))
+    negative("the batch item dropped", page.replace("      " + BATCH_ITEM + "\n", "", 1))
+    negative("the batch item without its draft label", page.replace(BATCH_ITEM, BATCH_ITEM.replace("draft archive batch", "archive batch"), 1))
+    negative("the batch item moved first", page.replace("      " + BATCH_ITEM + "\n", "", 1).replace(
+        "      " + items[0], "      " + BATCH_ITEM + "\n      " + items[0], 1))
+    negative("a claim word in the batch item", page.replace(BATCH_ITEM, BATCH_ITEM.replace("34 PDFs", "34 reviewed PDFs"), 1))
+    negative("a batch PDF listed in the block as a volume", page.replace(items[7], items[7] + items[7].replace(
+        "quantum_pcp_continuation_XVI_final.pdf", "qpcp_continuation_17.pdf").replace("Volume XVI", "Volume XVII"), 1))
 else:
     check("negative cases could run (the block has one item per volume)", False, len(items))
 print(f"{'FAILED' if fails else 'passed'}: {fails} failure(s)")
