@@ -196,7 +196,7 @@ XLII_SENTENCE = "Volume XLII is not included in this batch."  # the first decisi
 XLII_LATER = ("Volume XLII was added later, as one file, by a second decision under the archive overlap policy amendment "
               "(see its decision and its row). The first decision excluded it; that exclusion stands as a dated record of "
               "that decision.")
-XLII_TEXT = ("Overlap with open step S114 (screened at main 075de68): §8.5, (8.15)–(8.16), PDF pages 63–64, prints the "
+XLII_TEXT = ("Overlap with step S114, which was open at the screening baseline (main 075de68) and has since been proved in Lean (pull request #333): §8.5, (8.15)–(8.16), PDF pages 63–64, prints the "
              "operator form of S114's first inequality in a W-scaled version, with a remark on PDF page 65 on the hypothesis "
              "used; the degenerate cases, the ground-energy form and the second inequality for general t are not printed "
              "there (the case t = 1/2 is on PDF page 70). The AI prose comparison judges that the remaining steps can be "
