@@ -10,7 +10,7 @@ on:
 
 permissions:
   issues: write
-  # To read reviewers.json on main through the API (nothing is checked out).
+  # Read-only. The reply no longer reads reviewers.json (agent-review pilot reconciliation); nothing is checked out.
   contents: read
 
 jobs:

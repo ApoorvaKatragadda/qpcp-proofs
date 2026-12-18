@@ -14,17 +14,28 @@ cd "$(dirname "$0")/../.."
 SANDBOX=()
 if [ "${1:-}" = "--no-sandbox" ]; then SANDBOX=(--no-sandbox); shift; fi
 WORK_ROOT="${1:-$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/qpcp-witness-XXXXXXXX")}"
+mkdir -p "$WORK_ROOT"
 W=tests/witness
 fails=0
+# The verifier's exit statuses (scripts/sandbox_verify.py): 0 ACCEPTED, 1 REJECTED, 2 FAULT. Each case must give
+# its verdict line AND the matching status: 0 for an accepted case, 1 for a rejected one. A fault, any other status,
+# a timeout (status 124 from `timeout`) or a missing verdict line fails the case.
+CASE_TIMEOUT="${QPCP_WITNESS_CASE_TIMEOUT:-3600}"
+TIMEOUT=()
+if command -v timeout > /dev/null; then TIMEOUT=(timeout "$CASE_TIMEOUT"); fi
 case_() {  # name expected-prefix expected-substring args...
   local name=$1 want=$2 why=$3; shift 3
-  local out
-  out=$(QPCP_WORK="$WORK_ROOT/$name" python3 -I scripts/sandbox_verify.py "${SANDBOX[@]}" "$@" 2>/dev/null \
-        | grep -E '^(ACCEPTED|REJECTED|FAULT)' | tail -1)
-  if [[ "$out" == "$want"* && "$out" == *"$why"* ]]; then
-    echo "  ok    $name: $out"
+  local raw out status expect
+  case "$want" in ACCEPTED*) expect=0 ;; REJECTED*) expect=1 ;; *) expect=none ;; esac
+  raw=$(QPCP_WORK="$WORK_ROOT/$name" "${TIMEOUT[@]}" python3 -I scripts/sandbox_verify.py "${SANDBOX[@]}" "$@" 2>"$WORK_ROOT/$name.stderr")
+  status=$?
+  out=$(printf '%s\n' "$raw" | grep -E '^(ACCEPTED|REJECTED|FAULT)' | tail -1)
+  if [[ "$status" == "$expect" && "$out" == "$want"* && "$out" == *"$why"* ]]; then
+    echo "  ok    $name: [exit $status] $out"
   else
-    echo "  FAIL  $name: got [$out], want [$want … $why]"; fails=$((fails + 1))
+    echo "  FAIL  $name: got [exit $status] [$out], want [exit $expect] [$want … $why]"
+    tail -5 "$WORK_ROOT/$name.stderr" 2>/dev/null | sed 's/^/          /'
+    fails=$((fails + 1))
   fi
 }
 L1=(witness L900901); L2=(witness L900902)

@@ -265,11 +265,17 @@ Approvals, including from anyone listed in `reviewers.json`, are advice: no
 approval opens a statement. A pilot route (agent-reviewed statements in the
 program `gap`: one eligible approval from a reviewer in
 `admissions/agent-review/registry.json`, bound to a review record checked by
-`scripts/agent_review.py`, with a kernel-checked witness from
-`scripts/sandbox_verify.py witness`, and your hand merge) is drafted and not
-in force; the registry is empty. `reviewers.json` and `accepting.statementReviewers`
-in `status.json` are legacy, still read by `proposal.yml`; `accepting.statements`
-is `false`.
+`scripts/agent_review.py` against its captured evidence, with a kernel-checked
+witness from `scripts/sandbox_verify.py witness`, and your hand merge) is
+drafted and not in force; the registry is empty and records no effective
+policy. Under it, the audit of the first ten is an agent audit by a third
+declared operator: a weaker assurance, labelled as such, and not a specialist
+review. The ten-attempt allowance is cumulative and does not refill, and
+widening it, or admitting statements automatically, still needs the
+identified qualified person's review. `reviewers.json` and
+`accepting.statementReviewers` in `status.json` are legacy: nothing reads them
+to decide anything (`proposal.yml` no longer reads `reviewers.json`);
+`accepting.statements` is `false`.
 
 When it is enabled, admission will be your act alone, as set out in the #160
 plan (revision 2, section 1.4), and only after the dated policy replacement is

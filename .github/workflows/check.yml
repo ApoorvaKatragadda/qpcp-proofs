@@ -553,6 +553,9 @@ jobs:
       - name: Agent-review pilot (drafted, not enabled) - empty registry, eligibility, bound review records, separate origin / review class / verdict
         run: python3 -I tests/test_agent_review.py
 
+      - name: Agent-review pilot - the witness harness requires the verifier's exit status (stand-in verifiers, no Lean)
+        run: python3 -I tests/test_witness_harness.py
+
       - name: The admissions register (#160 amendment, section 4) is well formed, names the posted amendment and its instant, and marks each of H1-H4 resolved by an existing entry or open
         run: python3 -I tests/test_admissions_register.py
 

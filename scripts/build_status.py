@@ -444,6 +444,7 @@ def read_tree(root=ROOT):
         program = re.search(r"^\s*PROGRAM:\s*([a-z0-9-]+)\s*$", src, re.M)
         plain = re.search(r"^\s*PLAIN:\s*(.+?)\s*$", src, re.M)
         rec = root / agent_review.RECORD_DIR / f"{path.stem}.json"
+        record = agent_review.load_json(rec) if agent_review.regular(rec) else None
         lemmas.append({
             "id": path.stem,
             "program": program.group(1) if program else "",
@@ -451,7 +452,14 @@ def read_tree(root=ROOT):
             # Agent-review pilot: the statement's blob and its review record on this tree, if any
             # (a regular file only); scripts/agent_review.py judges them. Never a label.
             "blob": agent_review.blob_id(path.read_bytes()),
-            "reviewRecord": agent_review.load_json(rec) if rec.is_file() and not rec.is_symlink() else None,
+            "reviewRecord": record,
+            # The statement as it is now (blob, PROGRAM, PLAIN, inputs), the record's captured evidence, and the
+            # commit that last changed the record, so the feed links the exact record version it judged.
+            "reviewActual": agent_review.actual_of(root, path.stem),
+            "reviewEvidence": agent_review.evidence_reader(root, record),
+            "reviewRecordCommit": (subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%H", "HEAD", "--",
+                                                   str(rec.relative_to(root))], capture_output=True, text=True).stdout.strip()
+                                   or None) if record is not None else None,
         })
     steps = load("steps.json", [])
     admissions = {s["id"]: a for s in steps for a in [admission_of(s, root)] if a}
@@ -467,6 +475,7 @@ def read_tree(root=ROOT):
         # The agent-review registry on this tree (main's, when the feed is built), and its blob id.
         "agentRegistry": agent_review.load_json(reg_path) if reg_ok else None,
         "agentRegistryBlob": agent_review.blob_id(reg_path.read_bytes()) if reg_ok else None,
+        "agentGit": agent_review.GitView(root),
         "programs": load("programs.json", []),
         "retired": set(load("retired.json", [])),
         "reviewers": load("reviewers.json", []),
@@ -663,7 +672,8 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
         "section": program_title.get(l["program"], l["program"] or "Other"),
         "retired": False, "replacedBy": "", "exercise": False,
         "difficulty": None, "deps": [], "background": [], "admission": None, "label": None,
-        "blob": l.get("blob"), "reviewRecord": l.get("reviewRecord"),
+        "blob": l.get("blob"), "reviewRecord": l.get("reviewRecord"), "reviewActual": l.get("reviewActual"),
+        "reviewEvidence": l.get("reviewEvidence"), "reviewRecordCommit": l.get("reviewRecordCommit"),
     } for l in tree["lemmas"]]
 
     people = {}
@@ -761,12 +771,16 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
         if sid.startswith("S"):
             # Founding and maintainer-admitted steps never take the agent-reviewed class.
             review = {"reviewClass": "maintainer-admitted" if r["admission"] else "unclassified", "reviewState": None,
-                      "reviewLabel": None, "reviewRecord": None, "reviewInternal": False}
+                      "reviewLabel": None, "reviewRecord": None, "reviewRecordCommit": None, "reviewProblems": [],
+                      "reviewInternal": False, "reviewClassification": None, "reviewSubstantive": None}
         else:
-            reg = tree.get("agentRegistry")
-            review = (agent_review.review_of(sid, r.get("reviewRecord"), reg, tree.get("agentRegistryBlob"), r.get("blob"),
-                                             disputed=disputed)
-                      if isinstance(reg, dict) else agent_review.review_of(sid, None, None, None, None))
+            # Judged against the registry, the record's captured evidence, Git and the statement as it is now;
+            # a malformed record or date makes this row `invalid`, never an exception (other rows are unaffected).
+            review = agent_review.review_of(
+                sid, r.get("reviewRecord"), tree.get("agentRegistry"), actual=r.get("reviewActual") or {},
+                ev=r.get("reviewEvidence") or (lambda name: None), git=tree.get("agentGit"),
+                now=(now or datetime.now(timezone.utc)).replace(tzinfo=None, microsecond=0), disputed=disputed,
+                record_commit=r.get("reviewRecordCommit"))
         if status != "retired":
             count["origin"][origin] += 1
             count["reviewClass"][review["reviewClass"]] += 1
@@ -942,7 +956,7 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
         # always; a new statement only once a listed reviewer approves it.
         # "statements": False: contributed admission is not yet enabled; a proposed statement is shown as
         # proposed, not admitted, and only the maintainer admits one (#160). "statementReviewers" is the
-        # legacy reviewers.json count, still published for proposal.yml's era; it opens nothing.
+        # legacy reviewers.json count, still published; nothing reads it to decide anything, and it opens nothing.
         "accepting": {"proofs": True, "refutations": True, "statements": False,
                       "statementReviewers": len(tree.get("reviewers", []))},
         "openPullCount": len(open_pulls),

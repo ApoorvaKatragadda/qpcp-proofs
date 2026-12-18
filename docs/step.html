@@ -125,7 +125,9 @@
     }
     if (s.origin === "contributed") {
       var rv = [el("span", { text: Q.reviewLine(s) + " " })];
-      if (s.reviewRecord) rv.push(Q.link(Q.repoUrl + "/blob/main/" + s.reviewRecord, "review record"));
+      // The exact record version the feed judged (its commit), never the moving main.
+      if (s.reviewRecord && s.reviewRecordCommit) rv.push(Q.link(Q.repoUrl + "/blob/" + s.reviewRecordCommit + "/" + s.reviewRecord, "review record"));
+      if (Q.reviewClassLine(s)) rv.push(el("div", { text: Q.reviewClassLine(s) }));
       if (s.reviewClass === "agent-reviewed" && s.reviewInternal)
         rv.push(el("div", { class: "muted", text: "The reviewer's declared operator is the maintainer (an internal review)." }));
       table.appendChild(row("Statement review", rv));

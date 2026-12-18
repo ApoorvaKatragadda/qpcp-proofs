@@ -133,6 +133,12 @@
         st.status = "unknown";
         s.count[was] = Math.max(0, (s.count[was] || 0) - 1);
         s.count.unknown = (s.count.unknown || 0) + 1;
+        // The agent-reviewed subtotal follows the same filter: a verdict without verified file evidence is not
+        // counted as proved or refuted there either. The statement's review itself (the total) is unchanged.
+        var ar = s.count.agentReviewed;
+        if (st.reviewClass === "agent-reviewed" && ar && (was === "proved" || was === "refuted")) {
+          ar[was] = Math.max(0, (ar[was] || 0) - 1);
+        }
         var p = byProgram[st.program];
         if (p && p.count) {
           p.count[was] = Math.max(0, (p.count[was] || 0) - 1);
@@ -335,7 +341,9 @@
   var REVIEW_NOT = {
     missing: "No agent-review record; not shown as reviewed.",
     invalid: "Agent-review record does not pass its checks; not shown as reviewed.",
-    stale: "Agent-review record no longer matches the statement or the registry on main; not shown as reviewed.",
+    held: "Agent-review decision held: its evidence or the effective policy is missing; not shown as reviewed.",
+    stale: "Agent-review record no longer matches the statement or its inputs; not shown as reviewed.",
+    reassess: "The reviewer's or proposer's eligibility has since ended; held for reassessment; not shown as reviewed.",
     suspended: "Agent-review record suspended; not shown as reviewed.",
     disputed: "Statement disputed; not shown as reviewed.",
     superseded: "Agent-review record superseded; not shown as reviewed."
@@ -344,6 +352,19 @@
     if (!s || s.origin !== "contributed") return "";
     if (s.reviewClass === "agent-reviewed" && s.reviewState === "valid" && s.reviewRecord) return REVIEW_LABEL;
     return REVIEW_NOT[s.reviewState] || REVIEW_NOT.missing;
+  }
+
+  /* The record's classification and its substantive case, for an agent-reviewed statement only. */
+  var REVIEW_SUBSTANTIVE = { "kernel-checked": "a substantive instance was kernel-checked",
+    assessed: "a substantive instance was assessed in prose (not kernel-checked)",
+    "not-applicable": "no substantive instance applies (explained in the record)",
+    unknown: "no substantive instance was found (unknown, not impossible)" };
+  function reviewClassLine(s) {
+    if (!s || s.reviewClass !== "agent-reviewed" || s.reviewState !== "valid") return "";
+    var k = ADMISSION_KIND[s.reviewClassification];
+    if (!k) return "";
+    return "Classified as: " + k + "; " + (REVIEW_SUBSTANTIVE[s.reviewSubstantive] || REVIEW_SUBSTANTIVE.unknown) +
+      ". The accepted witness shows feasibility only.";
   }
 
   /* "Agent-reviewed statements, counted apart: 2 (1 proved, 0 refuted)." or "" when there are none. */
@@ -494,7 +515,7 @@
     loadVerifiedStatus: function (maxAgeMs) { return loadStatus(maxAgeMs).then(enforceVerified); }, loadReleases: loadReleases, stamp: stamp, chrome: chrome, fail: fail,
     verificationLine: verificationLine, availability: availability,
     admissionLine: admissionLine, admissionCounts: admissionCounts, labelLine: labelLine,
-    reviewLine: reviewLine, reviewCounts: reviewCounts, reviewLabel: REVIEW_LABEL, reviewNot: REVIEW_NOT,
+    reviewLine: reviewLine, reviewCounts: reviewCounts, reviewClassLine: reviewClassLine, reviewLabel: REVIEW_LABEL, reviewNot: REVIEW_NOT,
     admissionKind: ADMISSION_KIND, admissionClass: ADMISSION_CLASS,
     // For tests/test_site_fallback.py: the builder the pages use when the feed is unavailable.
     _buildFromApi: build,

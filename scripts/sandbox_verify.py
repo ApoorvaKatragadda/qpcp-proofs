@@ -1022,6 +1022,20 @@ def scan_witness(ident, data):
         raise check.Rejected(f"the file must declare `theorem QPCP.Witness.{ident}`")
 
 
+def checker_versions():
+    """The toolchain, Mathlib revision and scripts tree of this checkout (None where unavailable)."""
+    tc = ROOT / "lean-toolchain"
+    try:
+        mathlib = next(p["rev"] for p in json.loads((ROOT / "lake-manifest.json").read_text())["packages"]
+                       if p.get("name") == "mathlib")
+    except (OSError, ValueError, KeyError, StopIteration):
+        mathlib = None
+    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", "HEAD:scripts"], capture_output=True, text=True)
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "scripts"], capture_output=True, text=True)
+    return {"toolchain": tc.read_text().strip() if tc.is_file() else None, "mathlib": mathlib,
+            "scriptsTree": r.stdout.strip() if r.returncode == 0 and not dirty.stdout.strip() else None}
+
+
 def cmd_witness(env, opts, ident, file, lemma_file=None):
     if not re.fullmatch(r"S\d{3,6}|L\d{1,9}", ident):
         raise Fault(f"bad id: {ident}")
@@ -1060,6 +1074,8 @@ def cmd_witness(env, opts, ident, file, lemma_file=None):
         "statementBlob": (hashlib.sha1(b"blob %d\0" % len(mods[module_of('lemma', ident)].data)
                                        + mods[module_of('lemma', ident)].data).hexdigest()
                           if ident.startswith("L") else None),
+        # The versions that ran this check, for the agent-review record (scripts/agent_review.py compares them).
+        **checker_versions(),
     }))
     if new.verdict == "ACCEPTED":
         print(f"ACCEPTED: witness {ident}")
