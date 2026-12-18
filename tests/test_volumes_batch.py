@@ -411,8 +411,8 @@ for label, mutated, dg in (
         ("a score in an attribute", page.replace("<table id=", f'<table title="{score}" id=', 1), digest),
         ("an entity-encoded score", page.replace("</main>", f"<p>{score.replace('/', '&#47;')}</p></main>", 1), digest),
         ("a wrong manifest digest", page, "0" * 64),
-        ("a placeholder decision date", page.replace(UNDECIDED, "[date]", 1), digest),
-        ("a date without a time and zone", page.replace(UNDECIDED, "Dec 18, 2026", 1), digest)):
+        ("a placeholder decision date", re.sub(r'(<span id="batch-decision-date">)[^<]*', r"\g<1>[date]", page, count=1), digest),
+        ("a date without a time and zone", re.sub(r'(<span id="batch-decision-date">)[^<]*', r"\g<1>Dec 18, 2026", page, count=1), digest)):
     check(f"negative: {label} fails", mutated != "" and bool(page_problems(mutated, dg)))
 check("negative cases had rows to mutate", bool(rows and xliii_row and xr and nr))
 check("negative: an unchanged file altered is noticed",
