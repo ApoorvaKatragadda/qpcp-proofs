@@ -20,7 +20,9 @@ Table-driven, standard library only, no network. Fixture accounts and operators 
      never takes the class; the label text and the not-reviewed texts are the same in the feed and on
      the site; the step page never reads `human-reviewed` for a contributed statement.
   5. Feed: origin, review class and the proof verdict are separate fields and counts, with a separate
-     agent-reviewed subtotal; a `human-reviewed` label cannot upgrade a contributed statement.
+     agent-reviewed subtotal; a `human-reviewed` label cannot upgrade a contributed statement. 5b runs the
+     real builder (build_status.assemble) on main's tree plus fixture rows (valid, missing, stale), with and
+     without a `human-reviewed` label, and checks every S step on main is unchanged in class.
 """
 import copy
 import hashlib
@@ -211,5 +213,59 @@ check("5. origin, review class and the agent-reviewed subtotal are counted apart
       all(k in bs for k in ('"origin": {"maintainer": 0, "contributed": 0}', '"agentReviewed": {"total": 0, "proved": 0, "refuted": 0}',
                             '"reviewClass": {"maintainer-admitted": 0, "unclassified": 0, "agent-reviewed": 0, "none": 0}')))
 check("5. each step carries origin and review fields beside its status", '"origin": origin, **review,' in bs)
+
+# 5b. feed, behaviour: the real builder (assemble) on main's tree plus fixture rows ---------------
+bspec = importlib.util.spec_from_file_location("build_status", ROOT / "scripts" / "build_status.py")
+bs = importlib.util.module_from_spec(bspec)
+bspec.loader.exec_module(bs)
+
+
+def issue(n, labels):
+    return {"number": n, "title": f"L{n}", "state": "open", "labels": [{"name": l} for l in labels],
+            "html_url": f"https://example.invalid/issues/{n}", "assignees": [], "created_at": "2026-12-18T00:00:00Z",
+            "user": {"login": f"example-proposer-{n}"}}
+
+
+def fixture_record(sid):
+    r = copy.deepcopy(GOOD)
+    r["statement"]["id"], r["statement"]["path"] = sid, f"QPCP/Lemmas/{sid}.lean"
+    return r
+
+
+base_tree = bs.read_tree(ROOT)
+tree = copy.deepcopy(base_tree)
+tree["agentRegistry"], tree["agentRegistryBlob"] = REG, REG_BLOB
+tree["lemmas"] = list(tree["lemmas"]) + [
+    {"id": "L904", "program": "gap", "title": "fixture: valid record", "blob": BLOB, "reviewRecord": fixture_record("L904")},
+    {"id": "L905", "program": "gap", "title": "fixture: no record", "blob": BLOB, "reviewRecord": None},
+    {"id": "L906", "program": "gap", "title": "fixture: stale blob", "blob": "d" * 40, "reviewRecord": fixture_record("L906")}]
+plain = bs.assemble(copy.deepcopy(tree), [issue(904, []), issue(905, []), issue(906, [])], [], [], [], record=None, repo="o/r")
+labelled = bs.assemble(copy.deepcopy(tree), [issue(904, ["human-reviewed"]), issue(905, ["human-reviewed"]), issue(906, [])],
+                       [], [], [], record=None, repo="o/r")
+main_only = bs.assemble(copy.deepcopy(base_tree), [], [], [], [], record=None, repo="o/r")
+row = lambda doc, sid: next((x for x in doc["steps"] if x["id"] == sid), None)
+for doc, name in ((plain, "without"), (labelled, "with a human-reviewed label")):
+    a, m, st = row(doc, "L904"), row(doc, "L905"), row(doc, "L906")
+    check(f"5b. ({name}) a valid record: agent-reviewed, contributed, label exact, never `reviewed`",
+          a and a["origin"] == "contributed" and a["reviewClass"] == "agent-reviewed" and a["reviewLabel"] == ar.LABEL
+          and a["reviewed"] is False and a["status"] in ("open", "claimed"), a)
+    check(f"5b. ({name}) no record: class none, state missing, never `reviewed`",
+          m and m["reviewClass"] == "none" and m["reviewState"] == "missing" and m["reviewed"] is False, m)
+    check(f"5b. ({name}) a stale blob: not reviewed", st and st["reviewState"] == "stale" and st["reviewClass"] == "none", st)
+    check(f"5b. ({name}) counts: one agent-reviewed, three contributed, apart from the verdict counts",
+          doc["count"]["agentReviewed"] == {"total": 1, "proved": 0, "refuted": 0}
+          and doc["count"]["reviewClass"]["agent-reviewed"] == 1 and doc["count"]["origin"]["contributed"] == 3,
+          (doc["count"]["agentReviewed"], doc["count"]["reviewClass"], doc["count"]["origin"]))
+check("5b. a human-reviewed label changes no class, count or subtotal",
+      plain["count"]["humanReviewed"] == labelled["count"]["humanReviewed"]
+      and plain["count"]["reviewClass"] == labelled["count"]["reviewClass"]
+      and plain["count"]["agentReviewed"] == labelled["count"]["agentReviewed"])
+srows = [x for x in main_only["steps"] if x["id"].startswith("S")]
+check("5b. on main's tree every S step keeps its admission and takes no agent-review class",
+      srows and all(x["origin"] == "maintainer" and x["reviewClass"] in ("maintainer-admitted", "unclassified")
+                    and x["reviewLabel"] is None and (x["reviewClass"] == "maintainer-admitted") == bool(x["admission"]) for x in srows))
+check("5b. on main's tree nothing is agent-reviewed", main_only["count"]["agentReviewed"]["total"] == 0
+      and main_only["count"]["reviewClass"]["agent-reviewed"] == 0)
+
 print(f"{'FAILED' if fails else 'passed'}: {fails} failure(s)")
 sys.exit(1 if fails else 0)

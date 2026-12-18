@@ -42,5 +42,11 @@ case_ sorry-kernel      "REJECTED" "sorryAx" --skip-scan-for-tests "${L1[@]}" $W
 case_ axiom-scan        "REJECTED" "axiom" "${L1[@]}" $W/L900901.axiom.lean $W/L900901.lemma.lean
 case_ axiom-kernel      "REJECTED" "feasible" --skip-scan-for-tests "${L1[@]}" $W/L900901.axiom.lean $W/L900901.lemma.lean
 case_ wrong-statement   "REJECTED" "binder 2 has a different type" "${L2[@]}" $W/L900902.wrong-statement.lean $W/L900902.lemma.lean
+# The shape of the open steps: a type, its instances and matrix hypotheses (a fixture, then S113 itself
+# through the founding-statement branch, whose statement comes from main's trusted build).
+case_ instances-honest  "ACCEPTED: witness L900905" "" witness L900905 $W/L900905.honest.lean $W/L900905.lemma.lean
+case_ instances-wrong   "REJECTED" "binder 4 has a different type" witness L900905 $W/L900905.wrong-instance.lean $W/L900905.lemma.lean
+case_ s113-honest       "ACCEPTED: witness S113" "" witness S113 $W/S113.honest.lean
+case_ s113-wrong        "REJECTED" "binder 10 has a different type" witness S113 $W/S113.wrong-hypothesis.lean
 echo "witness cases: $fails failure(s)"
 exit $((fails > 0))

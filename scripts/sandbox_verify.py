@@ -539,7 +539,7 @@ def tree_modules():
 
 
 def contributed(name):
-    return any(name.startswith(f.replace("/", ".") + ".") for f in CONTRIB_FOLDERS.values())
+    return any(name.startswith(CONTRIB_FOLDERS[k].replace("/", ".") + ".") for k in RECORD_KINDS)
 
 
 def closure(selected, mods):
@@ -958,7 +958,7 @@ def write_evidence(env, opts, selected, mods, locations=None):
 
 
 def cmd_contribution(env, opts, kind, ident, file):
-    if kind not in CONTRIB_FOLDERS:
+    if kind not in RECORD_KINDS:  # a witness is never a contribution: see `witness`
         raise Fault("kind must be proof, refutation or lemma")
     if not re.fullmatch(r"S\d{3,6}|L\d{1,9}", ident) or (kind == "lemma" and not ident.startswith("L")):
         raise Fault(f"bad id: {ident}")
