@@ -556,5 +556,41 @@ if r is not None:
           out.get("a") == {"total": 3, "proved": 1, "refuted": 0} and out.get("proved") == 1 and out.get("refuted") == 0, out)
     check("8. R4: the displayed subtotal agrees", out.get("line") == "Agent-reviewed statements, counted apart: 3 (1 proved, 0 refuted).", out)
 
+
+# 9. The scripts tree id recorded with a witness result is Git's own tree id, computed without a process.
+vspec = importlib.util.spec_from_file_location("sandbox_verify_tree", ROOT / "scripts" / "sandbox_verify.py")
+sv = importlib.util.module_from_spec(vspec)
+vspec.loader.exec_module(sv)
+with tempfile.TemporaryDirectory() as td:
+    tree = Path(td) / "t"
+    (tree / "sub" / "deeper").mkdir(parents=True)
+    (tree / "empty").mkdir()
+    (tree / "a.py").write_text("print(1)\n")
+    (tree / "run.sh").write_text("#!/bin/sh\n")
+    (tree / "run.sh").chmod(0o755)
+    (tree / "sub" / "b.txt").write_bytes(b"\x00binary\n")
+    (tree / "sub" / "deeper" / "c").write_text("c")
+    (tree / "sub.x").write_text("orders after the folder sub/ in Git")
+    (tree / "link").symlink_to("a.py")
+    (tree / "__pycache__").mkdir()
+    (tree / "__pycache__" / "a.pyc").write_bytes(b"x")
+    (tree / ".DS_Store").write_bytes(b"x")
+    (tree / ".gitignore").write_text("__pycache__/\n.DS_Store\n")
+    g = ["git", "-C", str(tree), "-c", "core.fileMode=true", "-c", "core.symlinks=true"]
+    subprocess.run(g[:3] + ["init", "-q"], check=True)
+    subprocess.run(g + ["add", "-A"], check=True)
+    want = subprocess.run(g + ["write-tree"], check=True, capture_output=True, text=True).stdout.strip()
+    check("9. the computed scripts tree id equals Git's (modes, symlink, nesting, name order; __pycache__, .DS_Store and empty folders left out)",
+          sv._git_tree_id(tree) == want, (sv._git_tree_id(tree), want))
+    (tree / "a.py").write_text("print(2)\n")
+    check("9. an uncommitted change gives a different tree id", sv._git_tree_id(tree) != want)
+real = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "scripts"], capture_output=True, text=True)
+if real.returncode == 0 and not real.stdout.strip():
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD:scripts"], capture_output=True, text=True).stdout.strip()
+    check("9. for this clean checkout, checker_versions() reports HEAD's scripts tree", sv.checker_versions()["scriptsTree"] == head,
+          (sv.checker_versions()["scriptsTree"], head))
+else:
+    print("  skip  9. scripts/ has uncommitted changes or no Git here; the fixture comparison above still ran")
+
 print(f"{'FAILED' if fails else 'passed'}: {fails} failure(s)")
 sys.exit(1 if fails else 0)

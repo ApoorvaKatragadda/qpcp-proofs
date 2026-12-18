@@ -1024,11 +1024,11 @@ def scan_witness(ident, data):
 
 def _git_tree_id(path):
     """The Git tree id that `path` would have if committed as it is: computed from the files themselves, with no
-    process started (so it is the tree actually run, not the last commit's). __pycache__ is skipped (ignored by
-    the repository); any other uncommitted change gives a different id, which then matches no record."""
+    process started (so it is the tree actually run, not the last commit's). .git, __pycache__ and .DS_Store are skipped
+    (never recorded or ignored by the repository); any other uncommitted change gives a different id, which then matches no record."""
     entries = []
     for e in os.scandir(path):
-        if e.name == "__pycache__":
+        if e.name in (".git", "__pycache__", ".DS_Store"):
             continue
         if e.is_symlink():
             mode, data = b"120000", hashlib.sha1(b"blob %d\0" % len(os.readlink(e.path).encode()) + os.readlink(e.path).encode()).digest()
