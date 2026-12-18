@@ -327,6 +327,33 @@
       (s.reviewed ? "reviewed by a human specialist" : "not reviewed by a specialist") + ".";
   }
 
+  /* A contributed statement's review standing (agent-review pilot). Origin, review class and the
+     proof verdict are separate fields. Only a valid, current record shows the agent-reviewed label;
+     anything else says it is not shown as reviewed. A `human-reviewed` label is never read here.
+     Founding and maintainer-admitted steps: "". */
+  var REVIEW_LABEL = "Agent-reviewed statement; operator separation declared, unverified; no specialist review.";
+  var REVIEW_NOT = {
+    missing: "No agent-review record; not shown as reviewed.",
+    invalid: "Agent-review record does not pass its checks; not shown as reviewed.",
+    stale: "Agent-review record no longer matches the statement or the registry on main; not shown as reviewed.",
+    suspended: "Agent-review record suspended; not shown as reviewed.",
+    disputed: "Statement disputed; not shown as reviewed.",
+    superseded: "Agent-review record superseded; not shown as reviewed."
+  };
+  function reviewLine(s) {
+    if (!s || s.origin !== "contributed") return "";
+    if (s.reviewClass === "agent-reviewed" && s.reviewState === "valid" && s.reviewRecord) return REVIEW_LABEL;
+    return REVIEW_NOT[s.reviewState] || REVIEW_NOT.missing;
+  }
+
+  /* "Agent-reviewed statements, counted apart: 2 (1 proved, 0 refuted)." or "" when there are none. */
+  function reviewCounts(count) {
+    var a = count && count.agentReviewed;
+    if (!a || !a.total) return "";
+    return "Agent-reviewed statements, counted apart: " + a.total + " (" + (a.proved || 0) + " proved, " +
+      (a.refuted || 0) + " refuted).";
+  }
+
   /* A step's display label (#192). Display only: no statement, status or credit changes. */
   var LABEL_LINE = { definitional: "Definitional compatibility exercise: it states that a phase 1 notion agrees with its general form, and holds essentially by unfolding the definitions. A first-contribution exercise, not a substantive result.",
     "library-application-exercise": "Library-application exercise: a routine consequence of standard library algebra, stated with the project's definitions. A first-contribution exercise, not a novel result or a program target." };
@@ -467,6 +494,7 @@
     loadVerifiedStatus: function (maxAgeMs) { return loadStatus(maxAgeMs).then(enforceVerified); }, loadReleases: loadReleases, stamp: stamp, chrome: chrome, fail: fail,
     verificationLine: verificationLine, availability: availability,
     admissionLine: admissionLine, admissionCounts: admissionCounts, labelLine: labelLine,
+    reviewLine: reviewLine, reviewCounts: reviewCounts, reviewLabel: REVIEW_LABEL, reviewNot: REVIEW_NOT,
     admissionKind: ADMISSION_KIND, admissionClass: ADMISSION_CLASS,
     // For tests/test_site_fallback.py: the builder the pages use when the feed is unavailable.
     _buildFromApi: build,

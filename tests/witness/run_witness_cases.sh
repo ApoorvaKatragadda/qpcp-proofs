@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Witness check (agent-review pilot): every case through scripts/sandbox_verify.py `witness`, the
+# existing compile / replay / export / canonical form / nanoda / verify_export path. Each case must
+# end with its expected verdict and reason. Fixture ids only (L9xxxxx); nothing here is a file of the
+# record. The rejection fixtures necessarily contain `sorry`, `axiom` or an extra `False` premise:
+# they exist to be refused.
+#
+#   tests/witness/run_witness_cases.sh [--no-sandbox] [WORK_ROOT]
+#
+# With bubblewrap (CI on Linux) the steps are sandboxed; --no-sandbox is for machines without it,
+# where the fixtures' Lean code runs unisolated. Exit 0 only if every case gives its expected result.
+set -uo pipefail
+cd "$(dirname "$0")/../.."
+SANDBOX=()
+if [ "${1:-}" = "--no-sandbox" ]; then SANDBOX=(--no-sandbox); shift; fi
+WORK_ROOT="${1:-$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/qpcp-witness-XXXXXXXX")}"
+W=tests/witness
+fails=0
+case_() {  # name expected-prefix expected-substring args...
+  local name=$1 want=$2 why=$3; shift 3
+  local out
+  out=$(QPCP_WORK="$WORK_ROOT/$name" python3 -I scripts/sandbox_verify.py "${SANDBOX[@]}" "$@" 2>/dev/null \
+        | grep -E '^(ACCEPTED|REJECTED|FAULT)' | tail -1)
+  if [[ "$out" == "$want"* && "$out" == *"$why"* ]]; then
+    echo "  ok    $name: $out"
+  else
+    echo "  FAIL  $name: got [$out], want [$want … $why]"; fails=$((fails + 1))
+  fi
+}
+L1=(witness L900901); L2=(witness L900902)
+case_ honest            "ACCEPTED: witness L900901" "" "${L1[@]}" $W/L900901.honest.lean $W/L900901.lemma.lean
+case_ extra-false       "REJECTED" "binder 1 of the statement is not an existential" "${L1[@]}" $W/L900901.extra-false.lean $W/L900901.lemma.lean
+case_ missing-binder    "REJECTED" "binder 3 of the statement is not an existential" "${L1[@]}" $W/L900901.missing-binder.lean $W/L900901.lemma.lean
+case_ separate-and      "REJECTED" "binder 1 of the statement is not an existential" "${L2[@]}" $W/L900902.separate-and.lean $W/L900902.lemma.lean
+case_ separate-theorems "REJECTED" "QPCP.Witness.L900902" "${L2[@]}" $W/L900902.separate-theorems.lean $W/L900902.lemma.lean
+case_ not-forall        "REJECTED" "not a top-level ∀" witness L900903 $W/L900903.any.lean $W/L900903.lemma.lean
+case_ conclusion-false  "REJECTED" "its conclusion is False" witness L900904 $W/L900904.any.lean $W/L900904.lemma.lean
+case_ circular-scan     "REJECTED" "is not allowed in a witness file" "${L1[@]}" $W/L900901.circular.lean $W/L900901.lemma.lean
+case_ circular-kernel   "REJECTED" "(circular)" --skip-scan-for-tests "${L1[@]}" $W/L900901.circular.lean $W/L900901.lemma.lean
+case_ sorry-scan        "REJECTED" "sorry" "${L1[@]}" $W/L900901.sorry.lean $W/L900901.lemma.lean
+case_ sorry-kernel      "REJECTED" "sorryAx" --skip-scan-for-tests "${L1[@]}" $W/L900901.sorry.lean $W/L900901.lemma.lean
+case_ axiom-scan        "REJECTED" "axiom" "${L1[@]}" $W/L900901.axiom.lean $W/L900901.lemma.lean
+case_ axiom-kernel      "REJECTED" "feasible" --skip-scan-for-tests "${L1[@]}" $W/L900901.axiom.lean $W/L900901.lemma.lean
+case_ wrong-statement   "REJECTED" "binder 2 has a different type" "${L2[@]}" $W/L900902.wrong-statement.lean $W/L900902.lemma.lean
+echo "witness cases: $fails failure(s)"
+exit $((fails > 0))

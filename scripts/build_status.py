@@ -45,6 +45,11 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location("qpcp_agent_review", Path(__file__).resolve().parent / "agent_review.py")
+agent_review = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(agent_review)
 
 ROOT = Path(__file__).resolve().parent.parent
 ID = r"(?:S\d{3,6}|L\d{1,9})"
@@ -438,10 +443,15 @@ def read_tree(root=ROOT):
         src = path.read_text(errors="replace")
         program = re.search(r"^\s*PROGRAM:\s*([a-z0-9-]+)\s*$", src, re.M)
         plain = re.search(r"^\s*PLAIN:\s*(.+?)\s*$", src, re.M)
+        rec = root / agent_review.RECORD_DIR / f"{path.stem}.json"
         lemmas.append({
             "id": path.stem,
             "program": program.group(1) if program else "",
             "title": plain.group(1) if plain else path.stem,
+            # Agent-review pilot: the statement's blob and its review record on this tree, if any
+            # (a regular file only); scripts/agent_review.py judges them. Never a label.
+            "blob": agent_review.blob_id(path.read_bytes()),
+            "reviewRecord": agent_review.load_json(rec) if rec.is_file() and not rec.is_symlink() else None,
         })
     steps = load("steps.json", [])
     admissions = {s["id"]: a for s in steps for a in [admission_of(s, root)] if a}
@@ -449,9 +459,14 @@ def read_tree(root=ROOT):
     admitted = added_commits(root, [a["record"] for a in admissions.values()])
     for a in admissions.values():
         a["commit"] = admitted.get(a["record"], "")
+    reg_path = root / agent_review.REGISTRY
+    reg_ok = reg_path.is_file() and not reg_path.is_symlink()
     return {
         "steps": steps,
         "admissions": admissions,
+        # The agent-review registry on this tree (main's, when the feed is built), and its blob id.
+        "agentRegistry": agent_review.load_json(reg_path) if reg_ok else None,
+        "agentRegistryBlob": agent_review.blob_id(reg_path.read_bytes()) if reg_ok else None,
         "programs": load("programs.json", []),
         "retired": set(load("retired.json", [])),
         "reviewers": load("reviewers.json", []),
@@ -648,6 +663,7 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
         "section": program_title.get(l["program"], l["program"] or "Other"),
         "retired": False, "replacedBy": "", "exercise": False,
         "difficulty": None, "deps": [], "background": [], "admission": None, "label": None,
+        "blob": l.get("blob"), "reviewRecord": l.get("reviewRecord"),
     } for l in tree["lemmas"]]
 
     people = {}
@@ -663,7 +679,12 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
              "admitted": {k: 0 for k in ADMISSION_KINDS}, "unclassified": 0,
              # Definitional compatibility exercises (#192), counted apart from both:
              # how many there are, and how many of the proved count they are.
-             "definitional": {"total": 0, "proved": 0}}
+             "definitional": {"total": 0, "proved": 0},
+             # Agent-review pilot: origin and statement-review class, counted apart from each other and
+             # from the proof verdict; agent-reviewed statements have their own subtotal. Not retired.
+             "origin": {"maintainer": 0, "contributed": 0},
+             "reviewClass": {"maintainer-admitted": 0, "unclassified": 0, "agent-reviewed": 0, "none": 0},
+             "agentReviewed": {"total": 0, "proved": 0, "refuted": 0}}
     per_program, out_steps = {}, []
     for r in rows:
         sid = r["id"]
@@ -720,7 +741,9 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
             give(stated["who"], "stated", sid)
         disputed = status != "retired" and "disputed" in names
         # Review by a human specialist is tracked separately from Lean's verdict.
-        reviewed = "human-reviewed" in names
+        # A contributed statement (L<N>) is never marked human-reviewed by the bare label (#160 amendment
+        # §7; agent-review pilot): no promotion procedure exists yet, so the label is ignored for it.
+        reviewed = "human-reviewed" in names and sid.startswith("S")
         if reviewed:
             count["humanReviewed"] += 1
         count[status] += 1
@@ -734,6 +757,23 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
                 count["unclassified"] += 1
         if disputed:
             count["disputed"] += 1
+        origin = "maintainer" if sid.startswith("S") else "contributed"
+        if sid.startswith("S"):
+            # Founding and maintainer-admitted steps never take the agent-reviewed class.
+            review = {"reviewClass": "maintainer-admitted" if r["admission"] else "unclassified", "reviewState": None,
+                      "reviewLabel": None, "reviewRecord": None, "reviewInternal": False}
+        else:
+            reg = tree.get("agentRegistry")
+            review = (agent_review.review_of(sid, r.get("reviewRecord"), reg, tree.get("agentRegistryBlob"), r.get("blob"),
+                                             disputed=disputed)
+                      if isinstance(reg, dict) else agent_review.review_of(sid, None, None, None, None))
+        if status != "retired":
+            count["origin"][origin] += 1
+            count["reviewClass"][review["reviewClass"]] += 1
+            if review["reviewClass"] == "agent-reviewed":
+                count["agentReviewed"]["total"] += 1
+                count["agentReviewed"]["proved"] += status == "proved"
+                count["agentReviewed"]["refuted"] += status == "refuted"
         tally = per_program.setdefault(r["program"], {"proved": 0, "refuted": 0, "pending": 0, "claimed": 0, "open": 0, "retired": 0})
         tally[status] += 1
         out_steps.append({
@@ -745,6 +785,9 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
             "admission": r["admission"],
             # A display label (steps.json "label"), e.g. "definitional" (#192); None otherwise.
             "label": r["label"],
+            # Origin and statement-review class (agent-review pilot), separate from the proof verdict
+            # (`status`). A `human-reviewed` label never sets or upgrades the class.
+            "origin": origin, **review,
             # Filled in below, once every step's status is known.
             "deps": r["deps"], "background": r["background"],
             "claim": claim,

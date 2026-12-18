@@ -550,6 +550,9 @@ jobs:
       - name: Proposals are "proposed, not admitted" (#160 plan revision 2, section 5)
         run: python3 -I tests/test_proposed_label.py
 
+      - name: Agent-review pilot (drafted, not enabled) - empty registry, eligibility, bound review records, separate origin / review class / verdict
+        run: python3 -I tests/test_agent_review.py
+
       - name: The admissions register (#160 amendment, section 4) is well formed, names the posted amendment and its instant, and marks each of H1-H4 resolved by an existing entry or open
         run: python3 -I tests/test_admissions_register.py
 
@@ -707,6 +710,9 @@ jobs:
 
       - name: Attack and honest-contribution tests
         run: tests/run_tests.sh
+
+      - name: Agent-review pilot - feasibility witnesses through the sandboxed compile, export and kernel path (one accepted, every rejection case refused)
+        run: tests/witness/run_witness_cases.sh
 
       # Also after a failed or interrupted full run; not when nothing was planted (#128).
       - name: The planted S900030 and S900031 are unchanged after the full run
