@@ -386,6 +386,11 @@ class GitView:
         r = subprocess.run(["git", "-C", str(self.root), *a], capture_output=True)
         return (r.stdout if binary else r.stdout.decode("utf-8", "replace").strip()) if r.returncode == 0 else None
 
+    def complete(self):
+        """A full Git work tree: not an export (no Git) and not a shallow clone (truncated history). Only a complete
+        one can show that a commit or a registry version does not exist; anything less holds, never invalidates."""
+        return self._git("rev-parse", "--is-inside-work-tree") == "true" and self._git("rev-parse", "--is-shallow-repository") == "false"
+
     def commit(self, c):
         return bool(SHA1.fullmatch(c or "")) and self._git("cat-file", "-e", f"{c}^{{commit}}") is not None
 
@@ -501,8 +506,8 @@ def evidence_problems(rec, ev, git):
         elif blob_id(h) != rec["supersedes"]["blob"]:
             bad.append("the kept predecessor is not the bound one (blob)")
     # Git: the inputs the record names.
-    if git is None:
-        held.append("Git is not available to check the head, base and versions")
+    if git is None or (hasattr(git, "complete") and not git.complete()):
+        held.append("Git is not available, or its history is truncated, to check the head, base and versions")
         return held, bad
     if not git.commit(rec["head"]) or not git.commit(rec["base"]):
         bad.append("the head or base commit does not exist in this repository")

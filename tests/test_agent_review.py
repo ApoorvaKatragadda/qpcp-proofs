@@ -354,11 +354,23 @@ check("5. a schema-valid record is not by itself a supported decision: with no e
 for name in ("statement-preview.zip", "witness.json", "approval.json"):
     st, pb = assess(GOOD, {k: v for k, v in EV.items() if k != name}, ACT)
     check(f"5. missing evidence {name}: held", st == "held" and any("not captured" in x for x in pb), (st, pb))
+import tempfile
+with tempfile.TemporaryDirectory() as td:
+    st, pb = ar.assess("L900901", GOOD, REG, actual=ACT, ev=EV.get, git=ar.GitView(td), now=NOW)
+    check("5. a plain export (no Git): held, never invalid", st == "held" and "truncated" in " ".join(pb), (st, pb))
 check("5. Git unavailable: held", ar.assess("L900901", GOOD, REG, actual=ACT, ev=EV.get, git=None, now=NOW)[0] == "held")
 other = "def QPCP.Lemma.L900901 : Prop := False"
 st, pb = assess(mutate(GOOD, ("rendering", "textSha256"), sha(other)), EV, ACT)
 check("5. probe: an unrelated rendering with its own valid hash is invalid (it is not the captured artifact's text)",
       st == "invalid" and "rendering" in pb[0], (st, pb))
+# Documented limit: offline validation proves consistency, not provenance. A fabricated, self-consistent preview
+# artifact for this PR and head, its digest bound into the record, passes offline; provenance comes from the
+# maintainer's capture at the reread (GitHub's reported artifact digest and review object), repeated by the audit.
+fake_rec, fake_ev, _ = world(text=other)
+st, pb = assess(mutate(GOOD, ("rendering",), fake_rec["rendering"]),
+                dict(EV, **{"statement-preview.zip": fake_ev["statement-preview.zip"]}), ACT)
+check("5. LIMIT (documented): a fabricated self-consistent artifact with its digest bound passes offline - "
+      "provenance is the capture's job, not this check's", st == "valid", (st, pb))
 for desc, path, value in (("head", ("head",), "a" * 40), ("base", ("base",), "b" * 40), ("checker scripts", ("checker", "scripts"), "c" * 40),
                           ("Mathlib", ("mathlib",), "d" * 40), ("toolchain", ("toolchain",), "leanprover/lean4:v4.0.0"),
                           ("input", ("inputs", "lake-manifest.json"), "e" * 40)):
