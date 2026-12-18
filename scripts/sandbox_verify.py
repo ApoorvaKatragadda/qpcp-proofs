@@ -1022,6 +1022,32 @@ def scan_witness(ident, data):
         raise check.Rejected(f"the file must declare `theorem QPCP.Witness.{ident}`")
 
 
+def _git_tree_id(path):
+    """The Git tree id that `path` would have if committed as it is: computed from the files themselves, with no
+    process started (so it is the tree actually run, not the last commit's). __pycache__ is skipped (ignored by
+    the repository); any other uncommitted change gives a different id, which then matches no record."""
+    entries = []
+    for e in os.scandir(path):
+        if e.name == "__pycache__":
+            continue
+        if e.is_symlink():
+            mode, data = b"120000", hashlib.sha1(b"blob %d\0" % len(os.readlink(e.path).encode()) + os.readlink(e.path).encode()).digest()
+        elif e.is_dir():
+            sub = _git_tree_id(e.path)
+            if sub is None:
+                continue
+            mode, data = b"40000", bytes.fromhex(sub)
+        else:
+            body = Path(e.path).read_bytes()
+            mode = b"100755" if os.access(e.path, os.X_OK) else b"100644"
+            data = hashlib.sha1(b"blob %d\0" % len(body) + body).digest()
+        entries.append((e.name.encode() + (b"/" if mode == b"40000" else b""), mode, e.name.encode(), data))
+    if not entries:
+        return None
+    body = b"".join(m + b" " + n + b"\0" + d for _, m, n, d in sorted(entries))
+    return hashlib.sha1(b"tree %d\0" % len(body) + body).hexdigest()
+
+
 def checker_versions():
     """The toolchain, Mathlib revision and scripts tree of this checkout (None where unavailable)."""
     tc = ROOT / "lean-toolchain"
@@ -1030,10 +1056,11 @@ def checker_versions():
                        if p.get("name") == "mathlib")
     except (OSError, ValueError, KeyError, StopIteration):
         mathlib = None
-    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", "HEAD:scripts"], capture_output=True, text=True)
-    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", "scripts"], capture_output=True, text=True)
-    return {"toolchain": tc.read_text().strip() if tc.is_file() else None, "mathlib": mathlib,
-            "scriptsTree": r.stdout.strip() if r.returncode == 0 and not dirty.stdout.strip() else None}
+    try:
+        tree = _git_tree_id(ROOT / "scripts")
+    except OSError:
+        tree = None
+    return {"toolchain": tc.read_text().strip() if tc.is_file() else None, "mathlib": mathlib, "scriptsTree": tree}
 
 
 def cmd_witness(env, opts, ident, file, lemma_file=None):
