@@ -22,6 +22,10 @@ and not a progress figure for the project.
      <p>Progress: 10<span title="x > y">/</span>100</p>, cannot hide it (REVIEW322-R2 R1); the raw-source scan and
      the regex no-gap reading are kept as well. This is a check of the tracked source; it does not show that
      arbitrary JavaScript-generated output is free of scores.
+  3a. The draft archive batch page (docs/volumes-batch.html, Volumes XVII–XLIX and a companion note) shows no
+     score at all, in any of the same readings: it is scanned like every other file outside the two permitted
+     sections, and inserting a score into it (literal, entity-encoded, tag-split or in an attribute) must fail.
+     The older sections keep their exceptions unchanged.
   4. A feed built offline with the real scripts/build_status.py (stand-in GitHub data, as in
      test_feed_archive_io.py) contains no score, in its JSON text or in its decoded and displayed strings.
   Negative cases, on in-memory copies of the text: the score inserted into the index block, into another volume's
@@ -194,9 +198,10 @@ def repo_problems(files):
 
 
 files = tracked_text()
-check("0. the page, the homepage, the site script, the feed builder and the README are among the scanned files",
-      all(f in files for f in ("docs/volumes.html", "docs/index.html", "docs/assets/site.js", "scripts/build_status.py", "README.md")),
-      [f for f in ("docs/volumes.html", "docs/index.html", "docs/assets/site.js", "scripts/build_status.py", "README.md") if f not in files])
+SCANNED = ("docs/volumes.html", "docs/volumes-batch.html", "docs/index.html", "docs/assets/site.js", "scripts/build_status.py",
+           "README.md")
+check("0. the page, the batch page, the homepage, the site script, the feed builder and the README are among the scanned files",
+      all(f in files for f in SCANNED), [f for f in SCANNED if f not in files])
 check(f"0. {len(files)} tracked text files scanned, including the feed fixtures under tests/",
       any(n.startswith("tests/research_fixtures/") for n in files) or not (ROOT / "tests" / "research_fixtures").exists())
 problems = repo_problems(files)
@@ -239,6 +244,14 @@ for form in (ENCODED, SPLIT, "10&#x2F;100", "1<em>2</em>&sol;100", "12/1<ins>0</
             ("the README", lambda f: {**f, "README.md": f["README.md"] + f"\nProgress: {form}\n"})):
         m = mutate(files)
         check(f"negative: {form!r} in {label} fails", m != files and bool(repo_problems(m)), repo_problems(m)[:2])
+# 3a. The batch page: no score anywhere on it, in any reading.
+batch = files.get("docs/volumes-batch.html", "")
+for form in (first, ENCODED, SPLIT, "12/1<ins>0</ins>0", '<img src="x.png" alt="10&#47;100">', QUOTED_GT):
+    m = {**files, "docs/volumes-batch.html": batch.replace("</main>", f"<p>Progress: {form}</p></main>", 1)}
+    check(f"negative: {form!r} on the batch page fails", "</main>" in batch and bool(repo_problems(m)), repo_problems(m)[:2])
+m = {**files, "docs/volumes-batch.html": batch.replace("</table>", f"<tr><td>Progress: {first}</td></tr></table>", 1)}
+check("negative: a score in a batch table row fails", "</table>" in batch and bool(repo_problems(m)), repo_problems(m)[:2])
+
 # REVIEW322-R2 R1: a quoted ">" inside an attribute must not end the tag for the readings. The exact fragment,
 # inserted where the reviewer's probe put it: before the homepage's </main>, and as a second score inside the
 # Volume XVI section.
