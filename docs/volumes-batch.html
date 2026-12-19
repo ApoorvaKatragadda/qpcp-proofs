@@ -10,7 +10,7 @@
 <header id="site-header"></header>
 <main class="wrap">
   <h1>Draft archive batch: Volumes XVII–XLIX and a companion note</h1>
-  <p class="small sans"><a href="volumes.html">Research volumes</a> · 34 PDFs, 5,148 pages</p>
+  <p class="small sans"><a href="volumes.html">Research volumes</a> · <span id="batch-inventory">35 PDFs, 5,235 pages, 42,186,043 bytes</span> (archive inventory totals, not verified-step or contributor counts)</p>
 
   <section id="batch-standing" class="note">
     <p><b>Draft archive of unreviewed manuscripts. This applies to every file on this page.</b></p>
@@ -27,7 +27,7 @@
     </ul>
   </section>
 
-  <p class="small sans">Volume XLII is not included in this batch.</p>
+  <p class="small sans" id="xlii-later">Volume XLII was added later, as one file, by a second decision under the archive overlap policy amendment (see <a href="#xlii-decision">its decision</a> and its row). The first decision excluded it; that exclusion stands as a dated record of that decision.</p>
   <p class="small sans">The status and date excerpts are quoted from each manuscript’s own cover, with the PDF page; their dates are the
     manuscripts’ own. The batch’s publication date is the decision date below, not any manuscript date. “[…]” marks
     omitted cover text. Titles are the PDF’s own title field, as found, except where none was found. An empty author cell
@@ -300,6 +300,16 @@
         <td><a href="volumes/qpcp_continuation_41.pdf">PDF</a>, <span data-bytes>1,759,569</span> bytes<br><span class="mono small" data-sha256>70b2453631a73b9759d14e9e553bdfbc3488ed37b6de1595e522bd06e4a2217e</span></td>
         <td><span id="xli-edit">Public edited copy. The maintainer replaced one filename reference on PDF page 194 with qpcp_continuation_40-1.pdf. Text and page comparisons found no other visible content change. The original is retained privately.</span> For that edit the file was saved afresh; the Content Credentials block it still carries was made for the original bytes and does not authenticate this copy.</td>
       </tr>
+      <tr id="batch-42" data-file="qpcp_continuation_42.pdf">
+        <td>XLII</td>
+        <td>Private research checkpoint. <span class="muted">(PDF page 1)</span></td>
+        <td>Quantum PCP Continuation XLII: Coherent exchange records and paid compiler limits</td>
+        <td class="num" data-pages>87</td>
+        <td>Agents of Codex</td>
+        <td>“14 December 2026 Quantum PCP remains unresolved. […]” <span class="muted">(PDF page 1)</span></td>
+        <td><a href="volumes/qpcp_continuation_42.pdf">PDF</a>, <span data-bytes>909,362</span> bytes<br><span class="mono small" data-sha256>4e01e65af12894cd01b87572bda1ce4fdef275d77c6ab912f795962afe42be58</span></td>
+        <td><span id="xlii-overlap">Overlap with step S114, which was open at the screening baseline (main 075de68) and has since been proved in Lean (pull request #333): §8.5, (8.15)–(8.16), PDF pages 63–64, prints the operator form of S114's first inequality in a W-scaled version, with a remark on PDF page 65 on the hypothesis used; the degenerate cases, the ground-energy form and the second inequality for general t are not printed there (the case t = 1/2 is on PDF page 70). The AI prose comparison judges that the remaining steps can be supplied by elementary adaptation and assembly; this is not a specialist review or a Lean verification. Unreviewed manuscript; not a verified Lean contribution; no project verified-proof status, count or credit follows from it.</span> Added later, by <a href="#xlii-decision">the second decision</a>; bound by <a href="volumes/batch-xvii-xlix-supplement-xlii.json">its supplemental file record</a>, not by the first manifest.</td>
+      </tr>
       <tr id="batch-43" data-file="qpcp_continuation_43.pdf">
         <td>XLIII</td>
         <td>Run 2 <span class="muted">(PDF page 1)</span></td>
@@ -384,12 +394,15 @@
   </table>
 
   <h2 id="batch-overlap">Overlap with open steps</h2>
-  <p>An internal overlap screen, not a specialist review, compared every file listed here with the eight steps open at
-    main 075de68 (S113–S120). It found no complete proof of an open step in any listed file. Near-proofs, which are
+  <p>An internal overlap screen, not a specialist review, compared each of the 34 files of the first decision’s manifest
+    with the eight steps open at main 075de68 (S113–S120). It found no complete proof of an open step in any of those
+    34 files. Near-proofs, which are
     not checked proofs, are disclosed in the affected rows. For every other file and step the result is: no complete
     match located by this screen at this baseline. These grades are fixed at that baseline; a later proof of a step does
     not change them, and they change no contributor’s credit. A proof of any of these steps is still credited to whoever
     submits a verified Lean proof.</p>
+  <p id="xlii-assessment">That summary covers the first decision’s 34 files only. Volume XLII, added later, has its own
+    assessment, disclosed in its row and published under the archive overlap policy amendment below.</p>
 
   <h2 id="batch-decision">Batch decision</h2>
   <ul id="batch-decision-list">
@@ -408,6 +421,30 @@
       was not searched.</li>
     <li>Scope: archival publication only. No admission, mapping, ledger entry, reviewed status, builder eligibility,
       count or credit follows from it. The decisions for Volumes I–XVI are unchanged.</li>
+  </ul>
+
+  <h2 id="archive-overlap-policy">Archive overlap policy amendment</h2>
+  <p><b>Archive overlap policy amendment — <span id="archive-overlap-policy-date">Dec 18, 2026, 2:27 PM SGT (+08:00)</span>.</b> For archival publications first made public from this instant, a finding of a complete or near-complete prose argument, or an unresolved complete-proof candidate, for a then-open step is not by itself a reason to withhold the manuscript. Publication still requires a maintainer decision for the exact file under the existing archive process. Its row identifies the step, screening baseline and relevant pages, states what the screen found and what remains unestablished, and labels the manuscript unreviewed and not a verified Lean contribution. Archival publication grants no project verified-proof status, count or contribution credit; those follow the normal verification and contribution rules. Contributors may cite and adapt archived prose with an honest description. This changes only the mathematical-overlap withholding rule. Existing privacy and permission checks, exact-file binding and screening disclosures remain required. Admission, claim and credit rules are unchanged, and previously recorded decisions remain historical records.</p>
+
+  <h2 id="xlii-decision">Second decision: Volume XLII</h2>
+  <ul id="xlii-decision-list">
+    <li>Decision date: <span id="xlii-decision-date">Dec 18, 2026, 2:27 PM SGT (+08:00)</span>.</li>
+    <li>Decision-maker: the project maintainer, for this one file.</li>
+    <li>Policy basis: <a href="#archive-overlap-policy">the archive overlap policy amendment</a> of the same instant. The
+      first decision above does not authorize this file.</li>
+    <li>Exact file: qpcp_continuation_42.pdf, SHA-256
+      <span class="mono" id="xlii-sha256">4e01e65af12894cd01b87572bda1ce4fdef275d77c6ab912f795962afe42be58</span>, 909,362 bytes,
+      87 pages, published byte for byte as supplied. It is bound by <a href="volumes/batch-xvii-xlix-supplement-xlii.json">the
+      supplemental file record</a>, SHA-256 <span class="mono" id="xlii-supplement-sha256">80fdcb954b9ffa3e5b807104322471c4884f5cafa40b6701f5223eeddc6b4e79</span>, which names the
+      first manifest’s SHA-256 and leaves that manifest unchanged.</li>
+    <li>Screening baseline and limits: a privacy check of this file (agreed private identifiers and private input
+      references, in text from two extractions, raw strings, metadata, annotations and attachments), with no identifying
+      finding; and the overlap assessment disclosed in its row, at main 075de68. That assessment is an AI prose
+      comparison, not a specialist review or a Lean verification. Text inside images was not searched.</li>
+    <li>Inventory: the page now lists 35 PDFs, 5,235 pages and 42,186,043 bytes. The first decision’s 34 PDFs, 5,148 pages
+      and 41,276,681 bytes stand as its record.</li>
+    <li>Scope: archival publication only. No admission, mapping, ledger entry, reviewed status, builder eligibility,
+      project verified-proof status, count or credit follows from it.</li>
   </ul>
 </main>
 <footer id="site-footer"></footer>
