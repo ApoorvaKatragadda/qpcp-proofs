@@ -20,7 +20,8 @@ volume, in order, with titles, page counts and links only.
      the like) appears in it.
   7. The draft archive batch (Volumes XVII–XLIX and a companion note) is one last item, of exactly BATCH_ITEM: a
      link to its own page (docs/volumes-batch.html), with "draft" in its label. Its PDFs are the files listed in
-     docs/volumes/batch-xvii-xlix-manifest.json; they are tracked, linked from that page (tests/test_volumes_batch.py
+     docs/volumes/batch-xvii-xlix-manifest.json and the supplemental record
+     docs/volumes/batch-xvii-xlix-supplement-xlii.json; they are tracked, linked from that page (tests/test_volumes_batch.py
      checks the files, hashes and rows), and not listed one by one in this block.
   Negative cases, on copies of the page text and with a fake tracked-file list: a dropped item, an extra item
   for an untracked file, a wrong page count, a claim word, a broken anchor, a broken decision link, a reordered
@@ -44,11 +45,12 @@ VOLUMES = (
     ("Volume XVI", "quantum_pcp_continuation_XVI_final.pdf", 165, "volume-xvi", "volumes-xvi-decision.html"),
 )
 # The batch item (the last item of the block) and the batch's PDFs, read from its public manifest.
-BATCH_ITEM = ('<li>Volumes XVII–XLIX and a companion note: draft archive batch, 34 PDFs, 5,148 pages · '
+BATCH_ITEM = ('<li>Volumes XVII–XLIX and a companion note: draft archive batch, 35 PDFs, 5,235 pages · '
               '<a href="volumes-batch.html">batch page</a></li>')
-BATCH_TEXT = "Volumes XVII–XLIX and a companion note: draft archive batch, 34 PDFs, 5,148 pages · batch page"
-BATCH_FILES = {f["file"] for f in __import__("json").loads(
-    (ROOT / "docs" / "volumes" / "batch-xvii-xlix-manifest.json").read_text())["files"]}
+BATCH_TEXT = "Volumes XVII–XLIX and a companion note: draft archive batch, 35 PDFs, 5,235 pages · batch page"
+# The first decision's manifest and the supplemental record that later added Volume XLII.
+BATCH_FILES = {f["file"] for name in ("batch-xvii-xlix-manifest.json", "batch-xvii-xlix-supplement-xlii.json")
+               for f in __import__("json").loads((ROOT / "docs" / "volumes" / name).read_text())["files"]}
 # The one marker the block may carry, and the volumes that carry it (each a working draft by its own account).
 MARKER = "working draft"
 MARKED = {"Volume XV"}
@@ -144,8 +146,8 @@ def index_checks(page, tracked):
 
 page = (ROOT / "docs" / "volumes.html").read_text()
 tracked = tracked_pdfs()
-check("0. the tracked PDFs are the eight published files and the 34 batch files", tracked == {v[1] for v in VOLUMES} | BATCH_FILES
-      and len(BATCH_FILES) == 34, sorted(tracked))
+check("0. the tracked PDFs are the eight published files and the 35 batch files", tracked == {v[1] for v in VOLUMES} | BATCH_FILES
+      and len(BATCH_FILES) == 35, sorted(tracked))
 for desc, okay, detail in index_checks(page, tracked):
     check(desc, okay, detail)
 
@@ -178,7 +180,7 @@ if block and len(items) == len(VOLUMES):
     negative("the batch item without its draft label", page.replace(BATCH_ITEM, BATCH_ITEM.replace("draft archive batch", "archive batch"), 1))
     negative("the batch item moved first", page.replace("      " + BATCH_ITEM + "\n", "", 1).replace(
         "      " + items[0], "      " + BATCH_ITEM + "\n      " + items[0], 1))
-    negative("a claim word in the batch item", page.replace(BATCH_ITEM, BATCH_ITEM.replace("34 PDFs", "34 reviewed PDFs"), 1))
+    negative("a claim word in the batch item", page.replace(BATCH_ITEM, BATCH_ITEM.replace("35 PDFs", "35 reviewed PDFs"), 1))
     negative("a batch PDF listed in the block as a volume", page.replace(items[7], items[7] + items[7].replace(
         "quantum_pcp_continuation_XVI_final.pdf", "qpcp_continuation_17.pdf").replace("Volume XVI", "Volume XVII"), 1))
 else:

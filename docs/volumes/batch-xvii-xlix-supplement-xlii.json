@@ -1,0 +1,17 @@
+{
+ "supplement": "Volume XLII, added to the draft archive batch after its first decision",
+ "supplements": "batch-xvii-xlix-manifest.json",
+ "supplements_sha256": "b5b07f711a6a92306ddce628aaa4817f5ebd7b18b65384e96c300ae33ca7bfe9",
+ "decision": "volumes-batch.html#xlii-decision",
+ "policy": "volumes-batch.html#archive-overlap-policy",
+ "screened_at_main": "075de6892b911969cd57142eab7d67e60126da74",
+ "files": [
+  {
+   "file": "qpcp_continuation_42.pdf",
+   "label": "Volume XLII",
+   "pages": 87,
+   "bytes": 909362,
+   "sha256": "4e01e65af12894cd01b87572bda1ce4fdef275d77c6ab912f795962afe42be58"
+  }
+ ]
+}
