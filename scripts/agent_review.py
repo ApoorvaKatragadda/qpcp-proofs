@@ -542,8 +542,8 @@ def evidence_problems(rec, ev, git):
 
 
 def review_time_registry_problems(rec, git):
-    """The registry on main at the review instant governs the approval: read it from Git at the recorded commit,
-    validate it, and require its policy and declarations to authorize the approval. Its existence as a blob, or a
+    """Which registry decides the approval? The one on main when the review was made: load it from Git at the
+    recorded commit, validate it, and check that its policy and its reviewer declarations permit this approval. Its existence as a blob, or a
     Git date, is not authority."""
     rc, rvb = rec["registryCommit"], rec["registryVersion"]
     if not git.on_history(rc):

@@ -688,6 +688,11 @@ r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(ob)), ("registryCommit"
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: ob}))
 check("10. R1c: a review-time registry under another amendment does not authorize the approval", st == "invalid", (st, pb))
 
+r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(ob)), ("registryCommit",), EMPTY_COMMIT)
+st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: nb}))
+check("10. R1c: a registryVersion that is not the registry blob at registryCommit is invalid",
+      st == "invalid" and "not the registry file at the recorded registry commit" in " ".join(pb), (st, pb))
+
 
 class OffHistory(FakeGit):
     def on_history(self, c):
