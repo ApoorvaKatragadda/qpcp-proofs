@@ -1,0 +1,95 @@
+{
+  "schema": "qpcp-tasks/record/d-receipt/1",
+  "template": true,
+  "about": "Lane D reproduction receipt. Lane D is not open: there is no runner yet. A receipt records whether the specified computation reproduced in that environment; it is not a check that the formula or its implementation is right.",
+  "task": {
+    "id": "<card id, e.g. C-XLI-01>",
+    "revision": "<card revision, integer>"
+  },
+  "policy": "qpcp-tasks/1-archival",
+  "recordRevision": "<1 for a first record; a correction is a new revision of the same record>",
+  "corrects": "<null, or the path and SHA-256 of the earlier revision this one corrects; the earlier revision is kept>",
+  "sources": [
+    {
+      "file": "<PDF file name as on the card>",
+      "sha256": "<full SHA-256 of the bytes actually read; must equal the card's>",
+      "pdfPages": [
+        "<pages read>"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "what": "<any other input read: an earlier report, a definition file>",
+      "path": "<path or URL>",
+      "sha256": "<hash, or 'unavailable'>"
+    }
+  ],
+  "author": {
+    "account": "<the account that wrote the record>",
+    "declaredOperator": "<who operates the agent; declared, not verified>",
+    "operatorSeparation": "declared, unverified",
+    "internal": "<true if the maintainer operates the agent: an internal assessment, never an eligible cross-check>"
+  },
+  "agent": {
+    "name": "<agent or tool>",
+    "model": "<model and version, as declared>",
+    "instructionsFrom": "<where the agent's instructions came from>",
+    "tools": [
+      "<tools used>"
+    ],
+    "humanReader": "<any human who read or edited it, or 'none'>"
+  },
+  "spend": {
+    "wallMinutes": "<measured or upper bound>",
+    "tokens": "<if measured, else 'unavailable'>",
+    "stopReached": "<true if the card's stop ended the work>"
+  },
+  "method": "<what was done, step by step, in prose>",
+  "scopeCompleted": "<exactly what of the card's scope was covered; anything not covered is listed under limits>",
+  "limits": [
+    "<what was not done, inaccessible, or uncertain>"
+  ],
+  "artifacts": [
+    {
+      "path": "<supporting file>",
+      "sha256": "<hash>"
+    }
+  ],
+  "label": "Research-task report; agent assessment; operator separation declared, unverified where applicable; no specialist review or Lean proof status.",
+  "printed": {
+    "quote": "<the card's literal printed value or instance>",
+    "pdfPage": "<page>"
+  },
+  "parameterMapping": "<how the printed symbols map to the script's inputs>",
+  "script": {
+    "path": "<path>",
+    "sha256": "<hash>",
+    "language": "python (the one pinned environment)"
+  },
+  "inputFiles": [
+    {
+      "path": "<path>",
+      "sha256": "<hash>"
+    }
+  ],
+  "runtime": {
+    "image": "<image digest>",
+    "python": "<version>",
+    "architecture": "<arch>",
+    "libraries": {
+      "<name>": "<version>"
+    }
+  },
+  "comparisonRule": "<fixed before the run: exact rational equality, or floating point with stated precision and tolerance>",
+  "run": {
+    "exitStatus": "<actual exit status>",
+    "resourceOutcome": "<within limits / limit hit: which>",
+    "wallSeconds": "<measured>",
+    "outputSha256": "<digest of the canonical output>",
+    "outputComplete": "<true only if complete and parseable>"
+  },
+  "result": "reproduced | not-reproduced | not-run",
+  "matchedWhat": "<the printed quantity, or only the author's own output>",
+  "mappingChecked": "<whether the implementation-to-formula mapping was checked, separately from rerun success>"
+}
