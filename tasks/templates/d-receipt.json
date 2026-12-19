@@ -91,5 +91,5 @@
   },
   "result": "reproduced | not-reproduced | not-run",
   "matchedWhat": "<the printed quantity, or only the author's own output>",
-  "mappingChecked": "<whether the implementation-to-formula mapping was checked, separately from rerun success>"
+  "mappingChecked": "<did anyone check that the script computes the printed formula? recorded apart from whether the run reproduced>"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "qpcp-tasks/record/e-note/1",
   "template": true,
-  "about": "Lane E research note. An unchecked note is archived; publication establishes no novelty, correctness or progress toward the conjecture. It charges the existing idea-note allowance unless a dated amendment changes that.",
+  "about": "Lane E research note. An unchecked note is archived; publishing it shows neither that it is new, nor that it is right, nor that it advances the conjecture. It uses one of the remaining idea-note slots of #161, unless the maintainer amends that allowance with a date.",
   "task": {
     "id": "<card id, e.g. C-XLI-01>",
     "revision": "<card revision, integer>"

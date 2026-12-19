@@ -142,6 +142,9 @@ def card_problems(c, cat):
             p.append(f"{cid}: a candidate card says why it is not ready")
     excluded = {e.get("ledgerId") for e in cat.get("excludedTargets") or []}
     marked = {e.get("ledgerId") for e in cat.get("markedTargets") or []}
+    for rid in c.get("relatedLedgerIds") or []:
+        if rid in excluded or (rid in marked and not c.get("correctedVersion")):
+            p.append(f"{cid}: its locator names {rid}, which a later volume withdraws, refutes, supersedes or corrects")
     if c.get("ledgerId") and c["ledgerId"] in excluded:
         p.append(f"{cid}: targets {c['ledgerId']}, which a later volume withdraws, refutes or supersedes")
     if c.get("ledgerId") and c["ledgerId"] in marked and not c.get("correctedVersion"):
@@ -216,16 +219,40 @@ def _pages(src):
     return "; ".join(out)
 
 
+def _not_located(c):
+    defs = c.get("definitions") or (c.get("question") or {}).get("definitionsNeeded") or []
+    out = []
+    for d in defs:
+        term = d.get("term") if isinstance(d, dict) else str(d)
+        where = d.get("where", "") if isinstance(d, dict) else str(d)
+        if "not located" in str(where).lower() or "not located" in str(term).lower():
+            out.append(term)
+    return out
+
+
 def _question(c):
     if c["lane"] == "C":
         cl = c.get("claim") or {}
         q = f"“{cl['quote']}”" if cl.get("quote") else "(printed claim not yet transcribed)"
+        if (cl.get("formulaTranscription") or {}).get("text"):
+            q += f" [transcription from the page image, not a quote: {cl['formulaTranscription']['text']}]"
         if cl.get("scope"):
             q += f" — scope: {cl['scope']}"
+        subs = c.get("subclaims") or []
+        if subs:
+            q += " — subclaims: " + "; ".join(
+                f"({s['id']}) " + (f"“{s['quote']}”" if s.get("quote") else f"{s.get('paraphrase', '')} (paraphrase)") for s in subs)
+        nl = _not_located(c)
+        if nl:
+            q += " — definitions not located in the volume: " + "; ".join(nl)
         return q
     if c["lane"] == "E":
         q = c.get("question") or {}
-        return f"{q.get('question', '')} (paraphrase of: “{q.get('sourceWording', '')}”)"
+        out = f"{q.get('question', '')} (paraphrase of: “{q.get('sourceWording', '')}”)"
+        nl = _not_located(c)
+        if nl:
+            out += " — definitions not located in the volume: " + "; ".join(nl)
+        return out
     comp = c.get("computation") or {}
     return f"“{comp.get('printedQuote', '')}” — {comp.get('formula', '')}"
 

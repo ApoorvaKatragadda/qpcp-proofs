@@ -787,11 +787,13 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "A fixed square binary matrix C cannot strictly amplify normalized Hamming weight for every nonzero vector."
+     "quote": "A fixed square binary matrix C cannot strictly amplify normalized Hamming weight for every nonzero vector.",
+     "pdfPage": 67
     },
     {
      "id": "b",
-     "quote": "This has an actual Hamiltonian realization: Ai = (I −(−1)xiZi)/2, Bi = (I −Zi)/2 have minimum wt(x), and their separately transformed parities have minimum wt(Cx), both with declared mass 2M."
+     "quote": "This has an actual Hamiltonian realization: Ai = (I −(−1)xiZi)/2, Bi = (I −Zi)/2 have minimum wt(x), and their separately transformed parities have minimum wt(Cx), both with declared mass 2M.",
+     "pdfPage": 67
     }
    ],
    "hypotheses": [
@@ -827,7 +829,7 @@
     "dependencies": []
    },
    "reuse": "No reuse recorded in the pack; later-volume search found no reuse of the square-map statement.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -849,7 +851,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXVII-01",
@@ -891,7 +894,8 @@
     },
     {
      "id": "c",
-     "quote": "No commutation, projection, or clean ancillary-state premise is used, and there is no factor L."
+     "quote": "No commutation, projection, or clean ancillary-state premise is used, and there is no factor L.",
+     "pdfPage": 32
     }
    ],
    "hypotheses": [
@@ -922,7 +926,7 @@
     ]
    },
    "reuse": "Used for (10) on PDF 32 and for the amplification bound (12) of §8.4 on PDF 33.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -944,7 +948,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXVIII-01",
@@ -982,15 +987,18 @@
     },
     {
      "id": "b",
-     "quote": "If µ > 0 bounds all positive eigenvalues in the fixed initial catalog, then"
+     "quote": "If µ > 0 bounds all positive eigenvalues in the fixed initial catalog, then",
+     "pdfPage": 25
     },
     {
      "id": "c",
-     "quote": "If no active base contraction equals I, the essential physical support of the exact core is"
+     "quote": "If no active base contraction equals I, the essential physical support of the exact core is",
+     "pdfPage": 25
     },
     {
      "id": "d",
-     "quote": "An active identity ancestor instead makes Ct,a = I."
+     "quote": "An active identity ancestor instead makes Ct,a = I.",
+     "pdfPage": 25
     }
    ],
    "hypotheses": [
@@ -1043,7 +1051,7 @@
     ]
    },
    "reuse": "§7.1 says claims C19-C22 build on this structure; PDF 26 adds a qualification for the support projection P_{t,a}.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1065,7 +1073,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXIX-01",
@@ -1143,7 +1152,7 @@
     "dependencies": []
    },
    "reuse": "Applied on the same page to the C77 parent; Proposition 7.2 (C79, PDF 17) follows.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1165,7 +1174,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXII-01",
@@ -1199,11 +1209,13 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "has minimum ϕt(e) = 1 −(1 −e)t. The norm of the positive tensor acceptance proves the lower bound on all entangled inputs, and a product of minimizing vectors attains it."
+     "quote": "has minimum ϕt(e) = 1 −(1 −e)t. The norm of the positive tensor acceptance proves the lower bound on all entangled inputs, and a product of minimizing vectors attains it.",
+     "pdfPage": 192
     },
     {
      "id": "b",
-     "quote": "First, ϕt is concave with ϕt(0) = 0, so ϕt(a)/ϕt(b) ≥a/b for 0 < a < b."
+     "quote": "First, ϕt is concave with ϕt(0) = 0, so ϕt(a)/ϕt(b) ≥a/b for 0 < a < b.",
+     "pdfPage": 192
     }
    ],
    "hypotheses": [
@@ -1242,7 +1254,7 @@
     ]
    },
    "reuse": "Restated in XXXIII PDF 4 and PDF 164; the lane-B pack lists the XX Theorem 8.1 setting.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1264,7 +1276,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXVI-01",
@@ -1302,11 +1315,13 @@
     },
     {
      "id": "b",
-     "quote": "has Walsh transform of magnitude four at every coordinate, and the matching choice of left signs attains 64."
+     "quote": "has Walsh transform of magnitude four at every coordinate, and the matching choice of left signs attains 64.",
+     "pdfPage": 10
     },
     {
      "id": "c",
-     "quote": "Simultaneous X diagonality proves the same minimum on the entire quantum space."
+     "quote": "Simultaneous X diagonality proves the same minimum on the entire quantum space.",
+     "pdfPage": 10
     }
    ],
    "hypotheses": [
@@ -1336,7 +1351,7 @@
     ]
    },
    "reuse": "XXXVII PDF 65 reports an exact Walsh check enumerating all 2^16 right signs.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1358,7 +1373,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXIX-01",
@@ -1419,7 +1435,7 @@
     "dependencies": []
    },
    "reuse": "Used in Theorem 12.2 (C872, PDF 98); C872 is reused in XL PDF 76-84.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1441,7 +1457,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-CN-01",
@@ -1519,7 +1536,7 @@
     ]
    },
    "reuse": "CN PDF 44 (Theorem 8.1 cites Theorem 1.1), per the pack.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1541,7 +1558,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "CN:1.1"
+   ]
   },
   {
    "id": "C-XLVIII-01",
@@ -1575,11 +1595,13 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "For 0 < 𝑏≤𝑐r/8, 0 ≤𝛿≤min((𝛼−1)𝑏/2, 𝛽/4), induction gives the NO lower min(((1+𝛼)/2)𝑡𝑏, 𝛽−𝛿)."
+     "quote": "For 0 < 𝑏≤𝑐r/8, 0 ≤𝛿≤min((𝛼−1)𝑏/2, 𝛽/4), induction gives the NO lower min(((1+𝛼)/2)𝑡𝑏, 𝛽−𝛿).",
+     "pdfPage": 5
     },
     {
      "id": "b",
-     "quote": "At the first 𝑇∗where the geometric term reaches 𝛽−𝛿, the lower is at least 3𝛽/4."
+     "quote": "At the first 𝑇∗where the geometric term reaches 𝛽−𝛿, the lower is at least 3𝛽/4.",
+     "pdfPage": 5
     }
    ],
    "hypotheses": [
@@ -1616,7 +1638,7 @@
     ]
    },
    "reuse": "Pack: XLVIII R051 PDF 248, R096 PDF 407, R114 PDF 475; XLIX §8 PDF 32 and §20.2 PDF 85; XLVII §12.3 PDF 452. Confirmed in XLIX §8.3 PDF 32 (α = 9, β = 1/4, growth factor 5).",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1638,7 +1660,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XVI-01",
@@ -1676,11 +1699,13 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "A0 ⊗IA ⪯2B + 3Q."
+     "quote": "A0 ⊗IA ⪯2B + 3Q.",
+     "pdfPage": 88
     },
     {
      "id": "b",
-     "quote": "If B uses only an ancilla subset S, one may take Q = I −|0S⟩⟨0S| ⪯P a∈S|1⟩⟨1|a."
+     "quote": "If B uses only an ancilla subset S, one may take Q = I −|0S⟩⟨0S| ⪯P a∈S|1⟩⟨1|a.",
+     "pdfPage": 88
     }
    ],
    "hypotheses": [
@@ -1706,7 +1731,7 @@
     ]
    },
    "reuse": "Used in Theorem 37.3 (PDF 89) and on PDF 91 and PDF 93 of this volume.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1728,7 +1753,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXIII-01",
@@ -1741,10 +1767,12 @@
     "sha256": "15e53d130a63ed84f75f98e055b80a288eb7b3649a7796d3af91f1c8982c843f",
     "volume": "XXIII",
     "pdfPages": [
-     63
+     63,
+     62
     ],
     "printedPages": [
-     "63"
+     "63",
+     null
     ],
     "locator": "§17.3 (unnumbered)"
    },
@@ -1762,11 +1790,13 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "aj+1 ≤Caaj + ηj =⇒ ar ≤Cr aa0 + r−1 X j=0 Cr−1−j a ηj."
+     "quote": "aj+1 ≤Caaj + ηj =⇒ ar ≤Cr aa0 + r−1 X j=0 Cr−1−j a ηj.",
+     "pdfPage": 63
     },
     {
      "id": "b",
-     "paraphrase": "For a genuinely closed fixed-format block with Mj+1 ≤CMj, nj+1 ≤nj + AMj, where A, C are input-independent constants, r = O(log n0) rounds have Mr ≤CrM0, nr ≤n0 + AM0 X j<r Cj, which are polynomial in the starting size. (not verified literally; paraphrase)"
+     "quote": "For a genuinely closed fixed-format block with Mj+1 ≤CMj, nj+1 ≤nj + AMj, where A, C are input-independent constants, r = O(log n0) rounds have Mr ≤CrM0, nr ≤n0 + AM0 X j<r Cj, which are polynomial in the starting size.",
+     "pdfPage": 62
     }
    ],
    "hypotheses": [
@@ -1796,7 +1826,7 @@
     "dependencies": []
    },
    "reuse": "Lane-B shortlist: XXII Theorem 23.2 (p83), XXI §70 recurrence (p268). Size closure restated in XXIV §10.5 (PDF 91): 'fixed constants A, C give polynomial cumulative size over O(log n0) rounds'.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1818,7 +1848,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXX-01",
@@ -1852,15 +1883,18 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "The comparison holds over the complete spaces."
+     "quote": "The comparison holds over the complete spaces.",
+     "pdfPage": 19
     },
     {
      "id": "b",
-     "quote": "The construction is uniform in deterministic polynomial time given rational or ﬁxed-ﬁeld algebraic local matrices and the absolute phases of the bounded-support diﬀerences speciﬁed below, in a ﬁxed algebraic ﬁeld with polynomial bit length."
+     "quote": "The construction is uniform in deterministic polynomial time given rational or ﬁxed-ﬁeld algebraic local matrices and the absolute phases of the bounded-support diﬀerences speciﬁed below, in a ﬁxed algebraic ﬁeld with polynomial bit length.",
+     "pdfPage": 19
     },
     {
      "id": "c",
-     "quote": "The same result holds for ﬁxed q global signs given a nonempty list of m bounded words Vi and the following condition."
+     "quote": "The same result holds for ﬁxed q global signs given a nonempty list of m bounded words Vi and the following condition.",
+     "pdfPage": 19
     }
    ],
    "hypotheses": [
@@ -1900,7 +1934,7 @@
     ]
    },
    "reuse": "In-volume: Proposition 5.2 (C167, PDF 21), PDF 35, 41, 42, 44-46. Later: XXXI §12 (PDF 33, restates 'The analytic C129 v2 comparison ... normalized error in [−ϵ, ϵ/8]'), XXXI PDF 37, XXXII PDF 150.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 120,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -1922,7 +1956,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXI-01",
@@ -1956,11 +1991,13 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "Lemma 21.2 (Lower bound from the energy). For t ≥0, Z(t) ⪰(1 + Lt)E/LI."
+     "quote": "Lemma 21.2 (Lower bound from the energy). For t ≥0, Z(t) ⪰(1 + Lt)E/LI.",
+     "pdfPage": 57
     },
     {
      "id": "b",
-     "quote": "If only subsets in a commuting class with count operator C are used in the sum, the restricted sum is at least exp[C ln(1 + Lt)/L]."
+     "quote": "If only subsets in a commuting class with count operator C are used in the sum, the restricted sum is at least exp[C ln(1 + Lt)/L].",
+     "pdfPage": 57
     }
    ],
    "hypotheses": [
@@ -2012,7 +2049,7 @@
     ]
    },
    "reuse": "In-volume: proof of Theorem 21.1 (PDF 59), PDF 60, 63, 67. No mention in later volumes found.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2034,7 +2071,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXIV-01",
@@ -2068,15 +2106,18 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "Theorem 14.2 (C558, simultaneous marginal distances). For every global density matrix ρ, te(ρ) ≥pe(ρ), fe(ρ) ≥pe(ρ)."
+     "quote": "Theorem 14.2 (C558, simultaneous marginal distances). For every global density matrix ρ, te(ρ) ≥pe(ρ), fe(ρ) ≥pe(ρ).",
+     "pdfPage": 97
     },
     {
      "id": "b",
-     "quote": "There exists one ρ′ with te(ρ′) = fe(ρ′) = pe(ρ′) = pe(ρ) for every edge."
+     "quote": "There exists one ρ′ with te(ρ′) = fe(ρ′) = pe(ρ′) = pe(ρ) for every edge.",
+     "pdfPage": 97
     },
     {
      "id": "c",
-     "quote": "In particular the unrestricted minima of the weighted means of te and pe agree. The minima of the weighted means of t2 e, f2 e and p2 e also agree."
+     "quote": "In particular the unrestricted minima of the weighted means of te and pe agree. The minima of the weighted means of t2 e, f2 e and p2 e also agree.",
+     "pdfPage": 97
     }
    ],
    "hypotheses": [
@@ -2111,7 +2152,7 @@
     ]
    },
    "reuse": "In-volume: §14.3 (PDF 97), C561 (PDF 109), PDF 110, 111, 117 (degree-six compressed graph). Later: XXXV PDF 321 audit note keeps the component hypothesis of C558.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2133,13 +2174,14 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XLIV-01",
    "revision": 1,
    "lane": "C",
-   "state": "ready",
+   "state": "candidate",
    "title": "Least readout cost compatible with H = rD + B ⪰ λI at given ⟨D⟩",
    "source": {
     "file": "qpcp_continuation_44.pdf",
@@ -2167,15 +2209,18 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "To enforce H ⪰λI, λ > q is impossible by the kernel test."
+     "quote": "To enforce H ⪰λI, λ > q is impossible by the kernel test.",
+     "pdfPage": 10
     },
     {
      "id": "b",
-     "quote": "When 0 ≤λ ≤q and λ ≥r, the least p is λ −ra."
+     "quote": "When 0 ≤λ ≤q and λ ≥r, the least p is λ −ra.",
+     "pdfPage": 10
     },
     {
      "id": "c",
-     "quote": "For 0 < λ ≤q, λ < r put t = λ(d −λ)/r, s = q −t, a1 = λ(q −λ) r(d −2λ), a0 = t/q. Then the exact least cost over positive remainders is"
+     "quote": "For 0 < λ ≤q, λ < r put t = λ(d −λ)/r, s = q −t, a1 = λ(q −λ) r(d −2λ), a0 = t/q. Then the exact least cost over positive remainders is",
+     "pdfPage": 10
     }
    ],
    "hypotheses": [
@@ -2213,7 +2258,7 @@
     ]
    },
    "reuse": "Lane-B shortlist: XLIV §6 PDF 11 'First compact NO application' (p > 0.3473ℓ).",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2236,7 +2281,9 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "candidateReason": "two terms the claim depends on ('fully normalized bill', 'kernel test') are not defined in the volume; needs a curator's locator first",
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XLVII-01",
@@ -2328,7 +2375,7 @@
     ]
    },
    "reuse": "XLVII §3.9 directed review (PDF 60-64), §3.12 combined note (PDF 77-78) uses v2 of this source.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2350,7 +2397,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-IX-01",
@@ -2384,15 +2432,18 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "If two Hermitian Paulis Ti, Tj anticommute, then r2 i + r2 j ≤1."
+     "quote": "If two Hermitian Paulis Ti, Tj anticommute, then r2 i + r2 j ≤1.",
+     "pdfPage": 12
     },
     {
      "id": "b",
-     "quote": "Theorem 2.1 (Uniform stabilizer energy comparison). For every density matrix ρ, there is a pure stabilizer state σ with Tr(Hσ) ≤CEρ."
+     "quote": "Theorem 2.1 (Uniform stabilizer energy comparison). For every density matrix ρ, there is a pure stabilizer state σ with Tr(Hσ) ≤CEρ.",
+     "pdfPage": 12
     },
     {
      "id": "c",
-     "quote": "In particular, minσ stabilizer Tr(Hσ) ≤Cλmin(H). This is an existence and certificate statement; the proof is not an efficient algorithm for finding ρ or σ."
+     "quote": "In particular, minσ stabilizer Tr(Hσ) ≤Cλmin(H). This is an existence and certificate statement; the proof is not an efficient algorithm for finding ρ or σ.",
+     "pdfPage": 12
     }
    ],
    "hypotheses": [
@@ -2427,7 +2478,7 @@
     ]
    },
    "reuse": "Lane-B: IX Proposition 17.1 (p40). In-volume: Corollary 2.2 (PDF 12), PDF 13, 17, 28. Later: XXI PDF 98-100 restates the 2 + sqrt 2 bound and uses Cstab = 2 + √2.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2449,7 +2500,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "IX:2.1"
+   ]
   },
   {
    "id": "C-XIII-01",
@@ -2493,7 +2547,8 @@
     },
     {
      "id": "b",
-     "quote": "The bound is attained in dimension two and is therefore optimal under the stated hypotheses."
+     "quote": "The bound is attained in dimension two and is therefore optimal under the stated hypotheses.",
+     "pdfPage": 41
     }
    ],
    "hypotheses": [
@@ -2525,7 +2580,7 @@
     ]
    },
    "reuse": "Lane-B: sharpens XII (27) p8 (cited at XIII PDF 41). In-volume: (40)-(43) on PDF 42-43.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2548,7 +2603,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XV-01",
@@ -2582,15 +2638,18 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "Theorem 3.1 (Output-conditioned ordinary-energy transfer). Let (UL1) hold and put"
+     "quote": "Theorem 3.1 (Output-conditioned ordinary-energy transfer). Let (UL1) hold and put",
+     "pdfPage": 21
     },
     {
      "id": "b",
-     "quote": "If J is an isometry into ran P, KJ = 0, and A = J†BJ, then its honest compression is exactly"
+     "quote": "If J is an isometry into ran P, KJ = 0, and A = J†BJ, then its honest compression is exactly",
+     "pdfPage": 21
     },
     {
      "id": "c",
-     "quote": "For projective B ̸= I, the minimal parent K = γQ(I −B)Q has ground energy exactly ft,u(bP ). The scalar lower bound is therefore sharp over the stated class of eﬀects and parents."
+     "quote": "For projective B ̸= I, the minimal parent K = γQ(I −B)Q has ground energy exactly ft,u(bP ). The scalar lower bound is therefore sharp over the stated class of eﬀects and parents.",
+     "pdfPage": 21
     }
    ],
    "hypotheses": [
@@ -2637,7 +2696,7 @@
     ]
    },
    "reuse": "In-volume: Theorem 3.2 (PDF 22), §3.4 (UL13) (PDF 23). Later: XVI §11 (PDF 25-27) builds on the output-conditioned parent promise.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2660,7 +2719,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XV:3.1"
+   ]
   },
   {
    "id": "C-XLIII-REC-01",
@@ -2694,7 +2756,8 @@
    "subclaims": [
     {
      "id": "a",
-     "quote": "Combining it with the moment estimate gives W ⪯R2 + (1 + ηs)R."
+     "quote": "Combining it with the moment estimate gives W ⪯R2 + (1 + ηs)R.",
+     "pdfPage": 14
     },
     {
      "id": "b",
@@ -2702,11 +2765,13 @@
     },
     {
      "id": "c",
-     "quote": "Therefore Z ⪰R(R + (1 + ηs)I)−1."
+     "quote": "Therefore Z ⪰R(R + (1 + ηs)I)−1.",
+     "pdfPage": 14
     },
     {
      "id": "d",
-     "quote": "Only R and its polynomial lower block commute; Z need not commute with R."
+     "quote": "Only R and its polynomial lower block commute; Z need not commute with R.",
+     "pdfPage": 14
     }
    ],
    "hypotheses": [
@@ -2755,7 +2820,7 @@
     ]
    },
    "reuse": "Same comparison re-derived in XLIII-R2 (qpcp_continuation_43.pdf) PDF 13 and XLIV PDF 4 and 43; XLI PDF 187 has the same argument with T in place of R.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2777,7 +2842,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XII-01",
@@ -2815,7 +2881,8 @@
     },
     {
      "id": "b",
-     "quote": "In particular, for a = 0, λmin(H) ≤3θk3/(2L3)."
+     "quote": "In particular, for a = 0, λmin(H) ≤3θk3/(2L3).",
+     "pdfPage": 5
     },
     {
      "id": "c",
@@ -2870,7 +2937,7 @@
     ]
    },
    "reuse": "Corollary 3.1 and Theorem 2.1 feed it; XLVII PDF 46–47 proves a related general cubic ceiling π²k³/(8L³) including nonuniform amplitudes; XII §4.2 example shows the order is attained.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2892,7 +2959,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XX-01",
@@ -2934,7 +3002,8 @@
     },
     {
      "id": "c",
-     "quote": "The equality for the minimum follows because 2x −x2 is increasing on [0, 1]. In particular, zero ground energy is preserved exactly. For 0 < ϵ < 7/8, the new normalized ground energy exceeds the old one. The gain tends to 16/9 as ϵ tends to zero, and the nonzero fixed point is 7/8."
+     "quote": "The equality for the minimum follows because 2x −x2 is increasing on [0, 1]. In particular, zero ground energy is preserved exactly. For 0 < ϵ < 7/8, the new normalized ground energy exceeds the old one. The gain tends to 16/9 as ϵ tends to zero, and the nonzero fixed point is 7/8.",
+     "pdfPage": 23
     }
    ],
    "hypotheses": [
@@ -2969,7 +3038,7 @@
     ]
    },
    "reuse": "XX PDF 9 summary (pack).",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -2991,7 +3060,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XVIII-01",
@@ -3041,11 +3111,13 @@
     },
     {
      "id": "d",
-     "quote": "Consequently every ordered eigenvalue, including the ground energy, differs between G0 and G1 by at most this quantity."
+     "quote": "Consequently every ordered eigenvalue, including the ground energy, differs between G0 and G1 by at most this quantity.",
+     "pdfPage": 161
     },
     {
      "id": "e",
-     "quote": "If P is the identity on a region R, the readout cost vanishes for every common B supported on R."
+     "quote": "If P is the identity on a region R, the readout cost vanishes for every common B supported on R.",
+     "pdfPage": 161
     }
    ],
    "hypotheses": [
@@ -3098,7 +3170,7 @@
     ]
    },
    "reuse": "In-volume: 4 citations (pack); (388)–(391) on PDF 161–162 build on it.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3120,7 +3192,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXIV-01",
@@ -3170,7 +3243,8 @@
     },
     {
      "id": "d",
-     "quote": "For v > 0 its best certified coefficient is"
+     "quote": "For v > 0 its best certified coefficient is",
+     "pdfPage": 8
     }
    ],
    "hypotheses": [
@@ -3216,7 +3290,7 @@
     ]
    },
    "reuse": "In-volume: 2 citations (pack); §9.1 PDF 85 uses it as the target interface.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3239,7 +3313,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "corrections screen found something: The §10.2 table entry on PDF 88 says that in the generic differential theorem v = 0 can occur with ν > 0, so the endpoint is B + νK ⪰ bI; it corrects an inference that the readout is unchanged, not the theorem's statement. XXVI PDF 7 restricts a different inherited completion identity to disjoint reference resources. Nothing withdraws, refutes or supersedes Theorem 2.1."
+   "candidateReason": "corrections screen found something: The §10.2 table entry on PDF 88 says that in the generic differential theorem v = 0 can occur with ν > 0, so the endpoint is B + νK ⪰ bI; it corrects an inference that the readout is unchanged, not the theorem's statement. XXVI PDF 7 restricts a different inherited completion identity to disjoint reference resources. Nothing withdraws, refutes or supersedes Theorem 2.1.",
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXV-01",
@@ -3289,7 +3364,8 @@
     },
     {
      "id": "d",
-     "quote": "For the actual finite compiler’s first-target invariant, the spacer-free constant improves to C = 5/4. No hypothesis a < 1 is required."
+     "quote": "For the actual finite compiler’s first-target invariant, the spacer-free constant improves to C = 5/4. No hypothesis a < 1 is required.",
+     "pdfPage": 9
     }
    ],
    "hypotheses": [
@@ -3338,7 +3414,7 @@
     ]
    },
    "reuse": "(6), (7) and the ceiling table §3.3 PDF 10; XXVI PDF 24, 26, 46 reuse the eraser.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3360,7 +3436,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXVI-01",
@@ -3445,7 +3522,7 @@
     ]
    },
    "reuse": "In-volume: 3 citations; §3 format theorem uses its outputs (PDF 13); XXVII PDF 10, 15 inherit Γ∥ > 6/5.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 120,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3467,7 +3544,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXIII-01",
@@ -3566,7 +3644,7 @@
     ]
    },
    "reuse": "In-volume: 4 citations; PDF 171 and 207 use C424/C425 for the 1/10 threshold.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3588,7 +3666,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXV-01",
@@ -3684,7 +3763,7 @@
     ]
    },
    "reuse": "In-volume: 5 citations (pack); PDF 222 compares C643, C644, C645.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 120,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3706,7 +3785,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XLI-01",
@@ -3744,7 +3824,8 @@
     },
     {
      "id": "b",
-     "quote": "Since ρ ≤b, induction gives ej ≥ min(4jb, 1/256) on NO."
+     "quote": "Since ρ ≤b, induction gives ej ≥ min(4jb, 1/256) on NO.",
+     "pdfPage": 187
     }
    ],
    "hypotheses": [
@@ -3787,7 +3868,7 @@
     ]
    },
    "reuse": "XLIII-R2 PDF 30, 84; XLIV PDF 6 and 37 (uses the next lower 5x − ρ); XLIII-REC §8.3 PDF 17.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3809,7 +3890,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XLIII-R2-01",
@@ -3895,7 +3977,7 @@
     ]
    },
    "reuse": "Restated PDF 115–116; XLIV PDF 6–7; finite gate restated in XLVI PDF 7, XLVII PDF 13–17. Answers the 'exact rational check' raised in XLIII-REC §8.3 (PDF 17).",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -3918,7 +4000,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XVII-01",
@@ -3956,7 +4039,8 @@
     },
     {
      "id": "b",
-     "quote": "For γ = Γ the channel may be identity."
+     "quote": "For γ = Γ the channel may be identity.",
+     "pdfPage": 148
     }
    ],
    "hypotheses": [
@@ -3992,7 +4076,7 @@
     "dependencies": []
    },
    "reuse": "Used by Lemma 49.2 and Theorem 49.3 (extremal-overlap compiler) on PDF p. 149; cited in the status table PDF p. 9 (printed 8); XVIII §7 (qpcp_continuation_18.pdf PDF p. 26) studies the target of this compiler.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4014,7 +4098,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XVII:49.1"
+   ]
   },
   {
    "id": "C-XIX-01",
@@ -4079,7 +4166,7 @@
     "dependencies": []
    },
    "reuse": "First step of the §8 finite positive-cone ground-block analysis in XIX (later uses not traced). Ledger citation count 0 in this volume.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4101,7 +4188,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXI-01",
@@ -4193,7 +4281,7 @@
     ]
    },
    "reuse": "§1.4 summary PDF p. 8; explicit reset §12.2 eq. (3)–(4) PDF p. 46 ('the resolvent lemma gives'); §68 resolvent limit lemma PDF p. 254 uses f_δ(S) = S(δI+S)^{-1}.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4215,7 +4303,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXVII-01",
@@ -4285,7 +4374,7 @@
     "dependencies": []
    },
    "reuse": "Restated in XXXIX §35.5 (qpcp_continuation_39.pdf PDF p. 248, 'C755–756') and XL §47.10 (qpcp_continuation_40.pdf PDF p. 301).",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4307,7 +4396,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXVIII-01",
@@ -4345,7 +4435,8 @@
     },
     {
      "id": "b",
-     "quote": "At fixed k the right side can be made o(1) as d →∞, uniformly in the old register and the state."
+     "quote": "At fixed k the right side can be made o(1) as d →∞, uniformly in the old register and the state.",
+     "pdfPage": 125
     }
    ],
    "hypotheses": [
@@ -4405,7 +4496,7 @@
     ]
    },
    "reuse": "Restated in XL §47 (qpcp_continuation_40.pdf PDF p. 304, 'C827–828') and cited in XXXIX PDF p. 248; Theorem 24.2 (C828) on PDF p. 126 builds on it.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4427,7 +4518,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XXXVIII:24.1"
+   ]
   },
   {
    "id": "C-XL-01",
@@ -4490,7 +4584,7 @@
     "dependencies": []
    },
    "reuse": "Same rounding in XXXVII §23 (qpcp_continuation_37.pdf PDF p. 68, 'For the resulting A print (A+δI)/(1+2δ), at cost at most 2δ in norm') and XXXV p322 per the pack.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4512,7 +4606,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XLV-01",
@@ -4584,7 +4679,7 @@
     ]
    },
    "reuse": "Converts the NO constant of Theorem 3 to c(√b − √a)^2/16 as stated on PDF p. 11; no later reuse found.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4606,7 +4701,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XLV:3"
+   ]
   },
   {
    "id": "C-XLVI-01",
@@ -4697,7 +4795,7 @@
     ]
    },
    "reuse": "XLV C.7 optional equalization (PDF 17) and XLVI §10 (PDF 55), per the lane-B shortlist.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4719,7 +4817,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XLVI:1.2"
+   ]
   },
   {
    "id": "C-XLIX-01",
@@ -4795,7 +4896,7 @@
     ]
    },
    "reuse": "Theorem 1.3 is used by Corollary 1.4 (PDF p. 7), the overview (PDF p. 2) and §20.1 (PDF p. 85) per the lane-B shortlist.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4817,7 +4918,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XI-01",
@@ -4903,7 +5005,7 @@
     ]
    },
    "reuse": "XI §29 (29.12)–(29.13), PDF p. 101, per the lane-B shortlist.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 60,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -4925,7 +5027,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXIV-02",
@@ -4969,7 +5072,8 @@
     },
     {
      "id": "b",
-     "quote": "The honest tensor power of every pure ψ has exact energy m⟨ψ, Hψ⟩/Wβ."
+     "quote": "The honest tensor power of every pure ψ has exact energy m⟨ψ, Hψ⟩/Wβ.",
+     "pdfPage": 41
     }
    ],
    "hypotheses": [
@@ -5003,7 +5107,7 @@
     ]
    },
    "reuse": "cited within XXIV §3.16 as the positive example of nonlinear completeness (PDF p. 41)",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -5025,7 +5129,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XIII-01",
@@ -5123,7 +5228,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XV-01",
@@ -5219,7 +5325,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XV:17.2"
+   ]
   },
   {
    "id": "E-XX-01",
@@ -5303,69 +5412,86 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XX:8.1"
+   ]
   },
   {
-   "id": "E-XXIV-01",
+   "id": "E-XLVI-01",
    "revision": 1,
    "lane": "E",
    "state": "ready",
-   "title": "Is the fixed-Pauli counterfamily (79) in the exact guarded compiler image?",
+   "title": "Global minimal compression constants c_3 and c_4",
    "source": {
-    "file": "qpcp_continuation_24.pdf",
-    "sha256": "d715fd2782b16d245b5435fca387928f52f8de7edb84648cf6c197059e1c0e00",
-    "volume": "XXIV",
+    "file": "qpcp_continuation_46.pdf",
+    "sha256": "cdc2e23d27354ef5fa5fb9310dd9fd77d09f1606733eb5e00700bdb780acb4d9",
+    "volume": "XLVI",
     "pdfPages": [
-     85
+     56
     ],
     "printedPages": [
-     "84"
+     "53"
     ],
-    "locator": "§9.1 remark on Theorem 3.4"
+    "locator": "§11 (unnumbered) / Proposition 5.14"
    },
-   "openQuestionId": "XXIV-Q3",
+   "openQuestionId": "XLVI-Q10",
    "question": {
-    "sourceWording": "The counterfamily is not proved to lie in the exact guarded compiler image, so an image-restricted compiler is not ruled out.",
-    "question": "Decide whether the source (79) (P1..P4 = |0⟩⟨0|, |1⟩⟨1|, |+⟩⟨+|, |−⟩⟨−| on one distinguished qubit; P_i = |1⟩⟨1| on private good qubits for i ≥ 5) is an output of the exact guarded compiler on some legal input. If yes, give the input; if no, name the first compiler invariant it violates.",
+    "sourceWording": "Exact finite certificates support selected small-magic witnesses; numerical searches do not establish global minima for three or four magic resources.",
+    "question": "For τ = 3 T resources, give a certified lower bound on c_3 (Theorem 5.8's constant) that improves the general bound of Theorem 5.12, or certify that the Proposition 5.14 witness value λ_3 is optimal within a stated finite class of Clifford isometries (e.g. two logical qubits, three commuting generators); same for τ = 4 if time permits.",
     "questionIsParaphrase": true,
     "assumptions": [
      {
       "kind": "literal",
-      "text": "Membership of that family in the exact guarded-compiler image is not established.",
-      "pdfPage": 44
+      "text": "For independent commuting Hermitian generators 𝑔𝑗= 𝑀𝑗⊗𝐿𝑗, all with positive sign, put",
+      "pdfPage": 30
      },
      {
-      "kind": "paraphrase",
-      "text": "Family and theorem as in (79)–(82), Theorem 3.4.",
-      "where": "§3, PDF pp. 44–45"
+      "kind": "literal",
+      "text": "They certify selected matrices, not global minima at 𝜏= 3 or 𝜏= 4.",
+      "pdfPage": 30
      }
     ],
     "definitionsNeeded": [
      {
-      "term": "fixed-Pauli source (79)",
-      "where": "PDF p. 44"
+      "term": "c_τ",
+      "where": "Theorem 5.8, PDF p. 27 (printed 24)"
      },
      {
-      "term": "exact guarded compiler and its image",
-      "where": "not located"
+      "term": "effective matrix B and its least eigenvalue",
+      "where": "§5.6, PDF p. 30 (printed 27)"
+     },
+     {
+      "term": "general lower bound",
+      "where": "Theorem 5.12, PDF p. 28 (printed 25)"
+     },
+     {
+      "term": "witnesses λ3, λ4",
+      "where": "Proposition 5.14, PDF p. 31 (printed 28)"
      }
     ],
-    "partialResult": "A proof or disproof of membership for small N (e.g. N = 5 or 6), or a named invariant of the guarded compiler that (79) breaks.",
-    "failureCriterion": "Unable to pin down the compiler definition, or no decision for any N.",
+    "partialResult": "An exact certified lower bound on c_3 better than Theorem 5.12, or exact optimality of λ_3 within a stated finite class.",
+    "failureCriterion": "Only further numerical search without an exact certificate.",
     "answeredLater": "no hit",
     "laterVolumesSearch": {
      "terms": [
-      "guarded compiler",
-      "compiler image",
-      "fixed-Pauli",
-      "Pauli counterfamily"
+      "c3",
+      "c4",
+      "three or four magic",
+      "magic resources"
      ],
-     "hits": []
+     "hits": [
+      {
+       "file": "qpcp_continuation_47.pdf",
+       "pdfPage": 193,
+       "snippet": "magic resources, pins and postselection outcomes are included in those frames"
+      }
+     ]
     }
    },
    "expectedOutput": "A lane-E note (tasks/templates/e-note.json): context, assumptions, what was tried, the partial result or obstruction, whether the failure criterion was met, and what remains uncertain. Unchecked; charges the idea-note allowance.",
    "stop": {
-    "minutes": 180,
+    "minutes": 240,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
    },
    "policy": "qpcp-tasks/1-archival",
@@ -5385,7 +5511,10 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": [
+    "XLVI:5.14"
+   ]
   },
   {
    "id": "E-XXI-01",
@@ -5468,7 +5597,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XI-01",
@@ -5549,7 +5679,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXII-01",
@@ -5657,69 +5788,82 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
-   "id": "E-XIX-01",
+   "id": "E-XVII-01",
    "revision": 1,
    "lane": "E",
    "state": "ready",
-   "title": "Flat positive canonical ground block at g = 7/25",
+   "title": "Approximate overlap parameters in the extremal-overlap compiler",
    "source": {
-    "file": "qpcp_continuation_19.pdf",
-    "sha256": "98aec3c5ebd786f5ae18677537877745f34073f8ebd58d4aaa7e48764e625f70",
-    "volume": "XIX",
+    "file": "qpcp_continuation_17.pdf",
+    "sha256": "9b2b10240d10bb94b37739e949bee0b6db2ba74dce4e4304597e8f712541c813",
+    "volume": "XVII",
     "pdfPages": [
-     7
+     9
     ],
     "printedPages": [
-     "1"
+     "8"
     ],
-    "locator": "§1.1 (unnumbered)"
+    "locator": "§1.2 status table (row 'Extremal-overlap extension')"
    },
-   "openQuestionId": "XIX-Q2",
+   "openQuestionId": "XVII-Q6",
    "question": {
-    "sourceWording": "the older prescribed g = 7/25 instance is not claimed solved.",
-    "question": "For the rank-one alphabet at g = 7/25, s = 24/25, search small blocks (q ≤ 8 qubits to start) for a positive canonical Hamiltonian h = Σ_w a_w T_w (a_w ≥ 0) whose ground space is exactly two-dimensional with a positive physical gap and the positive compressed real logical cone required in §8; report the best certified gap and coefficient mass, or a certified obstruction for the block sizes tried.",
+    "sourceWording": "Efficiently identifying the required overlap is additional.",
+    "question": "Theorem 49.3 substitutes, per block j, the canonical pair at Γ_j = ||P_j Q_j||. Suppose Γ_j is known only to additive precision η (e.g. blocks of O(log n) qubits given as explicit matrices, or a rational approximation). Bound how much the identities and inequality (212) degrade (ground energy, operator comparison H ⪰ E*(T)) when an approximate Γ'_j is used, and state the precision η needed to keep a given promise gap.",
     "questionIsParaphrase": true,
     "assumptions": [
      {
       "kind": "literal",
-      "text": "Fix the real rank-one alphabet",
-      "pdfPage": 42
+      "text": "Assume first that P, Q are both nonzero and Γ = ∥PQ∥< 1.",
+      "pdfPage": 149
      },
      {
-      "kind": "literal",
-      "text": "The earlier fixed alphabet g = 7/25 remains unresolved.",
-      "pdfPage": 42
+      "kind": "paraphrase",
+      "text": "Disjoint blocks, one acceptance pair per block, coordinatewise monotone Boolean predicates, nonnegative weights summing to one (Theorem 49.3).",
+      "where": "§49.3, PDF p. 149"
      }
     ],
     "definitionsNeeded": [
      {
-      "term": "positive canonical Hamiltonian, tensor words T_w, coefficient mass",
-      "where": "§8.1, PDF p. 42"
+      "term": "canonical rejection pair r^a_Γ",
+      "where": "§49.2, PDF p. 148"
      },
      {
-      "term": "flat positive canonical ground block / full positive compressed real logical cone",
-      "where": "§8.1, PDF p. 42 (refers to the preceding continuation's interface; exact definition not located on this page)"
+      "term": "channel E and isometry K of Lemma 49.2",
+      "where": "§49.3, PDF p. 149"
+     },
+     {
+      "term": "Theorem 49.3 and (212)",
+      "where": "§49.3, PDF p. 149"
      }
     ],
-    "partialResult": "An exactly certified (rational/algebraic) block at g = 7/25 for some q with stated gap and mass, or an exact certificate that no such block exists for a specified small q and support pattern.",
-    "failureCriterion": "Only floating-point candidates without an exact certificate, or no candidate and no obstruction.",
+    "partialResult": "An explicit perturbation bound for (212) under Γ' = Γ ± η for one block, or for monotone predicates of bounded arity, with the resulting precision requirement.",
+    "failureCriterion": "No quantitative bound obtained, or only a numerical example without a stated bound.",
     "answeredLater": "no hit",
     "laterVolumesSearch": {
      "terms": [
-      "7/25",
-      "flat positive canonical",
-      "canonical block",
-      "canonical alphabet"
+      "required overlap",
+      "identifying the overlap",
+      "optimal witness acceptance",
+      "extremal-overlap",
+      "maximal-overlap",
+      "Γj"
      ],
-     "hits": []
+     "hits": [
+      {
+       "file": "qpcp_continuation_18.pdf",
+       "pdfPage": 26,
+       "snippet": "The extremal-overlap compiler reviewed in Continuation XVII replaces a common block pair by canonical qubit acceptance states."
+      }
+     ]
     }
    },
    "expectedOutput": "A lane-E note (tasks/templates/e-note.json): context, assumptions, what was tried, the partial result or obstruction, whether the failure criterion was met, and what remains uncertain. Unchecked; charges the idea-note allowance.",
    "stop": {
-    "minutes": 240,
+    "minutes": 180,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
    },
    "policy": "qpcp-tasks/1-archival",
@@ -5739,7 +5883,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "E-IX-01",
@@ -5831,7 +5976,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XVI-01",
@@ -5930,7 +6076,8 @@
     "issue": null,
     "reports": [],
     "crossChecks": []
-   }
+   },
+   "relatedLedgerIds": []
   },
   {
    "id": "D-XXII-01",
@@ -5958,7 +6105,7 @@
     "comparisonRule": "Floating point at 30 significant digits (any arbitrary-precision library in the pinned environment); agreement with the printed decimals 0.3554157268 and 0.6335591054 to the last printed digit (absolute difference below 5e-11). Report the residual of the cubic.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -5972,8 +6119,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -5981,7 +6129,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
    "id": "D-XXVI-01",
@@ -6009,7 +6158,7 @@
     "comparisonRule": "Arbitrary precision, at least 30 significant digits; agreement with the printed 1.20046509026506535 in all 18 printed significant digits; the inequality > 6/5 checked separately.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6023,8 +6172,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -6032,7 +6182,10 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": [
+    "XXVI:2.1"
+   ]
   },
   {
    "id": "D-XXXI-01",
@@ -6060,7 +6213,7 @@
     "comparisonRule": "Arbitrary precision, at least 30 significant digits, or exact interval arithmetic; success means the computed b lies in the printed closed interval [0.012420320332, 0.012420320333].",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6074,8 +6227,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -6083,7 +6237,10 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": [
+    "XXXI:16.1"
+   ]
   },
   {
    "id": "D-XXXIX-01",
@@ -6111,7 +6268,7 @@
     "comparisonRule": "Exact rational substitution for the bounds, or interval arithmetic at 30 digits; success means both printed strict inequalities hold. Agreement with the cover value is reported separately.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6125,8 +6282,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -6134,7 +6292,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
    "id": "D-XXXIII-01",
@@ -6162,7 +6321,7 @@
     "comparisonRule": "Exact rational arithmetic; success means the product equals 2176335/4194304 exactly and exceeds 1/2.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6176,8 +6335,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -6185,7 +6345,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
    "id": "D-XXX-01",
@@ -6213,7 +6374,7 @@
     "comparisonRule": "Exact rational arithmetic; success means equality with the printed 1145/229376.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6227,8 +6388,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "PDF 53 corrects Volume XXIX's C36–C37, a different claim from this C139–C140 separation. Nothing else found."
    },
    "activity": {
     "activation": "not open",
@@ -6236,7 +6398,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
    "id": "D-XLIV-01",
@@ -6264,7 +6427,7 @@
     "comparisonRule": "Exact rational arithmetic; success means the printed inequality (> 39) holds; the exact value is reported.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6278,8 +6441,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "same page: XLIV refutes two Run 1 candidates by this 39e counter-trial; the computation is the counter-trial's own margin, not a withdrawn claim. Nothing else found."
    },
    "activity": {
     "activation": "not open",
@@ -6287,7 +6451,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
    "id": "D-XLVI-01",
@@ -6315,7 +6480,7 @@
     "comparisonRule": "Exact integer arithmetic; success means (46^2)*2 = 4232 > 4225 = 65^2 and (22^2)*2 = 968 > 961 = 31^2.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6329,8 +6494,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -6338,86 +6504,36 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
-   "id": "D-XLIII-REC-01",
+   "id": "D-XXI-01",
    "revision": 1,
    "lane": "D",
    "state": "candidate",
-   "title": "Recompute the coefficient 259138577/55131072 in 13z/128 - rho >= (259138577/55131072) b under the stated bounds",
+   "title": "Recompute ⟨−|M(H) − M²(H)|−⟩ for M(X) = wPXP + (1−w)QXQ, H = I − M(I), at c² = 1/2, w = 3/4, P = |0⟩⟨0|, Q = |+⟩⟨+|",
    "source": {
-    "file": "qpcp_continuation_43_recovered.pdf",
-    "sha256": "aaef2115ff92e93a3530e27c688fcc7e4f4c6f3a1b4dd80e84c0fd3fc8f3a9e7",
-    "volume": "XLIII-REC",
+    "file": "qpcp_continuation_21.pdf",
+    "sha256": "5919cb09285b3aaaecc65b6a983e1d8df5934bb3ba6deb1f9105b3ebc5c24b1f",
+    "volume": "XXI",
     "pdfPages": [
-     16
+     65
     ],
     "printedPages": [
-     "13"
+     "60"
     ],
-    "locator": "§8 coefficient (eq. near the corner-to-full lower)"
+    "locator": "§17.7 (unnumbered counterexample)"
    },
    "computation": {
-    "printedQuote": "128 −ρ ≥259138577 55131072 b > 0.",
-    "formula": "13z/128 − rho ≥ (259138577/55131072) b under e ≥ b, rho ≤ b/64, z ≥ 64e/(a* + 64e), z ≤ 1/6",
-    "kind": "fraction",
-    "inputsComplete": true,
-    "comparisonRule": "Exact rational arithmetic over the stated extreme values; success means the printed fraction is reproduced exactly and is positive. Whether the extreme values are the right ones is a separate (lane C) question.",
-    "mappingCheckSeparate": true
-   },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
-   "stop": {
-    "minutes": 60,
-    "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
-   },
-   "policy": "qpcp-tasks/1-archival",
-   "confirmation": {
-    "locatorConfirmed": true,
-    "quoteVerified": true,
-    "imageChecked": false,
-    "method": "Printed value located in the inventory and re-verified against the page text; formula as recorded by the inventory (a paraphrase).",
-    "date": "2026-12-19"
-   },
-   "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
-   },
-   "activity": {
-    "activation": "not open",
-    "issue": null,
-    "reports": [],
-    "crossChecks": []
-   },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
-  },
-  {
-   "id": "D-XXXIV-01",
-   "revision": 1,
-   "lane": "D",
-   "state": "candidate",
-   "title": "Re-run the finite enumeration of the 9261 triples of price distributions on {0, 1, 2} with masses in multiples of 1/5",
-   "source": {
-    "file": "qpcp_continuation_34.pdf",
-    "sha256": "0062ab17e1f48cf04cf871ef0ca0492ee0cf890764d89ce7ebc0454e0df4b1fa",
-    "volume": "XXXIV",
-    "pdfPages": [
-     171
-    ],
-    "printedPages": [
-     "171"
-    ],
-    "locator": "finite check of the price triples"
-   },
-   "computation": {
-    "printedQuote": "checks all 213 = 9261 triples of price distributions on {0, 1, 2} with masses multiples of 1/5.",
-    "formula": "Distributions on 3 points with masses in multiples of 1/5: C(7,2) = 21; triples 21^3 = 9261 (extraction flattens the superscript in '213').",
+    "printedQuote": "The vector |−⟩gives ⟨−|M(H) −M2(H)|−⟩= −3/512 < 0.",
+    "formula": "M(X)=wPXP+(1-w)QXQ, H=I-M(I), c^2=1/2, w=3/4, P=|0><0|, Q=|+><+|",
     "kind": "finite-check",
     "inputsComplete": true,
-    "comparisonRule": "Exact enumeration with rational masses; success means the enumeration visits exactly 21^3 = 9261 triples and the printed check outcome is reproduced for every triple.",
+    "comparisonRule": "Exact arithmetic over Q(√2) or exact rationals (all entries here are rational in the computational basis); success means the value equals −3/512 exactly.",
     "mappingCheckSeparate": true
    },
-   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed in advance, exit status, resource outcome and output digest.",
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
    "stop": {
     "minutes": 60,
     "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6431,8 +6547,9 @@
     "date": "2026-12-19"
    },
    "correctionsScreen": {
-    "searched": "the inventory's correction links for this page",
-    "result": "not screened beyond the inventory"
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
    },
    "activity": {
     "activation": "not open",
@@ -6440,7 +6557,61 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance."
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
+  },
+  {
+   "id": "D-XL-01",
+   "revision": 1,
+   "lane": "D",
+   "state": "candidate",
+   "title": "Recompute the negative-control distance |1 − e^(3πi/11)|/√2 = √2 sin(3π/22)",
+   "source": {
+    "file": "qpcp_continuation_40.pdf",
+    "sha256": "5ba76232f1224112ea32f1a528ac8c15eb59fcdf0f93358ca594986cad9ad6b8",
+    "volume": "XL",
+    "pdfPages": [
+     183
+    ],
+    "printedPages": [
+     "183"
+    ],
+    "locator": "negative control (unnumbered)"
+   },
+   "computation": {
+    "printedQuote": "giving 0.587485545401 for this negative control.",
+    "formula": "|1 − e^(3πi/11)| = 2 sin(3π/22) ≃ 0.830830026004, divided by √2 (p183). On p182, 1/[Q sin(π/(2Q))]^2 ≃ 0.405366124583193 matches Q = 64 (Q inferred by recomputation, not read on that page).",
+    "kind": "constant",
+    "inputsComplete": true,
+    "comparisonRule": "Floating point at 30 significant digits; agreement with the printed 0.830830026004 and 0.587485545401 to the last printed digit (absolute difference below 5e-13).",
+    "mappingCheckSeparate": true
+   },
+   "expectedOutput": "A lane-D receipt (tasks/templates/d-receipt.json) once a runner exists: script and input hashes, pinned runtime, the comparison rule fixed before the run, how the run ended (status and limits), and a digest of its output.",
+   "stop": {
+    "minutes": 60,
+    "rule": "One execution under the runner's starting profile; no retry beyond the policy's bound. Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
+   },
+   "policy": "qpcp-tasks/1-archival",
+   "confirmation": {
+    "locatorConfirmed": true,
+    "quoteVerified": true,
+    "imageChecked": false,
+    "method": "Printed value located in the inventory and re-verified against the page text; formula as recorded by the inventory (a paraphrase).",
+    "date": "2026-12-19"
+   },
+   "correctionsScreen": {
+    "searched": "this file's correction list within two pages of the value, and the inventory's later-volume correction links",
+    "result": "nothing found",
+    "note": "this file's correction list within two pages, and the inventory's later-volume links: nothing found"
+   },
+   "activity": {
+    "activation": "not open",
+    "issue": null,
+    "reports": [],
+    "crossChecks": []
+   },
+   "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
+   "relatedLedgerIds": []
   },
   {
    "id": "C-XXXV-02",
@@ -6523,7 +6694,7 @@
     ]
    },
    "reuse": "XXXVIII PDF 77, 83, 149, 152; XLI PDF 23, 38–39, 97, 126; XLVII PDF 14, 18, 95.",
-   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): for the scope, step by step, support, gap, error or unable-to-assess with reasons; omitted or unresolved parts; any claimed counterexample with its hypothesis checks.",
+   "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
    "stop": {
     "minutes": 90,
     "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
@@ -6546,7 +6717,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "reader did not confirm: A later volume calls the C691/C693 comparisons 'corrected' and the correction record was not located, so the corrections screen is not clean. Fallback below.; corrections screen found something: XLVII PDF 14 lists corrected C691/C693 raw renewal comparisons on unrestricted states among its required interfaces; no correction record for C691 was located in XXXV's closing audit (PDF 319–326) or elsewhere.; not selected for the first batch"
+   "candidateReason": "reader did not confirm: A later volume calls the C691/C693 comparisons 'corrected' and the correction record was not located, so the corrections screen is not clean. Fallback below.; corrections screen found something: XLVII PDF 14 lists corrected C691/C693 raw renewal comparisons on unrestricted states among its required interfaces; no correction record for C691 was located in XXXV's closing audit (PDF 319–326) or elsewhere.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXVII-01",
@@ -6653,7 +6825,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "reader did not confirm: 'Bounded boundary cost' is not defined in the volume, so the success condition needs a maintainer decision before the card is specific.; not selected for the first batch"
+   "candidateReason": "reader did not confirm: 'Bounded boundary cost' is not defined in the volume, so the success condition needs a maintainer decision before the card is specific.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXVIII-01",
@@ -6741,7 +6914,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXIX-01",
@@ -6847,7 +7021,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XXX §8.3, PDF 31-32 (C81, construction B); reader did not confirm: A later volume narrows the source row; the γ_r sub-question had no hit but is derived from a row that XXX addresses.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XXX §8.3, PDF 31-32 (C81, construction B); reader did not confirm: A later volume narrows the source row; the γ_r sub-question had no hit but is derived from a row that XXX addresses.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXII-01",
@@ -6951,7 +7126,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXVI-01",
@@ -7046,7 +7222,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XXXVII §3-5, PDF 5-12 (C723, C726); reader did not confirm: XXXVII substantially treats this row; the other XXXVI rows (Q1, Q5) are superseded per the pack (XXXVII PDF 12).; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XXXVII §3-5, PDF 5-12 (C723, C726); reader did not confirm: XXXVII substantially treats this row; the other XXXVI rows (Q1, Q5) are superseded per the pack (XXXVII PDF 12).; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXIX-01",
@@ -7126,7 +7303,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: answered: XL §1.4 and §9, PDF 5; reader did not confirm: Answered (negatively for this implementation) in XL.; not selected for the first batch"
+   "candidateReason": "later volumes: answered: XL §1.4 and §9, PDF 5; reader did not confirm: Answered (negatively for this implementation) in XL.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-CN-01",
@@ -7213,7 +7391,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "reader did not confirm: The printed question is said to suffice for quantum PCP (a research programme). The bounded version depends on a candidate that the maintainer must name.; not selected for the first batch"
+   "candidateReason": "reader did not confirm: The printed question is said to suffice for quantum PCP (a research programme). The bounded version depends on a candidate that the maintainer must name.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLVIII-01",
@@ -7305,7 +7484,10 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": [
+    "XLVIII:7.2"
+   ]
   },
   {
    "id": "E-XXIII-01",
@@ -7416,7 +7598,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXX-01",
@@ -7512,7 +7695,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XXXI §30.3 (PDF 84-85) and §31.4 (PDF 89); reader did not confirm: The next volume works an encoded-program trial; a reader should check whether XXXI §30.3 already settles the bounded question before it is posted.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XXXI §30.3 (PDF 84-85) and §31.4 (PDF 89); reader did not confirm: The next volume works an encoded-program trial; a reader should check whether XXXI §30.3 already settles the bounded question before it is posted.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXI-01",
@@ -7614,7 +7798,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XXXII §59.1 (PDF 166) treats a one-address-qubit list; the general question is restated as open at XXXII PDF 185; reader did not confirm: XXXII narrows exactly the one-auxiliary-qubit direction proposed here; the bounded question may already be settled there.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XXXII §59.1 (PDF 166) treats a one-address-qubit list; the general question is restated as open at XXXII PDF 185; reader did not confirm: XXXII narrows exactly the one-auxiliary-qubit direction proposed here; the bounded question may already be settled there.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXIV-01",
@@ -7712,7 +7897,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XXXV §39.5 (PDF 295) and §17 (PDF 114); reader did not confirm: XXXV works on the initialized pair lists with b copies; it may narrow or settle the overlap question.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XXXV §39.5 (PDF 295) and §17 (PDF 114); reader did not confirm: XXXV works on the initialized pair lists with b copies; it may narrow or settle the overlap question.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLIV-01",
@@ -7810,7 +7996,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XLVII PDF 27-33 rules out the first S-prime step for repricing and common-profile constructions on the calibrated seed; reader did not confirm: The bounded first-step question is partly answered (negatively, for a class) in XLVII.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XLVII PDF 27-33 rules out the first S-prime step for repricing and common-profile constructions on the calibrated seed; reader did not confirm: The bounded first-step question is partly answered (negatively, for a class) in XLVII.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLVII-01",
@@ -7908,7 +8095,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XLVIII PDF 53, 66, 71 (local returns with coefficient above 1/9); reader did not confirm: XLVIII reports local returns with retained coefficient above 1/9; the question as bounded here appears to be addressed.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XLVIII PDF 53, 66, 71 (local returns with coefficient above 1/9); reader did not confirm: XLVIII reports local returns with retained coefficient above 1/9; the question as bounded here appears to be addressed.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLIII-REC-01",
@@ -8005,7 +8193,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XII-01",
@@ -8100,7 +8289,10 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: answered: qpcp_continuation_47.pdf PDF 46–47 (common-profile cubic ceiling π²k³/(8L³), stated to cover nonuniform history amplitudes); reader did not confirm: Answered in a later volume (XLVII PDF 46–47). The other XII rows also have later hits: Q4 (angle bound with fixed supports) is narrowed by XIII PDF 50 Theorem 13.1; Q7 (killed gap alone gives no lower bound) has an explicit example in XIII PDF 49 §12.4. No unanswered specific row remains in this file.; not selected for the first batch"
+   "candidateReason": "later volumes: answered: qpcp_continuation_47.pdf PDF 46–47 (common-profile cubic ceiling π²k³/(8L³), stated to cover nonuniform history amplitudes); reader did not confirm: Answered in a later volume (XLVII PDF 46–47). The other XII rows also have later hits: Q4 (angle bound with fixed supports) is narrowed by XIII PDF 50 Theorem 13.1; Q7 (killed gap alone gives no lower bound) has an explicit example in XIII PDF 49 §12.4. No unanswered specific row remains in this file.; not selected for the first batch",
+   "relatedLedgerIds": [
+    "XII:4.1"
+   ]
   },
   {
    "id": "E-XVIII-01",
@@ -8192,7 +8384,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: qpcp_continuation_19.pdf PDF 12 (composition theorem for complete circuits of code-preserving Clifford gates); reader did not confirm: A later volume (XIX PDF 12) states a composition theorem covering complete Clifford circuits, which likely covers this bounded question. The other specific XVIII rows also have later hits: Q13 (multiwire extension of the one-wire comparison) meets XX PDF 74 (§18.5 initialized CNOT trap); Q3/Q4/Q9/Q12/Q16 are research programmes; Q2/Q5/Q6/Q7/Q11 are construction-fails statements.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: qpcp_continuation_19.pdf PDF 12 (composition theorem for complete circuits of code-preserving Clifford gates); reader did not confirm: A later volume (XIX PDF 12) states a composition theorem covering complete Clifford circuits, which likely covers this bounded question. The other specific XVIII rows also have later hits: Q13 (multiwire extension of the one-wire comparison) meets XX PDF 74 (§18.5 initialized CNOT trap); Q3/Q4/Q9/Q12/Q16 are research programmes; Q2/Q5/Q6/Q7/Q11 are construction-fails statements.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXV-01",
@@ -8283,7 +8476,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: qpcp_continuation_26.pdf PDF 57–61 (§16 finite-deformation comparison: all-state D*(A) ⪯ cA + κG at c = 21/20 with a coefficient below 1/20, which is under the 31/280 requirement; uses native range readouts rather than a smaller aggregate); reader did not confirm: A later volume (XXVI §16, PDF 57–61) proves an all-state inequality of the required form with constants that appear to meet the requirement, via a different readout. The board should check XXVI §16 before opening this. XXVI Theorem 14.1 (PDF 52) is a different spectral-pair comparison.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: qpcp_continuation_26.pdf PDF 57–61 (§16 finite-deformation comparison: all-state D*(A) ⪯ cA + κG at c = 21/20 with a coefficient below 1/20, which is under the 31/280 requirement; uses native range readouts rather than a smaller aggregate); reader did not confirm: A later volume (XXVI §16, PDF 57–61) proves an all-state inequality of the required form with constants that appear to meet the requirement, via a different readout. The board should check XXVI §16 before opening this. XXVI Theorem 14.1 (PDF 52) is a different spectral-pair comparison.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXVI-01",
@@ -8368,7 +8562,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXIII-01",
@@ -8448,7 +8643,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXV-01",
@@ -8526,7 +8722,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "reader did not confirm: No usable open question in this file: Q5 (sparse majority law) is superseded by XXXVII PDF 12 (C726); Q1 and Q2 are construction-fails statements; Q3 (this row) is an audit remark about scope, not a specific question.; not selected for the first batch"
+   "candidateReason": "reader did not confirm: No usable open question in this file: Q5 (sparse majority law) is superseded by XXXVII PDF 12 (C726); Q1 and Q2 are construction-fails statements; Q3 (this row) is an audit remark about scope, not a specific question.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLI-01",
@@ -8617,7 +8814,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLIII-R2-01",
@@ -8699,102 +8897,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
-  },
-  {
-   "id": "E-XVII-01",
-   "revision": 1,
-   "lane": "E",
-   "state": "candidate",
-   "title": "Approximate overlap parameters in the extremal-overlap compiler",
-   "source": {
-    "file": "qpcp_continuation_17.pdf",
-    "sha256": "9b2b10240d10bb94b37739e949bee0b6db2ba74dce4e4304597e8f712541c813",
-    "volume": "XVII",
-    "pdfPages": [
-     9
-    ],
-    "printedPages": [
-     "8"
-    ],
-    "locator": "§1.2 status table (row 'Extremal-overlap extension')"
-   },
-   "openQuestionId": "XVII-Q6",
-   "question": {
-    "sourceWording": "Efficiently identifying the required overlap is additional.",
-    "question": "Theorem 49.3 substitutes, per block j, the canonical pair at Γ_j = ||P_j Q_j||. Suppose Γ_j is known only to additive precision η (e.g. blocks of O(log n) qubits given as explicit matrices, or a rational approximation). Bound how much the identities and inequality (212) degrade (ground energy, operator comparison H ⪰ E*(T)) when an approximate Γ'_j is used, and state the precision η needed to keep a given promise gap.",
-    "questionIsParaphrase": true,
-    "assumptions": [
-     {
-      "kind": "literal",
-      "text": "Assume first that P, Q are both nonzero and Γ = ∥PQ∥< 1.",
-      "pdfPage": 149
-     },
-     {
-      "kind": "paraphrase",
-      "text": "Disjoint blocks, one acceptance pair per block, coordinatewise monotone Boolean predicates, nonnegative weights summing to one (Theorem 49.3).",
-      "where": "§49.3, PDF p. 149"
-     }
-    ],
-    "definitionsNeeded": [
-     {
-      "term": "canonical rejection pair r^a_Γ",
-      "where": "§49.2, PDF p. 148"
-     },
-     {
-      "term": "channel E and isometry K of Lemma 49.2",
-      "where": "§49.3, PDF p. 149"
-     },
-     {
-      "term": "Theorem 49.3 and (212)",
-      "where": "§49.3, PDF p. 149"
-     }
-    ],
-    "partialResult": "An explicit perturbation bound for (212) under Γ' = Γ ± η for one block, or for monotone predicates of bounded arity, with the resulting precision requirement.",
-    "failureCriterion": "No quantitative bound obtained, or only a numerical example without a stated bound.",
-    "answeredLater": "no hit",
-    "laterVolumesSearch": {
-     "terms": [
-      "required overlap",
-      "identifying the overlap",
-      "optimal witness acceptance",
-      "extremal-overlap",
-      "maximal-overlap",
-      "Γj"
-     ],
-     "hits": [
-      {
-       "file": "qpcp_continuation_18.pdf",
-       "pdfPage": 26,
-       "snippet": "The extremal-overlap compiler reviewed in Continuation XVII replaces a common block pair by canonical qubit acceptance states."
-      }
-     ]
-    }
-   },
-   "expectedOutput": "A lane-E note (tasks/templates/e-note.json): context, assumptions, what was tried, the partial result or obstruction, whether the failure criterion was met, and what remains uncertain. Unchecked; charges the idea-note allowance.",
-   "stop": {
-    "minutes": 180,
-    "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
-   },
-   "policy": "qpcp-tasks/1-archival",
-   "confirmation": {
-    "locatorConfirmed": true,
-    "quoteVerified": true,
-    "imageChecked": false,
-    "method": "Source sentence located and re-verified against the page text of the bound PDF; later volumes searched for an answer, narrowing or retraction.",
-    "date": "2026-12-19"
-   },
-   "correctionsScreen": {
-    "searched": "later volumes' texts for the question's terms and labels (see question.laterVolumesSearch)",
-    "result": "nothing found"
-   },
-   "activity": {
-    "activation": "not open",
-    "issue": null,
-    "reports": [],
-    "crossChecks": []
-   },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXVII-01",
@@ -8879,7 +8983,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: narrowed and restated as open in XXXVIII §31.2 (PDF p. 160) and XL §50.1 (PDF p. 317); XLI reports an obstruction for specified local return steps; reader did not confirm: The only open rows are research-programme scale (Q1, Q5); Q3's concrete next experiment is refuted by XXXVIII p160 (corrections link), Q2/Q4 are not open questions. Later volumes narrow this question. No bounded 2–4 hour version found.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: narrowed and restated as open in XXXVIII §31.2 (PDF p. 160) and XL §50.1 (PDF p. 317); XLI reports an obstruction for specified local return steps; reader did not confirm: The only open rows are research-programme scale (Q1, Q5); Q3's concrete next experiment is refuted by XXXVIII p160 (corrections link), Q2/Q4 are not open questions. Later volumes narrow this question. No bounded 2–4 hour version found.; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XXXVIII-01",
@@ -8963,7 +9068,10 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XL §47.12 (qpcp_continuation_40.pdf PDF p. 303–304) revisits which trials admit a classical certificate; reader did not confirm: Later volume XL §47.12 revisits this exact scope; the row is an implication-end rather than an open question; Q5 is weakened by XXXIX p1 and Q4 restates the C761 refutation, so no other row is usable.; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XL §47.12 (qpcp_continuation_40.pdf PDF p. 303–304) revisits which trials admit a classical certificate; reader did not confirm: Later volume XL §47.12 revisits this exact scope; the row is an implication-end rather than an open question; Q5 is weakened by XXXIX p1 and Q4 restates the C761 refutation, so no other row is usable.; not selected for the first batch",
+   "relatedLedgerIds": [
+    "XXXVIII:22.2"
+   ]
   },
   {
    "id": "E-XL-01",
@@ -9048,7 +9156,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "later volumes: possibly answered: XLI (qpcp_continuation_41.pdf PDF p. 2, Ch. 2 p. 23, p. 58) runs this experiment on the C946 family and reports an obstruction for specified return steps; reader did not confirm: Answered or narrowed by XLI; the other XL rows are construction-fails statements, XL-Q1 (C930) is tied to a printed withdrawal (p261), and XL-Q7 (undiluted return) is also addressed by XLI (Theorems 11.4, 13.3).; not selected for the first batch"
+   "candidateReason": "later volumes: possibly answered: XLI (qpcp_continuation_41.pdf PDF p. 2, Ch. 2 p. 23, p. 58) runs this experiment on the C946 family and reports an obstruction for specified return steps; reader did not confirm: Answered or narrowed by XLI; the other XL rows are construction-fails statements, XL-Q1 (C930) is tied to a printed withdrawal (p261), and XL-Q7 (undiluted return) is also addressed by XLI (Theorems 11.4, 13.3).; not selected for the first batch",
+   "relatedLedgerIds": []
   },
   {
    "id": "E-XLV-01",
@@ -9131,104 +9240,10 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
-  },
-  {
-   "id": "E-XLVI-01",
-   "revision": 1,
-   "lane": "E",
-   "state": "candidate",
-   "title": "Global minimal compression constants c_3 and c_4",
-   "source": {
-    "file": "qpcp_continuation_46.pdf",
-    "sha256": "cdc2e23d27354ef5fa5fb9310dd9fd77d09f1606733eb5e00700bdb780acb4d9",
-    "volume": "XLVI",
-    "pdfPages": [
-     56
-    ],
-    "printedPages": [
-     "53"
-    ],
-    "locator": "§11 (unnumbered) / Proposition 5.14"
-   },
-   "openQuestionId": "XLVI-Q10",
-   "question": {
-    "sourceWording": "Exact finite certificates support selected small-magic witnesses; numerical searches do not establish global minima for three or four magic resources.",
-    "question": "For τ = 3 T resources, give a certified lower bound on c_3 (Theorem 5.8's constant) that improves the general bound of Theorem 5.12, or certify that the Proposition 5.14 witness value λ_3 is optimal within a stated finite class of Clifford isometries (e.g. two logical qubits, three commuting generators); same for τ = 4 if time permits.",
-    "questionIsParaphrase": true,
-    "assumptions": [
-     {
-      "kind": "literal",
-      "text": "For independent commuting Hermitian generators 𝑔𝑗= 𝑀𝑗⊗𝐿𝑗, all with positive sign, put",
-      "pdfPage": 30
-     },
-     {
-      "kind": "literal",
-      "text": "They certify selected matrices, not global minima at 𝜏= 3 or 𝜏= 4.",
-      "pdfPage": 30
-     }
-    ],
-    "definitionsNeeded": [
-     {
-      "term": "c_τ",
-      "where": "Theorem 5.8, PDF p. 27 (printed 24)"
-     },
-     {
-      "term": "effective matrix B and its least eigenvalue",
-      "where": "§5.6, PDF p. 30 (printed 27)"
-     },
-     {
-      "term": "general lower bound",
-      "where": "Theorem 5.12, PDF p. 28 (printed 25)"
-     },
-     {
-      "term": "witnesses λ3, λ4",
-      "where": "Proposition 5.14, PDF p. 31 (printed 28)"
-     }
-    ],
-    "partialResult": "An exact certified lower bound on c_3 better than Theorem 5.12, or exact optimality of λ_3 within a stated finite class.",
-    "failureCriterion": "Only further numerical search without an exact certificate.",
-    "answeredLater": "no hit",
-    "laterVolumesSearch": {
-     "terms": [
-      "c3",
-      "c4",
-      "three or four magic",
-      "magic resources"
-     ],
-     "hits": [
-      {
-       "file": "qpcp_continuation_47.pdf",
-       "pdfPage": 193,
-       "snippet": "magic resources, pins and postselection outcomes are included in those frames"
-      }
-     ]
-    }
-   },
-   "expectedOutput": "A lane-E note (tasks/templates/e-note.json): context, assumptions, what was tried, the partial result or obstruction, whether the failure criterion was met, and what remains uncertain. Unchecked; charges the idea-note allowance.",
-   "stop": {
-    "minutes": 240,
-    "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
-   },
-   "policy": "qpcp-tasks/1-archival",
-   "confirmation": {
-    "locatorConfirmed": true,
-    "quoteVerified": true,
-    "imageChecked": false,
-    "method": "Source sentence located and re-verified against the page text of the bound PDF; later volumes searched for an answer, narrowing or retraction.",
-    "date": "2026-12-19"
-   },
-   "correctionsScreen": {
-    "searched": "later volumes' texts for the question's terms and labels (see question.laterVolumesSearch)",
-    "result": "nothing found"
-   },
-   "activity": {
-    "activation": "not open",
-    "issue": null,
-    "reports": [],
-    "crossChecks": []
-   },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": [
+    "XLV:1"
+   ]
   },
   {
    "id": "E-XLIX-01",
@@ -9312,7 +9327,178 @@
     "reports": [],
     "crossChecks": []
    },
-   "candidateReason": "not selected for the first batch"
+   "candidateReason": "not selected for the first batch",
+   "relatedLedgerIds": []
+  },
+  {
+   "id": "E-XXIV-01",
+   "revision": 1,
+   "lane": "E",
+   "state": "candidate",
+   "title": "Is the fixed-Pauli counterfamily (79) in the exact guarded compiler image?",
+   "source": {
+    "file": "qpcp_continuation_24.pdf",
+    "sha256": "d715fd2782b16d245b5435fca387928f52f8de7edb84648cf6c197059e1c0e00",
+    "volume": "XXIV",
+    "pdfPages": [
+     85
+    ],
+    "printedPages": [
+     "84"
+    ],
+    "locator": "§9.1 remark on Theorem 3.4"
+   },
+   "openQuestionId": "XXIV-Q3",
+   "question": {
+    "sourceWording": "The counterfamily is not proved to lie in the exact guarded compiler image, so an image-restricted compiler is not ruled out.",
+    "question": "Decide whether the source (79) (P1..P4 = |0⟩⟨0|, |1⟩⟨1|, |+⟩⟨+|, |−⟩⟨−| on one distinguished qubit; P_i = |1⟩⟨1| on private good qubits for i ≥ 5) is an output of the exact guarded compiler on some legal input. If yes, give the input; if no, name the first compiler invariant it violates.",
+    "questionIsParaphrase": true,
+    "assumptions": [
+     {
+      "kind": "literal",
+      "text": "Membership of that family in the exact guarded-compiler image is not established.",
+      "pdfPage": 44
+     },
+     {
+      "kind": "paraphrase",
+      "text": "Family and theorem as in (79)–(82), Theorem 3.4.",
+      "where": "§3, PDF pp. 44–45"
+     }
+    ],
+    "definitionsNeeded": [
+     {
+      "term": "fixed-Pauli source (79)",
+      "where": "PDF p. 44"
+     },
+     {
+      "term": "exact guarded compiler and its image",
+      "where": "not located"
+     }
+    ],
+    "partialResult": "A proof or disproof of membership for small N (e.g. N = 5 or 6), or a named invariant of the guarded compiler that (79) breaks.",
+    "failureCriterion": "Unable to pin down the compiler definition, or no decision for any N.",
+    "answeredLater": "no hit",
+    "laterVolumesSearch": {
+     "terms": [
+      "guarded compiler",
+      "compiler image",
+      "fixed-Pauli",
+      "Pauli counterfamily"
+     ],
+     "hits": []
+    }
+   },
+   "expectedOutput": "A lane-E note (tasks/templates/e-note.json): context, assumptions, what was tried, the partial result or obstruction, whether the failure criterion was met, and what remains uncertain. Unchecked; charges the idea-note allowance.",
+   "stop": {
+    "minutes": 180,
+    "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
+   },
+   "policy": "qpcp-tasks/1-archival",
+   "confirmation": {
+    "locatorConfirmed": true,
+    "quoteVerified": true,
+    "imageChecked": false,
+    "method": "Source sentence located and re-verified against the page text of the bound PDF; later volumes searched for an answer, narrowing or retraction.",
+    "date": "2026-12-19"
+   },
+   "correctionsScreen": {
+    "searched": "later volumes' texts for the question's terms and labels (see question.laterVolumesSearch)",
+    "result": "nothing found"
+   },
+   "activity": {
+    "activation": "not open",
+    "issue": null,
+    "reports": [],
+    "crossChecks": []
+   },
+   "candidateReason": "the question concerns an 'exact guarded compiler' whose definition was not located; not selected",
+   "relatedLedgerIds": [
+    "XXIV:3.4"
+   ]
+  },
+  {
+   "id": "E-XIX-01",
+   "revision": 1,
+   "lane": "E",
+   "state": "candidate",
+   "title": "Flat positive canonical ground block at g = 7/25",
+   "source": {
+    "file": "qpcp_continuation_19.pdf",
+    "sha256": "98aec3c5ebd786f5ae18677537877745f34073f8ebd58d4aaa7e48764e625f70",
+    "volume": "XIX",
+    "pdfPages": [
+     7
+    ],
+    "printedPages": [
+     "1"
+    ],
+    "locator": "§1.1 (unnumbered)"
+   },
+   "openQuestionId": "XIX-Q2",
+   "question": {
+    "sourceWording": "the older prescribed g = 7/25 instance is not claimed solved.",
+    "question": "For the rank-one alphabet at g = 7/25, s = 24/25, search small blocks (q ≤ 8 qubits to start) for a positive canonical Hamiltonian h = Σ_w a_w T_w (a_w ≥ 0) whose ground space is exactly two-dimensional with a positive physical gap and the positive compressed real logical cone required in §8; report the best certified gap and coefficient mass, or a certified obstruction for the block sizes tried.",
+    "questionIsParaphrase": true,
+    "assumptions": [
+     {
+      "kind": "literal",
+      "text": "Fix the real rank-one alphabet",
+      "pdfPage": 42
+     },
+     {
+      "kind": "literal",
+      "text": "The earlier fixed alphabet g = 7/25 remains unresolved.",
+      "pdfPage": 42
+     }
+    ],
+    "definitionsNeeded": [
+     {
+      "term": "positive canonical Hamiltonian, tensor words T_w, coefficient mass",
+      "where": "§8.1, PDF p. 42"
+     },
+     {
+      "term": "flat positive canonical ground block / full positive compressed real logical cone",
+      "where": "§8.1, PDF p. 42 (refers to the preceding continuation's interface; exact definition not located on this page)"
+     }
+    ],
+    "partialResult": "An exactly certified (rational/algebraic) block at g = 7/25 for some q with stated gap and mass, or an exact certificate that no such block exists for a specified small q and support pattern.",
+    "failureCriterion": "Only floating-point candidates without an exact certificate, or no candidate and no obstruction.",
+    "answeredLater": "no hit",
+    "laterVolumesSearch": {
+     "terms": [
+      "7/25",
+      "flat positive canonical",
+      "canonical block",
+      "canonical alphabet"
+     ],
+     "hits": []
+    }
+   },
+   "expectedOutput": "A lane-E note (tasks/templates/e-note.json): context, assumptions, what was tried, the partial result or obstruction, whether the failure criterion was met, and what remains uncertain. Unchecked; charges the idea-note allowance.",
+   "stop": {
+    "minutes": 240,
+    "rule": "Stop at the limit. Report the scope actually completed; list everything else as unresolved (partial is a legitimate result)."
+   },
+   "policy": "qpcp-tasks/1-archival",
+   "confirmation": {
+    "locatorConfirmed": true,
+    "quoteVerified": true,
+    "imageChecked": false,
+    "method": "Source sentence located and re-verified against the page text of the bound PDF; later volumes searched for an answer, narrowing or retraction.",
+    "date": "2026-12-19"
+   },
+   "correctionsScreen": {
+    "searched": "later volumes' texts for the question's terms and labels (see question.laterVolumesSearch)",
+    "result": "nothing found"
+   },
+   "activity": {
+    "activation": "not open",
+    "issue": null,
+    "reports": [],
+    "crossChecks": []
+   },
+   "candidateReason": "a key term of the question ('flat positive canonical ground block') was not located; not selected",
+   "relatedLedgerIds": []
   }
  ]
 }

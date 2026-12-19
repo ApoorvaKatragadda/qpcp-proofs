@@ -156,6 +156,8 @@ check("3. no card names a withdrawn, refuted or superseded claim number",
               & set(CAT["excludedClaimNumbers"]) for c in CARDS))
 xi = sorted(ex)[0]
 check("3. caught: a card retargeted at an excluded item", broken(lambda c: c.update(ledgerId=xi), ci) != [])
+check("3. caught: a card whose locator names an excluded item", broken(lambda c: c.update(relatedLedgerIds=[xi]), ci) != [])
+check("3. every ready subclaim quote records its page", all(sc.get("pdfPage") for c in READY for sc in c.get("subclaims") or [] if sc.get("quote")))
 mi = sorted(mk)[0]
 check("3. caught: a card at a corrected item without naming the corrected version", broken(lambda c: c.update(ledgerId=mi), ci) != [])
 cn = CAT["excludedClaimNumbers"][0] if CAT["excludedClaimNumbers"] else "C1"
@@ -271,7 +273,7 @@ check("6. the policy names the calibration-only restrictions it replaces",
 check("6. maintainer-operated assessments are internal and never eligible cross-checks; separation declared, unverified",
       "labelled **internal**" in pol and "never an eligible cross-check" in pol and "declared and unverified" in pol)
 check("6. limits: one assignment per account and known operator, ten reservations, twenty queued records",
-      "one active or awaiting-publication C–E assignment per account, and per known operator" in pol
+      "at most one C–E assignment" in pol and "for each account and for each known operator" in pol
       and "ten concurrent work reservations" in pol and "twenty queued records" in pol)
 check("6. the weekly hand-merged batch with a manifest", "weekly hand-merged batch" in pol and "manifest" in pol)
 check("6. E stays within the existing allowance, and the allowance is stated (five slots, one used, stage-0 gate)",
@@ -305,6 +307,7 @@ else:
             if c["claim"].get("quote2"):
                 quotes.append((c["claim"]["quote2"]["pdfPage"], c["claim"]["quote2"]["text"]))
             quotes += [(h["pdfPage"], h["text"]) for h in c["hypotheses"] if h["kind"] == "literal"]
+            quotes += [(sc["pdfPage"], sc["quote"]) for sc in c.get("subclaims") or [] if sc.get("quote")]
         elif c["lane"] == "E":
             quotes.append((c["source"]["pdfPages"][0], c["question"]["sourceWording"]))
         for pg, q in quotes:

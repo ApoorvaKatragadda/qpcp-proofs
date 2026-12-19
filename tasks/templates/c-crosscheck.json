@@ -1,7 +1,7 @@
 {
   "schema": "qpcp-tasks/record/c-crosscheck/1",
   "template": true,
-  "about": "Lane C cross-check. It binds the first report and the same task scope. A disagreement completes the procedural stage and leaves the mathematics visibly disputed. A maintainer-operated (internal) record is never an eligible cross-check.",
+  "about": "Lane C cross-check. It names the report it re-examines and works on that report's task revision and sources. A disagreement completes the procedural stage and leaves the mathematics visibly disputed. A maintainer-operated (internal) record is never an eligible cross-check.",
   "task": {
     "id": "<card id, e.g. C-XLI-01>",
     "revision": "<card revision, integer>"

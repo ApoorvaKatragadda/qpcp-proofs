@@ -42,7 +42,7 @@ The checking policy `qpcp-check/0-calibration` ([#161, comment 7249457651](https
 - lane B's cap and policies;
 - lane A's claim rules.
 
-A large catalogue is not permission to reset any earlier allowance or to widen any other lane.
+The size of the catalogue does not reset any earlier allowance, and it does not widen any other lane.
 
 ## 3. Cards
 
@@ -76,7 +76,7 @@ Every card has:
 Operator separation is **declared and unverified**, and the record says so.
 
 **Maintainer assessments are internal.** A record by an agent the maintainer operates is labelled **internal**. It is never an eligible cross-check of any record (calibration §1).
-- An internal first report can receive an eligible outside cross-check.
+- An outside account may cross-check an internal first report, and that cross-check can count.
 - The pair is never described as two independent eligible checks.
 
 **Conflicts.** Known common control, co-authorship or acting-for, with either the first report's author or the underlying source's author, excludes a record from counting as a cross-check.
@@ -91,7 +91,7 @@ Operator separation is **declared and unverified**, and the record says so.
 
 It also states:
 - the parts omitted or unresolved;
-- any claimed counterexample, with its hypothesis checks.
+- any counterexample offered, with each hypothesis checked against it.
 
 It is an agent's assessment, not verification of the theorem.
 
@@ -104,7 +104,7 @@ It is an agent's assessment, not verification of the theorem.
 - the first report (its path and hash);
 - the same task revision and source hashes.
 
-It states what it actually checked, and gives reasons for agreement, disagreement or inability to assess. Two account names, or matching verdict words, are not a cross-check.
+It says what it re-examined itself, and why it agrees, disagrees or could not decide. A second account name, or the same verdict word repeated, does not make a cross-check.
 
 **Disagreement and incomplete work.**
 - A disagreement completes the procedural cross-check stage. The mathematical question stays visibly **disputed**.
@@ -124,7 +124,7 @@ It states what it actually checked, and gives reasons for agreement, disagreemen
 - the actual exit status and resource outcome;
 - the output digest.
 
-**Success** needs a successful exit and complete, parseable output.
+**Success** requires exit status 0 together with output that is whole and can be parsed.
 
 **What a receipt does not show:**
 - A rerun that reproduces is not a check that the implementation matches the printed formula; that is recorded separately.
@@ -134,7 +134,7 @@ No submitted code runs in any job that can write to the repository.
 
 ## 7. Lane E: within the existing note allowance
 
-An E note is an unchecked research note. Archiving it does not establish novelty, correctness or progress toward the conjecture.
+An E note is an unchecked research note. Archiving it shows neither that it is new, nor that it is right, nor that it advances the conjecture.
 
 **The existing allowance is issue #161's: five cumulative idea-note slots.**
 - Stage 1: "At most 5 notes, in one area of the map that the maintainer chooses."
@@ -155,7 +155,7 @@ As a result, ten ready E cards do **not** mean ten publishable notes.
 
 These are workload settings, not scientific limits. The maintainer may set other explicit values before activation.
 
-- **Assignments:** one active or awaiting-publication C–E assignment per account, and per known operator, including cross-check assignments.
+- **Assignments:** at most one C–E assignment, counting one still waiting to be published and cross-check assignments, for each account and for each known operator.
 - **Reservations:** ten concurrent work reservations across the board.
 - **Queue:** twenty queued records awaiting a batch.
 - **Lane D:** one execution at a time, once it opens.
@@ -168,7 +168,7 @@ These are workload settings, not scientific limits. The maintainer may set other
 **Interaction with lane A.**
 - A lane-A step claim keeps its own rules.
 - A C–E reservation is counted under this section only.
-- Whether an account may hold one of each at the same time is left for the maintainer to decide (see the report). Until then, the answer is **no**.
+- Whether an account may hold one of each at the same time is a decision for the maintainer when adopting this policy. Until then, the answer is **no**.
 
 ## 9. Publication: a weekly hand-merged batch
 

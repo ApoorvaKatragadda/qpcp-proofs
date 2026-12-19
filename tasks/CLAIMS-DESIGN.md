@@ -20,7 +20,7 @@ That is a proof-step claim service. Giving a task issue the `step` label would m
    - Only that file, on main, decides which issue is which task. The issue title or body is display only.
    - An issue missing from the mapping is not a task issue.
 3. **Issues only on activation.**
-   - Catalogue rows exist for every card. An issue is created only when the maintainer activates a card, in bounded batches or on an approved request, and the mapping is updated in the same reviewed change.
+   - Catalogue rows exist for every card. An issue is created only when the maintainer activates a card, a few at a time, or when a request for that card is approved, and the mapping is updated in the same reviewed change.
    - A card without an issue is catalogued, not reserved, and a `/claim` posted anywhere else has no effect.
 4. **The same commands and lease policy.** Reuse `/claim`, `/renew` and `/release` with the existing semantics:
    - comment-time ordering;
@@ -43,7 +43,7 @@ That is a proof-step claim service. Giving a task issue the `step` label would m
 
 ## Until that extension is reviewed
 
-The maintainer may confirm assignments by hand in task issues, and update the board in the weekly batch, shown explicitly as **manual, as-of state**. The board must not suggest that the `/claim` automation already serves tasks.
+Until then the maintainer may record assignments by hand on the task issue and refresh the board with each weekly batch, labelled plainly as **manual, as-of state**. The board must not suggest that the `/claim` automation already serves tasks.
 
 Not needed unless the issue-based route proves insufficient in measured use:
 - a spreadsheet or API claim ledger;
