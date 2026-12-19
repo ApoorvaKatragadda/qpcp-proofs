@@ -772,7 +772,8 @@ def assemble(tree, issues, closed_pulls, open_pulls, releases, now=None, record=
             # Founding and maintainer-admitted steps never take the agent-reviewed class.
             review = {"reviewClass": "maintainer-admitted" if r["admission"] else "unclassified", "reviewState": None,
                       "reviewLabel": None, "reviewRecord": None, "reviewRecordCommit": None, "reviewProblems": [],
-                      "reviewInternal": False, "reviewClassification": None, "reviewSubstantive": None}
+                      "reviewInternal": False, "reviewClassification": None, "reviewSubstantive": None,
+                      "reviewBasis": None}
         else:
             # Judged against the registry, the record's captured evidence, Git and the statement as it is now;
             # a malformed record or date makes this row `invalid`, never an exception (other rows are unaffected).

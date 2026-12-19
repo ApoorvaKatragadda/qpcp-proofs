@@ -265,10 +265,13 @@ Approvals, including from anyone listed in `reviewers.json`, are advice: no
 approval opens a statement. A pilot route (agent-reviewed statements in the
 program `gap`: one eligible approval from a reviewer in
 `admissions/agent-review/registry.json`, bound to a review record checked by
-`scripts/agent_review.py` against its captured evidence, with a kernel-checked
-witness from `scripts/sandbox_verify.py witness`, and your hand merge) is
-drafted and not in force; the registry is empty and records no effective
-policy. Under it, the audit of the first ten is an agent audit by a third
+`scripts/agent_review.py` against the evidence you capture by `CAPTURE.md`,
+with a kernel-checked feasibility witness from `scripts/sandbox_verify.py
+witness`, and your hand merge) is drafted and not in force; the registry is
+empty and records no effective policy. A decision rests on that captured
+evidence and your recorded final reread, not on a continuous check of GitHub;
+maintainer-origin proposals stay held until a trusted capture route for them
+is specified. Under it, the audit of the first ten is an agent audit by a third
 declared operator: a weaker assurance, labelled as such, and not a specialist
 review. The ten-attempt allowance is cumulative and does not refill, and
 widening it, or admitting statements automatically, still needs the

@@ -472,9 +472,17 @@ jobs:
           import json, os, sys
           from pathlib import Path
           r = Path(sys.argv[1]); c = json.loads((r / "contribution.json").read_text())
+          # No second slice: the producer bounds the text and says whether it is complete.
+          try:
+              meta = json.loads((r / "statement-preview.json").read_text())
+          except (OSError, ValueError):
+              meta = {}
+          text = (r / "statement-preview.txt").read_text().rstrip("\n")
           Path(sys.argv[2]).write_text(json.dumps({
               "pr": int(os.environ["PR_NUMBER"]), "head_sha": os.environ["HEAD_SHA"],
-              "ident": c["ident"], "text": (r / "statement-preview.txt").read_text()[:20000]}))
+              "ident": c["ident"], "text": text,
+              "complete": meta.get("complete") is True and meta.get("characters") == len(text),
+              "characters": len(text)}))
           PY
 
       - name: Upload the statement preview

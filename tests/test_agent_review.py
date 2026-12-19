@@ -16,26 +16,38 @@ fixture world in which the good record is `valid`; every case changes one thing.
      revoked after the decision is `reassess`, never valid; same account / operator / shared control
      disqualify; maintainer-origin needs a non-maintainer operator; reordered registries give the same verdict.
   4. Records (schema): bare approvals and placeholder headings fail; classification and the feasibility /
-     substantive distinction (a program target needs a kernel-checked or assessed substantive instance).
+     substantive distinction (a program target needs an assessed substantive instance; `kernel-checked` is
+     disabled in this pilot, so a copied or foreign feasibility receipt can never give a stronger label).
   5. Evidence (R1): the reviewer's probes - an unrelated rendering with its own hash, arbitrary head / base /
      checker / Mathlib values, a typed APPROVED without a matching receipt, a witness result with other
      versions - are `invalid`; missing evidence is `held`; predecessors must be kept; inputs and PROGRAM /
-     PLAIN changes are `stale`; changing only registryVersion never revalidates.
+     PLAIN changes are `stale`; changing only registryVersion never revalidates. The review-time registry,
+     read from Git at the recorded registryCommit, must itself authorize the approval (R1c); every maintainer
+     module and the toolchain/manifest are inputs whatever the import spelling (R1a); an incomplete or
+     over-limit rendering holds, through the real producer (R1d); maintainer-origin proposals are held.
   6. Display: only `valid` shows the label (with its classification line); every other state is "not shown as
      reviewed"; the site's texts are the feed's; the record link is pinned to the judged commit.
   7. Feed (real builder): PROGRAM / PLAIN mismatch is stale; a malformed date invalidates only its row; a
      `human-reviewed` label changes nothing; every S step is unchanged.
   8. Site counts (R4): the verification filter removes unverified proofs and refutations from the agent-reviewed
      subtotal as well, keeping the review total (Node, or JavaScriptCore where Node is absent).
+  9. The scripts tree id recorded with a witness result equals Git's own tree id.
+ 10. Review 2: every maintainer module is an input whatever the import spelling (R1a); `kernel-checked` is
+     disabled, so a copied or foreign feasibility receipt never strengthens a label (R1b); the review-time registry
+     at the recorded commit must authorize the approval, and a later revocation keeps valid history (R1c); the real
+     preview producer marks an over-limit rendering incomplete and the assessor holds it (R1d); maintainer-origin
+     proposals are held; the display states what a valid review rests on.
 """
 import copy
 import hashlib
 import importlib.util
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -97,44 +109,52 @@ REG = {"schema": ar.REGISTRY_SCHEMA,
 REG_BLOB = ar.blob_id(json.dumps(REG).encode())
 HEAD, BASE, SCRIPTS, MATHLIB = "1" * 40, "2" * 40, "3" * 40, "4" * 40
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
-INPUTS = {"lean-toolchain": "5" * 40, "lake-manifest.json": "6" * 40}
+INPUTS = {"lean-toolchain": "5" * 40, "lake-manifest.json": "6" * 40, "QPCP/Defs.lean": "b1" * 20,
+          "QPCP/Qudit.lean": "b2" * 20, "QPCP/Promise.lean": "b3" * 20, "QPCP/Statements.lean": "b4" * 20}
+REG_COMMIT = "e" * 40
+REG_BYTES = json.dumps(REG).encode()
 BLOB = "a9a828366b00b091a3e761062049813013f13615"
 PLAIN = "Every natural number between one and three has square at most nine."
 
 
 class FakeGit:
     """Head and base commits; the statement at the head; the base's scripts tree, toolchain, manifest, inputs;
-    the registry blobs the registry file has had."""
+    and the registry file at each registry commit on this history ({commit: bytes})."""
 
-    def __init__(self, registry_blobs=(REG_BLOB,)):
-        self.blobs = set(registry_blobs)
+    def __init__(self, registries=None):
+        self.registries = {REG_COMMIT: REG_BYTES} if registries is None else dict(registries)
 
     def commit(self, c):
-        return c in (HEAD, BASE)
+        return c in (HEAD, BASE) or c in self.registries
+
+    def on_history(self, c):
+        return self.commit(c)
 
     def object_at(self, c, path):
         if c == HEAD and path.startswith("QPCP/Lemmas/"):
             return BLOB
         if c == BASE:
             return {"scripts": SCRIPTS, **INPUTS}.get(path)
+        if c in self.registries and path == ar.REGISTRY:
+            return ar.blob_id(self.registries[c])
         return None
 
     def file_at(self, c, path):
+        if c in self.registries and path == ar.REGISTRY:
+            return self.registries[c]
         if c != BASE:
             return None
         return {"lean-toolchain": (TOOLCHAIN + "\n").encode(),
                 "lake-manifest.json": json.dumps({"packages": [{"name": "mathlib", "rev": MATHLIB}]}).encode()}.get(path)
 
-    def registry_blobs(self):
-        return self.blobs
 
-
-def world(sid="L900901", text=None, kernel_substantive=False):
+def world(sid="L900901", text=None):
     """A coherent (record, evidence, actual) for one statement."""
     text = text or f"def QPCP.Lemma.{sid} : Prop :=\n  ∀ (n : ℕ), 0 < n → n ≤ 3 → n * n ≤ 9"
     z = io.BytesIO()
     with zipfile.ZipFile(z, "w") as zf:
-        zf.writestr("preview.json", json.dumps({"pr": 4242, "head_sha": HEAD, "ident": sid, "text": text}))
+        zf.writestr("preview.json", json.dumps({"pr": 4242, "head_sha": HEAD, "ident": sid, "text": text,
+                                                "complete": True, "characters": len(text)}))
     zbytes = z.getvalue()
     wres = json.dumps({"kind": "witness", "ident": sid, "verdict": "ACCEPTED", "reason": None, "witnessBlob": "7" * 40,
                        "witnessSha256": "8" * 64, "statementBlob": BLOB, "toolchain": TOOLCHAIN, "mathlib": MATHLIB,
@@ -142,13 +162,10 @@ def world(sid="L900901", text=None, kernel_substantive=False):
     body = "Approved: reasons, witness and search attached."
     appr = json.dumps({"id": 777, "user": {"id": 9000001, "login": "example-reviewer-9000001"}, "state": "APPROVED",
                        "submitted_at": T(20), "commit_id": HEAD, "body": body}).encode()
-    subst = json.dumps({"kind": "witness", "ident": sid, "verdict": "ACCEPTED"}).encode()
     ev = {"statement-preview.zip": zbytes, "witness.json": wres, "approval.json": appr}
-    if kernel_substantive:
-        ev["substantive.json"] = subst
     rec = {
         "schema": ar.RECORD_SCHEMA, "id": f"AR-{sid}-1", "supersedes": None, "policyVersion": POLICY["amendment"],
-        "registryVersion": REG_BLOB, "attempt": "A1", "pr": 4242, "head": HEAD, "base": BASE,
+        "registryVersion": REG_BLOB, "registryCommit": REG_COMMIT, "attempt": "A1", "pr": 4242, "head": HEAD, "base": BASE,
         "statement": {"id": sid, "path": f"QPCP/Lemmas/{sid}.lean", "blob": BLOB, "program": "gap", "plain": PLAIN},
         "inputs": dict(INPUTS), "toolchain": TOOLCHAIN, "mathlib": MATHLIB,
         "checker": {"scripts": SCRIPTS, "run": 123456, "attempt": 1},
@@ -156,11 +173,9 @@ def world(sid="L900901", text=None, kernel_substantive=False):
         "witness": {"verdict": "ACCEPTED", "sha256": "8" * 64, "blob": "7" * 40, "statementBlob": BLOB,
                     "resultSha256": sha(wres),
                     "feasibility": {"description": "n = 1 satisfies both hypotheses jointly.", "degenerate": False},
-                    "substantive": ({"status": "kernel-checked", "description": "A strengthened instance, kernel-checked.",
-                                     "artifactSha256": sha(subst)} if kernel_substantive else
-                                    {"status": "unknown", "description": "No substantive instance found by the search recorded.",
-                                     "artifactSha256": None})},
-        "classification": "program-target" if kernel_substantive else "exercise",
+                    "substantive": {"status": "unknown", "description": "No substantive instance found by the search recorded.",
+                                    "artifactSha256": None}},
+        "classification": "exercise",
         "search": {"scope": "Mathlib and this repository at the base commit.", "versions": "base and Mathlib as recorded",
                    "limits": "Name and statement-shape search only; not exhaustive.", "result": "no match located",
                    "artifactSha256": "9" * 64},
@@ -329,7 +344,10 @@ cases += [
     ("a program target with only an unknown substantive case", mutate(GOOD, ("classification",), "program-target")),
     ("a program target whose substantive case is not applicable",
      mutate(mutate(GOOD, ("classification",), "program-target"), ("witness", "substantive", "status"), "not-applicable")),
-    ("a kernel-checked substantive case without its artifact digest", mutate(GOOD, ("witness", "substantive", "status"), "kernel-checked")),
+    ("a kernel-checked substantive case (disabled in this pilot)", mutate(GOOD, ("witness", "substantive", "status"), "kernel-checked")),
+    ("a kernel-checked substantive case with an artifact digest (disabled in this pilot)",
+     mutate(mutate(mutate(GOOD, ("witness", "substantive", "status"), "kernel-checked"), ("witness", "substantive", "artifactSha256"), "0" * 64),
+            ("classification",), "program-target")),
     ("a prose assessment claiming an artifact", mutate(mutate(GOOD, ("witness", "substantive", "status"), "assessed"),
                                                        ("witness", "substantive", "artifactSha256"), "0" * 64)),
     ("feasibility without the degenerate flag", mutate(GOOD, ("witness", "feasibility", "degenerate"), KeyError)),
@@ -339,7 +357,7 @@ cases += [
 for desc, rec in cases:
     check(f"4. fails schema: {desc}", bool(ar.record_problems(rec)))
 assessed_target = mutate(mutate(GOOD, ("classification",), "program-target"), ("witness", "substantive", "status"), "assessed")
-check("4. a program target with a prose-assessed substantive instance is schema-valid (assessed, not kernel-checked)",
+check("4. a program target with a prose-assessed substantive instance is schema-valid (assessed: the only route to a program target)",
       not ar.record_problems(assessed_target))
 st, pb = assess(assessed_target, EV, ACT)
 check("4. ... and valid with its evidence", st == "valid", (st, pb))
@@ -400,14 +418,14 @@ st, pb = assess(mutate(GOOD, ("registryVersion",), "f" * 40), EV, ACT)
 check("5. a registry version the registry never had is invalid", st == "invalid", (st, pb))
 reg_more = dict(REG, reviewers=REG["reviewers"] + [rv(9000010, rper("operator-n"))])
 blob_more = ar.blob_id(json.dumps(reg_more).encode())
-st, pb = assess(GOOD, EV, ACT, reg=reg_more, git=FakeGit({REG_BLOB, blob_more}))
+MORE_COMMIT, LOST_COMMIT = "f1" * 20, "f2" * 20
+st, pb = assess(GOOD, EV, ACT, reg=reg_more, git=FakeGit({REG_COMMIT: REG_BYTES, MORE_COMMIT: json.dumps(reg_more).encode()}))
 check("5. an unrelated later registry change does not force reassessment", st == "valid", (st, pb))
 lost = mutate(reg_more, ("reviewers", 0, "periods", 0, "revoked"), T(20, "01:00:00"))
-st, pb = assess(mutate(GOOD, ("registryVersion",), blob_more), EV, ACT, reg=lost, git=FakeGit({REG_BLOB, blob_more}))
+lost_bytes = json.dumps(lost).encode()
+st, pb = assess(mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(lost_bytes)), ("registryCommit",), LOST_COMMIT), EV, ACT,
+                reg=lost, git=FakeGit({REG_COMMIT: REG_BYTES, LOST_COMMIT: lost_bytes}))
 check("5. changing only registryVersion does not revalidate a record whose reviewer lost eligibility", st == "invalid", (st, pb))
-ks, kev, _ = world(kernel_substantive=True)
-check("5. a kernel-checked substantive instance with its bound artifact: a valid program target", assess(ks, kev, ACT)[0] == "valid")
-check("5. ... without the artifact: held", assess(ks, {k: v for k, v in kev.items() if k != "substantive.json"}, ACT)[0] == "held")
 pred = json.dumps({"fixture": "predecessor"}).encode()
 succ = mutate(mutate(GOOD, ("supersedes",), {"id": "AR-L900901-1", "blob": ar.blob_id(pred)}), ("id",), "AR-L900901-2")
 check("5. a corrected decision keeps its predecessor: valid when kept",
@@ -591,6 +609,207 @@ if real.returncode == 0 and not real.stdout.strip():
           (sv.checker_versions()["scriptsTree"], head))
 else:
     print("  skip  9. scripts/ has uncommitted changes or no Git here; the fixture comparison above still ran")
+
+
+# 10. Review 2 findings: inputs (R1a), the substantive case (R1b), the review-time registry (R1c), the rendering's
+#     completeness (R1d), and maintainer-origin proposals.
+cspec = importlib.util.spec_from_file_location("check_for_review", ROOT / "scripts" / "check.py")
+ck = importlib.util.module_from_spec(cspec)
+cspec.loader.exec_module(ck)
+SPELLINGS = (("a trailing comment", "import QPCP.Qudit -- trusted definitions"),
+             ("several modules on one line", "import QPCP.Qudit QPCP.Defs"),
+             ("the plain form", "import QPCP.Qudit"))
+lemma_src = lambda line: ("/-\nPROGRAM: gap\nPLAIN: " + PLAIN + "\n-/\n" + line +
+                          "\nnamespace QPCP.Lemma\ndef L900901 : Prop := ∀ (n : ℕ), 0 < n → n ≤ 3 → n * n ≤ 9\nend QPCP.Lemma\n")
+with tempfile.TemporaryDirectory() as td:
+    t = Path(td)
+    for f in ar.REQUIRED_INPUTS:
+        (t / f).parent.mkdir(parents=True, exist_ok=True)
+        (t / f).write_bytes((ROOT / f).read_bytes())
+    (t / "QPCP" / "Lemmas").mkdir(parents=True)
+    for label, line in SPELLINGS:
+        src = lemma_src(line)
+        try:
+            ck.scan_source("lemma", "L900901", data=src.encode())
+            scanned = "accepted"
+        except Exception as e:  # noqa: BLE001
+            scanned = f"{type(e).__name__}: {e}"
+        (t / "QPCP" / "Lemmas" / "L900901.lean").write_text(src)
+        before = ar.actual_of(t, "L900901")["inputs"]
+        check(f"10. R1a ({label}, scanner: {scanned[:40]}): every maintainer module, the toolchain and the manifest are inputs",
+              set(before) == set(ar.REQUIRED_INPUTS) and None not in before.values(), before)
+        defs = t / "QPCP" / "Defs.lean"
+        keep = defs.read_bytes()
+        defs.write_bytes(keep + b"\n-- changed upstream input\n")
+        after = ar.actual_of(t, "L900901")["inputs"]
+        defs.write_bytes(keep)
+        check(f"10. R1a ({label}): a change to Defs, reached only through Qudit, changes the inputs",
+              after["QPCP/Defs.lean"] != before["QPCP/Defs.lean"] and after["QPCP/Qudit.lean"] == before["QPCP/Qudit.lean"])
+    (t / "QPCP" / "Promise.lean").unlink()
+    check("10. R1a: a required module missing on the tree is recorded as missing",
+          ar.actual_of(t, "L900901")["inputs"]["QPCP/Promise.lean"] is None)
+st, pb = assess(GOOD, EV, dict(ACT, inputs=dict(INPUTS, **{"QPCP/Defs.lean": "f" * 40})))
+check("10. R1a: a changed transitive dependency (Defs) makes the decision stale", st == "stale", (st, pb))
+st, pb = assess(GOOD, EV, dict(ACT, inputs=dict(INPUTS, **{"QPCP/Promise.lean": None})))
+check("10. R1a: a required input missing now holds", st == "held" and "missing" in " ".join(pb), (st, pb))
+check("10. R1a: a record that omits a maintainer module is malformed",
+      ar.record_problems(mutate(GOOD, ("inputs", "QPCP/Promise.lean"), KeyError)) != [])
+
+r = mutate(mutate(GOOD, ("classification",), "program-target"), ("witness", "substantive"),
+           {"status": "kernel-checked", "description": "A nondegenerate substantive case, claimed by the record.",
+            "artifactSha256": sha(EV["witness.json"])})
+st, pb = assess(r, dict(EV, **{"substantive.json": EV["witness.json"]}), ACT)
+check("10. R1b probe: the feasibility receipt copied as a kernel-checked substantive one never gives a program target",
+      st != "valid" and "disabled" in " ".join(pb), (st, pb))
+other = json.dumps({"kind": "witness", "ident": "L999999", "verdict": "ACCEPTED", "statementBlob": "0" * 40,
+                    "toolchain": "unrelated", "scriptsTree": "0" * 40}).encode()
+r = mutate(mutate(GOOD, ("classification",), "program-target"), ("witness", "substantive"),
+           {"status": "kernel-checked", "description": "A substantive instance, claimed to have been checked.",
+            "artifactSha256": sha(other)})
+st, pb = assess(r, dict(EV, **{"substantive.json": other}), ACT)
+check("10. R1b probe: a receipt naming another statement never gives a stronger label", st != "valid", (st, pb))
+check("10. R1b: assessed, unknown and not-applicable remain", set(ar.SUBSTANTIVE) == {"assessed", "unknown", "not-applicable"})
+
+main_bytes = (ROOT / ar.REGISTRY).read_bytes()
+EMPTY_COMMIT = "f3" * 20
+r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(main_bytes)), ("registryCommit",), EMPTY_COMMIT)
+st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: main_bytes}))
+check("10. R1c probe: a review-time registry with no policy and no reviewers cannot authorize the approval, "
+      "whatever the current registry says", st == "invalid" and "no effective policy" in " ".join(pb), (st, pb))
+no_rev = dict(REG, reviewers=[x for x in REG["reviewers"] if x["githubId"] != 9000001])
+nb = json.dumps(no_rev).encode()
+r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(nb)), ("registryCommit",), EMPTY_COMMIT)
+st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: nb}))
+check("10. R1c: a reviewer absent from the review-time registry is not authorized by a later registry",
+      st == "invalid" and "not listed" in " ".join(pb), (st, pb))
+other_pol = dict(REG, policy=dict(POLICY, amendment="https://example.invalid/another-amendment"))
+ob = json.dumps(other_pol).encode()
+r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(ob)), ("registryCommit",), EMPTY_COMMIT)
+st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: ob}))
+check("10. R1c: a review-time registry under another amendment does not authorize the approval", st == "invalid", (st, pb))
+
+
+class OffHistory(FakeGit):
+    def on_history(self, c):
+        return c in (HEAD, BASE)
+
+
+st, pb = assess(GOOD, EV, ACT, git=OffHistory())
+check("10. R1c: a registry commit that is not on this history is invalid", st == "invalid" and "history" in " ".join(pb), (st, pb))
+later = mutate(REG, ("reviewers", 0, "periods", 0, "revoked"), T(22))
+st_then, _ = assess(GOOD, EV, ACT, reg=later, now=datetime(2026, 12, 21))
+st_now, pb_now = assess(GOOD, EV, ACT, reg=later, now=NOW)
+check("10. R1c: a legitimate revocation after the decision keeps the history valid (valid before it, `reassess` after)",
+      st_then == "valid" and st_now == "reassess", (st_then, st_now, pb_now))
+with tempfile.TemporaryDirectory() as td:
+    g = Path(td)
+    git = lambda *a: subprocess.run(["git", "-C", str(g), "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", *a],
+                                    capture_output=True, text=True, check=True).stdout.strip()
+    git("init", "-q")
+    (g / ar.REGISTRY).parent.mkdir(parents=True)
+    (g / ar.REGISTRY).write_bytes(REG_BYTES)
+    git("add", "-A")
+    git("commit", "-q", "-m", "registry at the review")
+    c1 = git("rev-parse", "HEAD")
+    (g / ar.REGISTRY).write_bytes(json.dumps(later).encode())
+    git("commit", "-q", "-am", "a later revocation")
+    gv = ar.GitView(g)
+    check("10. R1c (real Git): the review-time registry is read at its commit, on this history",
+          gv.on_history(c1) and gv.object_at(c1, ar.REGISTRY) == REG_BLOB and gv.file_at(c1, ar.REGISTRY) == REG_BYTES
+          and not gv.on_history("0" * 40))
+
+pspec = importlib.util.spec_from_file_location("sandbox_verify_preview", ROOT / "scripts" / "sandbox_verify.py")
+pv_mod = importlib.util.module_from_spec(pspec)
+pspec.loader.exec_module(pv_mod)
+check("10. R1d: the producer's and the assessor's limits are the same", pv_mod.PREVIEW_LIMIT == ar.PREVIEW_LIMIT)
+cy = (ROOT / ".github" / "workflows" / "check.yml").read_text()
+packer = re.search(r'python3 -I - "\$r" "\$RUNNER_TEMP/preview/preview.json" <<\'PY\'\n(.*?)\n\s*PY\n', cy, re.S)
+check("10. R1d: check.yml's preview step is found, and no longer slices the text", packer is not None and "[:20000]" not in cy)
+packer = textwrap.dedent(packer.group(1)) if packer else ""
+
+
+def produce(printer_output, sid="L900901"):
+    """The real producer (sandbox_verify.write_preview, then check.yml's packing step) on a stand-in printer
+    output; returns the preview.json the check run would upload."""
+    with tempfile.TemporaryDirectory() as td:
+        w = Path(td)
+        for d in ("ref", "result", "scratch", "logs", "capture"):
+            (w / d).mkdir()
+
+        class Env:
+            work = w
+            bin = w
+
+            def inside(self, q):
+                return str(q)
+
+            def fresh_dir(self, root, name):
+                q = self.work / root / name
+                q.mkdir()
+                return q
+
+            def capture_path(self, n):
+                return self.work / "capture" / n
+
+            def log_path(self, n):
+                return self.work / "logs" / n
+
+            def run_sandboxed(self, *a, **kw):
+                kw["stdout_path"].write_text(printer_output)
+                return True, ""
+
+        class M:
+            kind, ident, export = "lemma", sid, w / "export.ndjson"
+
+        pv_mod.write_preview(Env(), M())
+        (w / "result" / "contribution.json").write_text(json.dumps({"ident": sid}))
+        out = w / "preview.json"
+        subprocess.run([sys.executable, "-I", "-", str(w / "result"), str(out)], input=packer, text=True, check=True,
+                       env={"PR_NUMBER": "4242", "HEAD_SHA": HEAD, "PATH": "/usr/bin:/bin"})
+        return json.loads(out.read_text())
+
+
+def admit(preview):
+    """Bind the produced preview into the good record, as a capture would, and assess it."""
+    z = io.BytesIO()
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("preview.json", json.dumps(preview))
+    r = mutate(mutate(GOOD, ("rendering", "textSha256"), sha(preview["text"])), ("rendering", "artifact", "digest"), sha(z.getvalue()))
+    return assess(r, dict(EV, **{"statement-preview.zip": z.getvalue()}), ACT)
+
+
+short = "def QPCP.Lemma.L900901 : Prop :=\n  ∀ (n : ℕ), 0 < n → n ≤ 3 → n * n ≤ 9\n\nAXIOMS\npropext\n"
+pv_short = produce(short)
+check("10. R1d (producer to assessor): a complete rendering is marked complete and can support a decision",
+      pv_short.get("complete") is True and admit(pv_short)[0] == "valid", (pv_short, admit(pv_short)))
+long = "def QPCP.Lemma.L900901 : Prop :=\n" + "  ∀ (n : Nat),\n" * 1800 + "  True\n\nAXIOMS\n"
+pv_long = produce(long)
+st, pb = admit(pv_long)
+check("10. R1d probe (producer to assessor): an over-limit rendering is marked incomplete, says so, and holds admission",
+      pv_long.get("complete") is False and "truncated" in pv_long["text"] and len(pv_long["text"]) <= ar.PREVIEW_LIMIT
+      and st == "held" and "complete" in " ".join(pb), (pv_long.get("complete"), len(pv_long["text"]), st, pb))
+huge = "def QPCP.Lemma.L900901 : Prop :=\n  True" + " " * 250_000 + "\n"
+pv_huge = produce(huge)
+check("10. R1d: printer output longer than what is read cannot be confirmed complete: held",
+      pv_huge.get("complete") is False and admit(pv_huge)[0] == "held", pv_huge.get("complete"))
+forged = dict(pv_short, complete=False)
+check("10. R1d: a preview that does not claim completeness holds", admit(forged)[0] == "held")
+forged = dict(pv_short)
+forged.pop("complete")
+check("10. R1d: a preview with no completeness field (the old producer) holds", admit(forged)[0] == "held")
+
+mo = mutate(mutate(GOOD, ("proposer",), {"githubId": 9000102, "login": "example-proposer-9000102"}),
+            ("reviewer",), {"githubId": 9000001, "login": "example-reviewer-9000001"})
+st, pb = assess(mo, EV, ACT)
+check("10. a maintainer-origin proposal is held until a trusted capture route exists, and says so",
+      st == "held" and pb == [ar.MAINTAINER_ORIGIN_HELD], (st, pb))
+good_view = ar.review_of("L900901", GOOD, REG, actual=ACT, ev=EV.get, git=FakeGit(), now=NOW)
+site_js = (ROOT / "docs" / "assets" / "site.js").read_text()
+m = re.search(r'var REVIEW_BASIS = "([^"]*)";', site_js)
+check("10. the display says what a valid review rests on (captured evidence and the recorded reread), feed and site alike",
+      good_view["reviewBasis"] == ar.BASIS and m is not None and m.group(1) == ar.BASIS and "REVIEW_BASIS" in site_js.split("function reviewClassLine")[1][:600])
+check("10. the site no longer offers a kernel-checked substantive line",
+      '"kernel-checked":' not in site_js.split("var REVIEW_SUBSTANTIVE")[1][:400])
 
 print(f"{'FAILED' if fails else 'passed'}: {fails} failure(s)")
 sys.exit(1 if fails else 0)

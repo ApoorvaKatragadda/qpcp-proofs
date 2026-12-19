@@ -27,13 +27,22 @@ the decision is supported by evidence the record binds, and only then can a stat
     approval.json          the GitHub API object of the approving review (GET .../pulls/<n>/reviews/<id>): its
                            id, author id, state APPROVED, submission instant, commit (the record's head) and
                            body digest must equal the record's. A typed `APPROVED` in the record is not evidence;
-    substantive.json       only when the substantive case is `kernel-checked`: an ACCEPTED witness result for
-                           the strengthened (nondegenerate) statement, bound by digest.
+  The preview must say it is COMPLETE (`complete: true`, its character count, within PREVIEW_LIMIT): a rendering
+    over the limit, or one whose completeness cannot be confirmed, HOLDS admission. A truncated preview can still
+    be shown on the pull request for display; it is never the full rendering the decision relies on.
+  The substantive case is `assessed`, `unknown` or `not-applicable` only: `kernel-checked` is disabled in this
+    pilot, because a feasibility receipt does not bind a strengthened statement.
   Git: the head and base commits exist; the statement blob is the file at the head; the checker version is the
     base's scripts tree; the toolchain and Mathlib revision are the base's; the recorded inputs are the base's
-    blobs; the registry version is a blob the registry file had on this history.
-  The statement as it is now: its blob, PROGRAM and PLAIN must be the record's, and its inputs (the toolchain,
-    the Mathlib manifest and the QPCP modules it imports) must still be the recorded blobs. Any change makes the
+    blobs. The review-time registry: `registryCommit` is a commit on this history, the registry file there is
+    `registryVersion`, and THAT registry (read from Git and validated) must authorize the approval: its policy is
+    the record's and effective at the approval, and its declarations make the approval eligible. The current
+    registry separately judges the decision and later reliance; it may record a later revocation, but it never
+    supplies an authority the review-time snapshot lacked.
+  The statement as it is now: its blob, PROGRAM and PLAIN must be the record's, and its inputs must still be the
+    recorded blobs. The inputs are ALWAYS all of REQUIRED_INPUTS: the toolchain, the Mathlib manifest and every
+    permitted maintainer module (Defs, Qudit, Promise, Statements), whatever the statement's import line says, so
+    a change in a module reached only transitively is caught too. A required input missing on the tree holds. Any change makes the
     record `stale`: reliance is suspended until a new decision is recorded.
 Missing evidence HOLDS the decision (`held`); contradicting evidence makes it `invalid`.
 
@@ -46,8 +55,14 @@ Withdrawal, dismissal and dependency changes: a dismissed or withdrawn approval,
 suspends reliance. The maintainer records a NEW record version with state `suspended` (or `superseded` by a new
 decision) whose `supersedes` names the predecessor; the predecessor's bytes are kept at
 admissions/agent-review/history/<id>.json and must match the bound blob. A dependency change is detected
-mechanically (`stale`, above). Changing only `registryVersion` never revalidates a record: eligibility is read
-from the registry's explicit periods, and the registry version must be a real earlier blob of the registry.
+mechanically (`stale`, above). Changing only `registryVersion` never revalidates a record: it must be the
+registry file at the recorded `registryCommit`, and that registry must itself authorize the approval.
+
+Maintainer-origin proposals are HELD: the check run prepares the statement preview only for an outside pull
+request, and no trusted capture route for a maintainer pull request is specified yet (see CAPTURE.md).
+
+The assessment rests on the evidence captured under CAPTURE.md and the maintainer's recorded final reread; it is
+not a continuous check of current GitHub state.
 
 Registry (admissions/agent-review/registry.json, schema qpcp-agent-review-registry/2, maintainer-managed,
 shipped empty, every declaration UNVERIFIED): one entry per account (a second entry for the same account is
@@ -91,7 +106,7 @@ NOT_REVIEWED = {
 }
 RECORD_STATES = ("valid", "suspended", "disputed", "superseded")
 CLASSIFICATIONS = ("exercise", "library-application", "program-target")
-SUBSTANTIVE = ("kernel-checked", "assessed", "not-applicable", "unknown")
+SUBSTANTIVE = ("assessed", "not-applicable", "unknown")  # `kernel-checked` is disabled in this pilot
 RELATIONS = ("full claim", "part", "special case", "core", "consequence", "conditional statement")
 SEARCH_RESULTS = ("no match located", "match located", "unknown")
 PLACEHOLDER = re.compile(r"^(?:|-+|\.+|n/?a|tbd|todo|none|null|placeholder|xxx+|\?+|see above|same|ok|yes|no)$", re.I)
@@ -101,6 +116,13 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 INSTANT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RECORD_ID = re.compile(r"AR-L\d{1,9}-\d{1,4}")
 FIXED_INPUTS = ("lean-toolchain", "lake-manifest.json")
+TRUSTED_MODULES = ("QPCP/Defs.lean", "QPCP/Qudit.lean", "QPCP/Promise.lean", "QPCP/Statements.lean")
+REQUIRED_INPUTS = FIXED_INPUTS + TRUSTED_MODULES
+PREVIEW_LIMIT = 20000  # equal to sandbox_verify.PREVIEW_LIMIT (tested)
+BASIS = ("The assessment rests on captured evidence and the maintainer's recorded final reread, not on a continuous "
+         "check of current GitHub state.")
+MAINTAINER_ORIGIN_HELD = ("a maintainer-origin proposal is held: the check run prepares no statement preview for a "
+                          "maintainer pull request, and no trusted capture route for it is specified yet")
 
 
 def blob_id(data):
@@ -268,7 +290,7 @@ def still_relied_on(reg, proposer_id, reviewer_id, decided, now):
 
 # ------------------------------------------------------------------ review records: schema
 
-RECORD_KEYS = {"schema", "id", "supersedes", "policyVersion", "registryVersion", "attempt", "pr", "head", "base",
+RECORD_KEYS = {"schema", "id", "supersedes", "policyVersion", "registryVersion", "registryCommit", "attempt", "pr", "head", "base",
                "statement", "inputs", "toolchain", "mathlib", "checker", "rendering", "witness", "classification",
                "search", "source", "intendedUse", "conflicts", "proposer", "reviewer", "review", "reasons", "reread",
                "state", "decided"}
@@ -295,6 +317,8 @@ def record_problems(rec):
     need(isinstance(rec["policyVersion"], str) and rec["policyVersion"].startswith("https://"),
          "policyVersion must be the posted amendment's URL")
     need(isinstance(rec["registryVersion"], str) and SHA1.fullmatch(rec["registryVersion"]), "registryVersion must be a blob id")
+    need(isinstance(rec["registryCommit"], str) and SHA1.fullmatch(rec["registryCommit"]),
+         "registryCommit must be the main commit that supplied the review-time registry")
     need(isinstance(rec["attempt"], str) and re.fullmatch(r"A\d{1,6}", rec["attempt"]), "attempt id A<n> is required")
     need(gh_id(rec["pr"]), "pull request number is required")
     need(all(isinstance(rec[k], str) and SHA1.fullmatch(rec[k]) for k in ("head", "base")), "head and base must be full commit ids")
@@ -305,9 +329,8 @@ def record_problems(rec):
     need(st.get("program") == PILOT_PROGRAM, f"the pilot admits only program `{PILOT_PROGRAM}`")
     need(text(st.get("plain"), MIN_TEXT), "the PLAIN line, copied, is required")
     inp = rec["inputs"]
-    need(isinstance(inp, dict) and set(FIXED_INPUTS) <= set(inp) and all(isinstance(v, str) and SHA1.fullmatch(v) for v in inp.values())
-         and all(p in FIXED_INPUTS or re.fullmatch(r"QPCP/[A-Za-z0-9/]+\.lean", p) for p in inp),
-         "inputs must map the toolchain, the Mathlib manifest and each imported QPCP module to its blob at the base")
+    need(isinstance(inp, dict) and set(inp) == set(REQUIRED_INPUTS) and all(isinstance(v, str) and SHA1.fullmatch(v) for v in inp.values()),
+         f"inputs must map every required input {REQUIRED_INPUTS} to its blob at the base")
     need(text(rec["toolchain"]) and isinstance(rec["mathlib"], str) and SHA1.fullmatch(rec["mathlib"]),
          "toolchain and the Mathlib revision (a commit id) are required")
     ck = d("checker")
@@ -328,13 +351,15 @@ def record_problems(rec):
     need(set(fe) == {"description", "degenerate"} and text(fe.get("description"), MIN_TEXT) and isinstance(fe.get("degenerate"), bool),
          "the feasibility witness needs a description and whether it is a degenerate (e.g. empty) instance")
     su = w.get("substantive") if isinstance(w.get("substantive"), dict) else {}
-    ok_su = set(su) == {"status", "description", "artifactSha256"} and su.get("status") in SUBSTANTIVE and text(su.get("description"), MIN_TEXT)
-    if ok_su:
-        ok_su = (SHA256.fullmatch(str(su["artifactSha256"])) is not None) if su["status"] == "kernel-checked" else su["artifactSha256"] is None
-    need(ok_su, f"the substantive case needs a status {SUBSTANTIVE}, a description, and an artifact digest exactly when kernel-checked")
+    need(su.get("status") != "kernel-checked",
+         "a kernel-checked substantive instance is disabled in this pilot: a feasibility receipt does not bind a "
+         "strengthened statement (use assessed, unknown or not-applicable)")
+    need(set(su) == {"status", "description", "artifactSha256"} and su.get("status") in SUBSTANTIVE
+         and text(su.get("description"), MIN_TEXT) and su.get("artifactSha256") is None,
+         f"the substantive case needs a status {SUBSTANTIVE}, a description, and no artifact")
     need(rec["classification"] in CLASSIFICATIONS, f"classification must be one of {CLASSIFICATIONS}")
-    need(rec["classification"] != "program-target" or su.get("status") in ("kernel-checked", "assessed"),
-         "a program target needs a substantive instance that was kernel-checked or assessed (not unknown or not applicable)")
+    need(rec["classification"] != "program-target" or su.get("status") == "assessed",
+         "a program target needs a substantive instance assessed in prose (not unknown or not applicable)")
     se = d("search")
     need(set(se) == {"scope", "versions", "limits", "result", "artifactSha256"} and all(text(se.get(k), MIN_TEXT) for k in ("scope", "limits"))
          and text(se.get("versions")) and se.get("result") in SEARCH_RESULTS and SHA256.fullmatch(str(se.get("artifactSha256"))),
@@ -400,9 +425,9 @@ class GitView:
     def file_at(self, c, path):
         return self._git("show", f"{c}:{path}", binary=True)
 
-    def registry_blobs(self):
-        out = self._git("log", "--format=%H", "HEAD", "--", REGISTRY) or ""
-        return {b for c in out.split() for b in [self.object_at(c, REGISTRY)] if b}
+    def on_history(self, c):
+        """The commit is on this checkout's history (an ancestor of HEAD, or HEAD itself)."""
+        return self.commit(c) and self._git("merge-base", "--is-ancestor", c, "HEAD") is not None
 
 
 def mathlib_rev(manifest_bytes):
@@ -412,15 +437,13 @@ def mathlib_rev(manifest_bytes):
         return None
 
 
-def qpcp_imports(src):
-    return sorted(m.replace(".", "/") + ".lean" for m in re.findall(r"^\s*import\s+(QPCP\.[A-Za-z0-9.]+)\s*$", src, re.M))
-
-
 def inputs_of(statement_src, read):
-    """The statement's inputs: path -> blob id, for the toolchain, the Mathlib manifest and each QPCP module the
-    statement imports. `read(path)` gives bytes or None."""
+    """The statement's inputs: path -> blob id (None if missing) for EVERY required input: the toolchain, the
+    Mathlib manifest and all four permitted maintainer modules. The import line is deliberately not parsed: any
+    spelling the scanner accepts (a trailing comment, several modules on one line) and any transitive import are
+    covered. `statement_src` is kept for the caller's convenience and not used. `read(path)` gives bytes or None."""
     out = {}
-    for p in list(FIXED_INPUTS) + qpcp_imports(statement_src):
+    for p in REQUIRED_INPUTS:
         b = read(p)
         out[p] = blob_id(b) if b is not None else None
     return out
@@ -445,6 +468,9 @@ def evidence_problems(rec, ev, git):
                     and pv.get("ident") == sid and isinstance(pv.get("text"), str)
                     and sha256(pv["text"]) == rec["rendering"]["textSha256"] and f"QPCP.Lemma.{sid}" in pv["text"]):
                 bad.append("the trusted rendering does not match the record (pull request, head, statement or text digest)")
+            elif not (pv.get("complete") is True and pv.get("characters") == len(pv["text"]) and len(pv["text"]) <= PREVIEW_LIMIT):
+                held.append("the trusted rendering is over the supported limit or not confirmed complete: a truncated "
+                            "preview is for display only, and admission is held")
         except (zipfile.BadZipFile, KeyError, ValueError):
             bad.append("the statement-preview artifact is not a readable preview")
     # The witness result.
@@ -467,19 +493,6 @@ def evidence_problems(rec, ev, git):
         if not (res.get("toolchain") == rec["toolchain"] and res.get("mathlib") == rec["mathlib"]
                 and res.get("scriptsTree") == rec["checker"]["scripts"]):
             bad.append("the witness result's toolchain, Mathlib or checker version is not the record's")
-    su = w["substantive"]
-    if su["status"] == "kernel-checked":
-        s = ev("substantive.json")
-        if s is None:
-            held.append("the kernel-checked substantive witness is not captured")
-        else:
-            try:
-                sres = json.loads(s)
-            except ValueError:
-                sres = None
-            if sha256(s) != su["artifactSha256"] or not (isinstance(sres, dict) and sres.get("kind") == "witness"
-                                                         and sres.get("verdict") == "ACCEPTED"):
-                bad.append("the substantive witness result is not the bound, accepted one")
     # The approval receipt.
     a = ev("approval.json")
     rv = rec["review"]
@@ -524,9 +537,37 @@ def evidence_problems(rec, ev, git):
     for p, b in rec["inputs"].items():
         if git.object_at(rec["base"], p) != b:
             bad.append(f"the recorded input {p} is not the base's blob")
-    if rec["registryVersion"] not in git.registry_blobs():
-        bad.append("the registry version is not a blob the registry file has had on this history")
+    bad += review_time_registry_problems(rec, git)
     return held, bad
+
+
+def review_time_registry_problems(rec, git):
+    """The registry on main at the review instant governs the approval: read it from Git at the recorded commit,
+    validate it, and require its policy and declarations to authorize the approval. Its existence as a blob, or a
+    Git date, is not authority."""
+    rc, rvb = rec["registryCommit"], rec["registryVersion"]
+    if not git.on_history(rc):
+        return ["the registry commit is not a commit on this history"]
+    if git.object_at(rc, REGISTRY) != rvb:
+        return ["the registry version is not the registry file at the recorded registry commit"]
+    try:
+        hist = json.loads(git.file_at(rc, REGISTRY) or b"")
+    except ValueError:
+        hist = None
+    if blob_id(git.file_at(rc, REGISTRY) or b"") != rvb:
+        return ["the review-time registry could not be read at the recorded commit"]
+    p = registry_problems(hist)
+    if p:
+        return ["the review-time registry is not valid: " + p[0]]
+    pol = hist["policy"]
+    if pol is None:
+        return ["the review-time registry has no effective policy: it cannot authorize the approval"]
+    if pol["amendment"] != rec["policyVersion"] or instant(rec["review"]["submitted"]) < instant(pol["effective"]):
+        return ["the review-time registry's policy does not authorize the approval (another amendment, or not yet effective)"]
+    verdict, why = eligibility(hist, rec["proposer"]["githubId"], rec["reviewer"]["githubId"], rec["review"]["submitted"])
+    if verdict != "eligible":
+        return [f"the review-time registry does not authorize the approval ({verdict}: {why})"]
+    return []
 
 
 # ------------------------------------------------------------------ assessment and display
@@ -572,17 +613,24 @@ def _assess(sid, rec, reg, actual, ev, git, now, disputed):
         return "held", [f"proposal held: {why}"]
     if verdict != "eligible":
         return "invalid", [f"approval {verdict}: {why}"]
+    pdecl = _covering(_one(reg["proposers"], rec["proposer"]["githubId"])["declarations"], "declared", "superseded",
+                      ta, td)
+    if pdecl["maintainerOperated"]:
+        return "held", [MAINTAINER_ORIGIN_HELD]
     held, bad = evidence_problems(rec, ev, git)
     if bad:
         return "invalid", bad
     if held:
         return "held", held
     st = rec["statement"]
+    missing = sorted(k for k in REQUIRED_INPUTS if (actual.get("inputs") or {}).get(k) is None)
+    if missing:
+        return "held", [f"a required input is missing on this tree: {', '.join(missing)}"]
     stale = [why for ok, why in (
         (actual.get("blob") == st["blob"], "the statement file has changed since the decision"),
         (actual.get("program") == st["program"], "the statement's PROGRAM is not the record's"),
         (actual.get("plain") == st["plain"], "the statement's PLAIN line is not the record's"),
-        (actual.get("inputs") == rec["inputs"], "an input of the statement (toolchain, Mathlib or an imported module) has changed"))
+        (actual.get("inputs") == rec["inputs"], "a required input (toolchain, Mathlib or a maintainer module) has changed"))
         if not ok]
     if stale:
         return "stale", stale
@@ -607,13 +655,14 @@ def review_of(sid, rec, reg, *, actual, ev, git, now, disputed=False, record_com
            "reviewRecord": f"{RECORD_DIR}/{sid}.json" if rec is not None else None,
            "reviewRecordCommit": record_commit if rec is not None else None,
            "reviewProblems": problems[:5], "reviewInternal": False, "reviewClassification": None,
-           "reviewSubstantive": None}
+           "reviewSubstantive": None, "reviewBasis": None}
     if state != "valid":
         return out
     internal = eligibility(reg, rec["proposer"]["githubId"], rec["reviewer"]["githubId"], rec["review"]["submitted"],
                            rec["decided"])[1] == INTERNAL_NOTE
     return dict(out, reviewClass="agent-reviewed", reviewLabel=LABEL, reviewInternal=internal,
-                reviewClassification=rec["classification"], reviewSubstantive=rec["witness"]["substantive"]["status"])
+                reviewClassification=rec["classification"], reviewSubstantive=rec["witness"]["substantive"]["status"],
+                reviewBasis=BASIS)
 
 
 # ------------------------------------------------------------------ files

@@ -1111,12 +1111,19 @@ def cmd_witness(env, opts, ident, file, lemma_file=None):
     return 1
 
 
+PREVIEW_LIMIT = 20000   # the longest rendering a review may rely on (agent_review.PREVIEW_LIMIT, tested equal)
+PREVIEW_READ = 200_000  # printer output read; anything longer cannot be confirmed complete
+
+
 def write_preview(env, m):
     """The kernel's own rendering of a verified statement, for the reviewer.
 
     nanoda_bin, in a sandbox of its own, prints the declaration from the
     verified canonical export; the statement-preview workflow posts it on the
-    pull request."""
+    pull request. statement-preview.json says whether the rendering is
+    complete: one over PREVIEW_LIMIT, or longer than the output read, is cut
+    for display with a visible marker and marked incomplete, and a review
+    decision cannot rely on it."""
     cfg = env.work / "ref" / "preview.nanoda.json"
     out = env.work / "result" / "statement-preview.txt"
     cfg.write_text(json.dumps({
@@ -1131,10 +1138,24 @@ def write_preview(env, m):
     raw = env.capture_path("preview.out")
     ok, _ = env.run_sandboxed("preview", [env.inside(env.bin / "nanoda_bin"), env.inside(cfg)], [d],
                               env.log_path("preview.log"), stdout_path=raw, ro=[cfg, m.export])
-    text = read_head(raw, 200_000) if ok else ""
+    text = read_head(raw, PREVIEW_READ) if ok else ""
+    whole = ok and raw.is_file() and raw.stat().st_size <= PREVIEW_READ
     # Keep only the statement itself (the axioms follow it, separated by a blank line).
-    text = text.split("\n\n")[0].strip()[:20000]
-    out.write_text((text or "(the kernel could not render this statement)") + "\n")
+    statement = text.split("\n\n")[0].strip()
+    complete = bool(whole and statement and len(statement) <= PREVIEW_LIMIT)
+    if complete:
+        shown = statement
+    elif statement:
+        # Never a silent slice: the display copy says it is cut, and the metadata says it is not complete.
+        # Cut early enough that the marker survives the comment's own display limit (also PREVIEW_LIMIT).
+        shown = (statement[:PREVIEW_LIMIT - 200] + "\n… [truncated for display: not a complete rendering; "
+                 f"{len(statement) if whole else 'more than ' + str(len(statement))} characters, "
+                 f"the supported limit is {PREVIEW_LIMIT}]")
+    else:
+        shown = "(the kernel could not render this statement)"
+    out.write_text(shown + "\n")
+    (env.work / "result" / "statement-preview.json").write_text(json.dumps({
+        "complete": complete, "characters": len(shown), "limit": PREVIEW_LIMIT}))
 
 
 def main(argv):
