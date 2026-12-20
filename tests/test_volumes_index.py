@@ -1,59 +1,52 @@
 #!/usr/bin/env python3
-"""The index block at the top of the Research volumes page (docs/volumes.html): one list of every published
-volume, in order, with titles, page counts and links only.
+"""The single table of Volumes I–XLIX at the top of the Research volumes page (docs/volumes.html), which replaced the
+index list and the separate batch page, and the consolidated report after Continuation 49 above it.
 
-  1. There is exactly one block (<nav id="volumes-index">), after the page heading and before the Volumes I–VII
-     download link and every volume section.
-  2. It lists exactly the published PDFs: the set of docs/volumes/*.pdf that Git tracks (git ls-files) equals
-     the set the block links, one item each, in the order I–VII, VIII, IX, XI, XII, XIII, XV, XVI.
-  3. Every link resolves: each PDF link to a tracked file; each section link to an id on this page (the volume
-     sections, or the I–VII status paragraph beside its download); each decision link to an existing decision
+  1. There is exactly one table (<table id="volumes-table">), after the page heading and the Continuation 50 block
+     and before the Volumes I–VII part and every older volume section. There is no separate index list.
+  2. It lists exactly the published PDFs: the set of docs/volumes/*.pdf that Git tracks equals the files the table
+     links plus Continuation 50, which is linked above it; each table file has one row, in the order I, VIII, IX, XI,
+     XII, XIII, XV, XVI for the older files, followed by the archive batch's files (tests/test_volumes_batch.py
+     checks those rows, their hashes and the numeric order I to XLIX).
+  3. Every link resolves: each PDF link to a tracked file; each older row's section link to an id on this page (the
+     volume sections, or the I–VII status paragraph beside its download); each decision link to an existing decision
      page that links back to this page.
-  4. Page counts as stated: each item's count is the pinned value, equals the page count recorded in the PDF's
+  4. Page counts as stated: each older row's count is the pinned value, equals the page count recorded in the PDF's
      own bytes (the /Count of its root /Pages object), and equals the count in that volume's own download link
-     further down the page.
-  5. The volume sections below appear in the same order as the block.
-  6. Nothing but titles, page counts, links and one marker: the block's text, tags removed, is exactly
-     "Published volumes" followed by one "Volume(s) N: PDF, P pages · section · decision" item per volume, where
-     a volume published as a working draft (Volume XV) carries " · working draft" after its page count and no
-     other item does, and no word that would make a claim (proved, verified, reviewed, overlap, credit, step and
-     the like) appears in it.
-  7. The draft archive batch (Volumes XVII–XLIX and a companion note) is one last item, of exactly BATCH_ITEM: a
-     link to its own page (docs/volumes-batch.html), with "draft" in its label. Its PDFs are the files listed in
-     docs/volumes/batch-xvii-xlix-manifest.json and the supplemental record
-     docs/volumes/batch-xvii-xlix-supplement-xlii.json; they are tracked, linked from that page (tests/test_volumes_batch.py
-     checks the files, hashes and rows), and not listed one by one in this block.
-  Negative cases, on copies of the page text and with a fake tracked-file list: a dropped item, an extra item
-  for an untracked file, a wrong page count, a claim word, a broken anchor, a broken decision link, a reordered
-  list, a dropped or misplaced "working draft" marker and any other marker must each fail.
+     further down the page; each older row's size and SHA-256 are the file's.
+  5. The volume sections below appear in the same order as the rows.
+  6. The older rows' title and page cells carry nothing but titles, page counts and one marker: a volume published
+     as a working draft (Volume XV) carries ", working draft" in its title and no other row does, and no word that would
+     make a claim (proved, verified, reviewed, overlap, credit, step and the like) appears in those cells.
+  Negative cases, on copies of the page text and with a fake tracked-file list: a dropped row, an extra row for an
+  untracked file, a wrong page count, a claim word, a broken anchor, a broken decision link, a reordered table, a
+  dropped or misplaced "working draft" marker, a second table, the table moved below the sections and the old index
+  list restored must each fail.
 """
+import hashlib
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# (title, PDF file name, pages, section anchor, decision page), in the order the block must list them.
+# (title, PDF file name, pages, section anchor, decision page), in the order the table must list them.
 VOLUMES = (
-    ("Volumes I–VII", "quantum_pcp_research_volumes_I_VII_openai_agents.pdf", 270, "download-status", "volumes-decision.html"),
-    ("Volume VIII", "quantum_pcp_continuation_VIII_openai_agents.pdf", 198, "volume-viii", "volumes-viii-decision.html"),
-    ("Volume IX", "quantum_pcp_continuation_IX_codex_agents.pdf", 216, "volume-ix", "volumes-ix-decision.html"),
-    ("Volume XI", "quantum_pcp_continuation_XI_codex_agents.pdf", 178, "volume-xi", "volumes-xi-decision.html"),
-    ("Volume XII", "quantum_pcp_continuation_XII.pdf", 10, "volume-xii", "volumes-xii-decision.html"),
-    ("Volume XIII", "quantum_pcp_continuation_XIII.pdf", 270, "volume-xiii", "volumes-xiii-decision.html"),
-    ("Volume XV", "quantum_pcp_continuation_XV_recovered_working.pdf", 132, "volume-xv", "volumes-xv-decision.html"),
-    ("Volume XVI", "quantum_pcp_continuation_XVI_final.pdf", 165, "volume-xvi", "volumes-xvi-decision.html"),
+    ("Quantum PCP research — Volumes I–VII", "quantum_pcp_research_volumes_I_VII_openai_agents.pdf", 270, "download-status", "volumes-decision.html"),
+    ("Quantum PCP continuation — Volume VIII", "quantum_pcp_continuation_VIII_openai_agents.pdf", 198, "volume-viii", "volumes-viii-decision.html"),
+    ("Quantum PCP continuation — Volume IX", "quantum_pcp_continuation_IX_codex_agents.pdf", 216, "volume-ix", "volumes-ix-decision.html"),
+    ("Quantum PCP continuation — Volume XI", "quantum_pcp_continuation_XI_codex_agents.pdf", 178, "volume-xi", "volumes-xi-decision.html"),
+    ("Quantum PCP continuation — Volume XII", "quantum_pcp_continuation_XII.pdf", 10, "volume-xii", "volumes-xii-decision.html"),
+    ("Quantum PCP continuation — Volume XIII", "quantum_pcp_continuation_XIII.pdf", 270, "volume-xiii", "volumes-xiii-decision.html"),
+    ("Quantum PCP continuation — Volume XV, working draft", "quantum_pcp_continuation_XV_recovered_working.pdf", 132, "volume-xv", "volumes-xv-decision.html"),
+    ("Quantum PCP continuation — Volume XVI", "quantum_pcp_continuation_XVI_final.pdf", 165, "volume-xvi", "volumes-xvi-decision.html"),
 )
-# The batch item (the last item of the block) and the batch's PDFs, read from its public manifest.
-BATCH_ITEM = ('<li>Volumes XVII–XLIX and a companion note: draft archive batch, 35 PDFs, 5,235 pages · '
-              '<a href="volumes-batch.html">batch page</a></li>')
-BATCH_TEXT = "Volumes XVII–XLIX and a companion note: draft archive batch, 35 PDFs, 5,235 pages · batch page"
-# The first decision's manifest and the supplemental record that later added Volume XLII.
-BATCH_FILES = {f["file"] for name in ("batch-xvii-xlix-manifest.json", "batch-xvii-xlix-supplement-xlii.json")
-               for f in __import__("json").loads((ROOT / "docs" / "volumes" / name).read_text())["files"]}
-# The one marker the block may carry, and the volumes that carry it (each a working draft by its own account).
-MARKER = "working draft"
-MARKED = {"Volume XV"}
+BATCH_FILES = [f["file"] for name in ("batch-xvii-xlix-manifest.json", "batch-xvii-xlix-supplement-xlii.json")
+               for f in json.loads((ROOT / "docs" / "volumes" / name).read_text())["files"]]
+C50 = "qpcp_continuation_50-consolidated.pdf"
+MARKER = ", working draft"
+MARKED = {"quantum_pcp_continuation_XV_recovered_working.pdf"}
 CLAIM_WORDS = re.compile(r"prov|verif|review|overlap|credit|step|lean|check|endors|unresolved|refut|near|partial|"
                          r"proof|ledger|count|status|exception|sha|hash", re.I)
 fails = 0
@@ -63,10 +56,6 @@ def check(desc, okay, detail=""):
     global fails
     fails += not okay
     print(f"  {'ok  ' if okay else 'FAIL'}  {desc}" + ("" if okay else f": {str(detail)[:400]}"))
-
-
-def plain(html):
-    return " ".join(re.sub(r"<[^>]+>", "", html).split())
 
 
 def tracked_pdfs():
@@ -81,109 +70,99 @@ def pdf_pages(name):
     return max(counts) if counts else None
 
 
-def block_of(page):
-    blocks = re.findall(r'<nav id="volumes-index"[^>]*>.*?</nav>', page, re.S)
-    return blocks
+ROW = re.compile(r'<tr id="vol-\d+" data-file="([^"]+)">\s*<td>[^<]+</td>\s*<td>.*?</td>\s*<td>([^<]*)</td>\s*'
+                 r'<td class="num" data-pages>(\d+)</td>.*?<a href="volumes/([^"]+)">PDF</a>, <span data-bytes>([\d,]+)</span> '
+                 r'bytes<br><span class="mono small" data-sha256>([0-9a-f]{64})</span></td>\s*<td>Published under '
+                 r'<a href="([^"#/]+\.html)">its own decision</a>\..*?<a href="#([^"]+)">[^<]*</a> below the table\.</td>\s*</tr>', re.S)
 
 
-ITEM = re.compile(r'<li>([^<:]+): <a href="volumes/([^"]+)">PDF</a>, (\d+) pages · (?:(working draft) · )?<a href="#([^"]+)">section</a> · '
-                  r'<a href="([^"#/]+\.html)">decision</a></li>')
-
-
-def index_checks(page, tracked):
-    """Every check on the block, as (description, ok, detail)."""
+def table_checks(page, tracked):
     out = []
-    blocks = block_of(page)
-    out.append(("1. exactly one index block", len(blocks) == 1, len(blocks)))
-    if len(blocks) != 1:
+    tables = re.findall(r'<table id="volumes-table"[^>]*>.*?</table>', page, re.S)
+    out.append(("1. exactly one table, and no separate index list", len(tables) == 1 and page.count("<table") == 1
+                and 'id="volumes-index"' not in page, (len(tables), page.count("<table"))))
+    if len(tables) != 1:
         return out
-    block = blocks[0]
-    at = page.index(block)
-    first_section = min(page.index(f'<h2 id="{v[3]}"') for v in VOLUMES if f'<h2 id="{v[3]}"' in page) \
-        if any(f'<h2 id="{v[3]}"' in page for v in VOLUMES) else len(page)
-    out.append(("1. it comes after the page heading and before the I–VII download link and every volume section",
-                page.index("<h1>") < at < page.index('<p><a href="volumes/quantum_pcp_research_volumes_I_VII') and at < first_section,
-                at))
-    items = ITEM.findall(block)
-    n_li = block.count("<li")
-    out.append(("7. the batch item appears exactly once, as the last item, in exactly its form",
-                block.count(BATCH_ITEM) == 1 and block.rstrip().endswith(BATCH_ITEM + "\n    </ul>\n  </nav>")
-                and (ROOT / "docs" / "volumes-batch.html").is_file(), block[-300:]))
-    out.append(("2. every other list item has the title, PDF link, page count, section link and decision link form",
-                len(items) == n_li - 1, (len(items), n_li)))
-    linked = [i[1] for i in items]
-    out.append(("2. the block links exactly the tracked PDFs outside the batch, one item each, and the batch's PDFs are tracked",
-                set(linked) == tracked - BATCH_FILES and len(linked) == len(set(linked)) and BATCH_FILES <= tracked
-                and not set(linked) & BATCH_FILES, (sorted(linked), sorted(tracked - BATCH_FILES))))
-    out.append(("2. in the order I–VII, VIII, IX, XI, XII, XIII, XV, XVI, with those titles",
-                [(i[0], i[1]) for i in items] == [(v[0], v[1]) for v in VOLUMES], [(i[0], i[1]) for i in items]))
-    by_name = {v[1]: v for v in VOLUMES}
+    table = tables[0]
+    at = page.index(table)
+    first_section = min((page.index(f'<h2 id="{v[3]}"') for v in VOLUMES if f'<h2 id="{v[3]}"' in page), default=len(page))
+    out.append(("1. it comes after the heading and the Continuation 50 block, before the I–VII download and every section",
+                page.index("<h1>") < page.find('<h2 id="continuation-50">') < at
+                < page.index('<p><a href="volumes/quantum_pcp_research_volumes_I_VII') and at < first_section, at))
+    rows = ROW.findall(table)
+    n_older = len(re.findall(r'<tr id="vol-\d+" data-file=', table))
+    out.append(("2. every older row has the title, page count, PDF link, size, SHA-256, decision link and section link form",
+                len(rows) == n_older == len(VOLUMES), (len(rows), n_older)))
+    batch_linked = re.findall(r'<tr id="batch-[^"]+" data-file="[^"]+">.*?<a href="volumes/([^"]+)">PDF</a>', table, re.S)
+    linked = [r[3] for r in rows] + batch_linked
+    out.append(("2. the table links exactly the tracked PDFs except Continuation 50, which is linked above it, one row each",
+                set(linked) == tracked - {C50} and len(linked) == len(set(linked)) and C50 in tracked
+                and f'<a href="volumes/{C50}">' in page[:at], (sorted(set(tracked) ^ set(linked)), len(linked))))
+    out.append(("2. older rows in the order I, VIII, IX, XI, XII, XIII, XV, XVI, with those titles, before the batch's files",
+                [(r[1], r[0]) for r in rows] == [(v[0], v[1]) for v in VOLUMES] and sorted(batch_linked) == sorted(BATCH_FILES)
+                and table.rfind('<tr id="vol-') < table.find('<tr id="batch-'), [(r[1], r[0]) for r in rows]))
     out.append(("6. the working-draft marker is on exactly the marked volumes",
-                {i[0] for i in items if i[3]} == MARKED, sorted(i[0] for i in items if i[3])))
-    for title, name, pages, _marker, anchor, dec in items:
+                {r[0] for r in rows if MARKER in r[1]} == MARKED, sorted(r[0] for r in rows if MARKER in r[1])))
+    by_name = {v[1]: v for v in VOLUMES}
+    for name, title, pages, href, size, digest, dec, anchor in rows:
         v = by_name.get(name)
-        out.append((f"3. {title}: the PDF link resolves to a tracked file", name in tracked and (ROOT / "docs" / "volumes" / name).is_file(), name))
+        f = ROOT / "docs" / "volumes" / href
+        data = f.read_bytes() if f.is_file() else b""
+        out.append((f"3. {title}: the PDF link resolves to a tracked file, and size and SHA-256 are the file's",
+                    href == name and name in tracked and bool(data) and f"{len(data):,}" == size
+                    and hashlib.sha256(data).hexdigest() == digest, name))
         out.append((f"3. {title}: the section link resolves to an id on this page", f'id="{anchor}"' in page and (v is None or anchor == v[3]), anchor))
         dp = ROOT / "docs" / dec
         out.append((f"3. {title}: the decision link resolves to its decision page, which links back to this page",
                     dp.is_file() and (v is None or dec == v[4]) and 'href="volumes.html' in dp.read_text(), dec))
         stated = int(pages)
-        own = re.search(rf'<a href="volumes/{re.escape(name)}">[^<]*\(PDF, (\d+) pages', page)
+        own = re.search(rf'<p><a href="volumes/{re.escape(name)}">[^<]*\(PDF, (\d+) pages', page)
         out.append((f"4. {title}: {stated} pages is the pinned count, the count in the PDF's bytes and the count in its own download link",
-                    v is not None and stated == v[2] and (not (ROOT / "docs" / "volumes" / name).is_file() or stated == pdf_pages(name))
+                    v is not None and stated == v[2] and bool(data) and stated == pdf_pages(name)
                     and own is not None and int(own.group(1)) == stated, (stated, v and v[2], own and own.group(1))))
+        cells = f"{title} {pages}"
+        out.append((f"6. {title}: no claim word in its title and page cells", not CLAIM_WORDS.search(cells),
+                    CLAIM_WORDS.search(cells) and CLAIM_WORDS.search(cells).group(0)))
     anchors = [v[3] for v in VOLUMES[1:]]
     pos = [page.find(f'<h2 id="{a}"') for a in anchors]
-    out.append(("5. the volume sections appear in the same order as the block, after the I–VII part",
+    out.append(("5. the volume sections appear in the same order as the rows, after the I–VII part",
                 all(p >= 0 for p in pos) and pos == sorted(pos) and page.index('id="download-status"') < pos[0], pos))
-    text = plain(block)
-    expected = "Published volumes " + " ".join(
-        f"{t}: PDF, {p} pages · {MARKER + ' · ' if t in MARKED else ''}section · decision" for t, _, p, _, _ in VOLUMES) + " " + BATCH_TEXT
-    out.append(("6. the block's text is exactly titles, page counts and link labels", text == expected, text))
-    out.append(("6. no claim word appears in the block", not CLAIM_WORDS.search(text), CLAIM_WORDS.search(text) and CLAIM_WORDS.search(text).group(0)))
     return out
 
 
 page = (ROOT / "docs" / "volumes.html").read_text()
 tracked = tracked_pdfs()
-check("0. the tracked PDFs are the eight published files and the 35 batch files", tracked == {v[1] for v in VOLUMES} | BATCH_FILES
-      and len(BATCH_FILES) == 35, sorted(tracked))
-for desc, okay, detail in index_checks(page, tracked):
+check("0. the tracked PDFs are the eight older files, the 35 batch files and Continuation 50",
+      tracked == {v[1] for v in VOLUMES} | set(BATCH_FILES) | {C50} and len(BATCH_FILES) == 35, sorted(tracked))
+for desc, okay, detail in table_checks(page, tracked):
     check(desc, okay, detail)
 
-block = (block_of(page) or [""])[0]
-items = [i for i in re.findall(r"      <li>.*?</li>\n", block) if BATCH_ITEM not in i]
+table = (re.findall(r'<table id="volumes-table"[^>]*>.*?</table>', page, re.S) or [""])[0]
+items = re.findall(r'      <tr id="vol-\d+" data-file="[^"]+">.*?</tr>\n', table, re.S)
 
 
 def negative(label, mutated, tracked_set=tracked):
-    failed = [d for d, ok, _ in index_checks(mutated, tracked_set) if not ok]
-    check(f"negative: {label} fails", bool(failed), failed)
+    changed = mutated != page or tracked_set != tracked
+    failed = [d for d, ok, _ in table_checks(mutated, tracked_set) if not ok]
+    check(f"negative: {label} fails", changed and bool(failed), failed)
 
 
-if block and len(items) == len(VOLUMES):
-    negative("an item dropped", page.replace(items[4], "", 1))
-    negative("an extra item for an untracked file", page.replace(
-        items[5], items[5] + items[5].replace("XIII", "XIV"), 1))
-    negative("a tracked PDF missing from the block", page, tracked | {"quantum_pcp_continuation_XIV.pdf"})
-    negative("a wrong page count", page.replace(items[2], items[2].replace("216 pages", "215 pages"), 1))
-    negative("a claim word", page.replace(items[1], items[1].replace("198 pages", "198 pages, reviewed"), 1))
-    negative("a claim word in the heading", page.replace("<b>Published volumes</b>", "<b>Published and verified volumes</b>", 1))
+if table and len(items) == len(VOLUMES):
+    negative("a row dropped", page.replace(items[4], "", 1))
+    negative("an extra row for an untracked file", page.replace(items[5], items[5] + items[5].replace(
+        "quantum_pcp_continuation_XIII.pdf", "quantum_pcp_continuation_XIV.pdf").replace('id="vol-13"', 'id="vol-14"'), 1))
+    negative("a tracked PDF missing from the table", page, tracked | {"quantum_pcp_continuation_XIV.pdf"})
+    negative("a wrong page count", page.replace(items[2], items[2].replace("data-pages>216<", "data-pages>215<"), 1))
+    negative("a claim word", page.replace(items[1], items[1].replace("— Volume VIII</td>", "— Volume VIII, reviewed</td>"), 1))
     negative("a broken section anchor", page.replace(items[3], items[3].replace('href="#volume-xi"', 'href="#volume-x"'), 1))
     negative("a broken decision link", page.replace(items[3], items[3].replace("volumes-xi-decision.html", "volumes-x-decision.html"), 1))
-    negative("a reordered list", page.replace(items[3] + items[4], items[4] + items[3], 1))
-    negative("the block moved below the volume sections", page.replace(block, "", 1).replace("</main>", block + "</main>", 1))
-    negative("a second block", page.replace(block, block + "\n" + block, 1))
-    negative("the working-draft marker dropped", page.replace(items[6], items[6].replace(" · working draft", "", 1), 1))
-    negative("the working-draft marker on another volume", page.replace(items[5], items[5].replace("270 pages · ", "270 pages · working draft · ", 1), 1))
-    negative("another marker in place of it", page.replace(items[6], items[6].replace("working draft", "final", 1), 1))
-    negative("the batch item dropped", page.replace("      " + BATCH_ITEM + "\n", "", 1))
-    negative("the batch item without its draft label", page.replace(BATCH_ITEM, BATCH_ITEM.replace("draft archive batch", "archive batch"), 1))
-    negative("the batch item moved first", page.replace("      " + BATCH_ITEM + "\n", "", 1).replace(
-        "      " + items[0], "      " + BATCH_ITEM + "\n      " + items[0], 1))
-    negative("a claim word in the batch item", page.replace(BATCH_ITEM, BATCH_ITEM.replace("35 PDFs", "35 reviewed PDFs"), 1))
-    negative("a batch PDF listed in the block as a volume", page.replace(items[7], items[7] + items[7].replace(
-        "quantum_pcp_continuation_XVI_final.pdf", "qpcp_continuation_17.pdf").replace("Volume XVI", "Volume XVII"), 1))
+    negative("a reordered table", page.replace(items[3], "\0", 1).replace(items[4], items[3], 1).replace("\0", items[4], 1))
+    negative("the table moved below the volume sections", page.replace(table, "", 1).replace("</main>", table + "</main>", 1))
+    negative("a second table", page.replace(table, table + "\n" + table, 1))
+    negative("the working-draft marker dropped", page.replace(items[6], items[6].replace(MARKER, "", 1), 1))
+    negative("the working-draft marker on another volume", page.replace(items[5], items[5].replace("Volume XIII</td>", "Volume XIII, working draft</td>", 1), 1))
+    negative("the index list restored", page.replace("<table", '<nav id="volumes-index"></nav>\n  <table', 1))
 else:
-    check("negative cases could run (the block has one item per volume)", False, len(items))
+    check("negative cases could run (the table has one row per older file)", False, len(items))
 print(f"{'FAILED' if fails else 'passed'}: {fails} failure(s)")
 sys.exit(1 if fails else 0)

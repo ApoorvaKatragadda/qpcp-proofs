@@ -609,10 +609,10 @@ jobs:
       - name: The volumes' own progress scores stay inside their own volume sections (not on the homepage, in the feed builder or fixtures, the index block, a decision page or another section)
         run: python3 -I tests/test_progress_scores.py
 
-      - name: The volumes index (one block at the top listing exactly the tracked volume PDFs in order, with titles, page counts and links only; every link resolves; page counts match the PDFs)
+      - name: The volumes table (one table of Volumes I–XLIX listing exactly the tracked volume PDFs in order; every link resolves; page counts match the PDFs)
         run: python3 -I tests/test_volumes_index.py
 
-      - name: Draft archive batch (Volumes XVII–XLIX and a companion note) files, rows and boundaries
+      - name: Draft archive batch rows, Continuation 50 and the single volumes table (files, rows, boundaries, the former batch page's addresses, totals)
         run: python3 -I tests/test_volumes_batch.py
 
       - name: The API request meter (adds no requests; its exceptions are caught; the step summary is written only to a regular file, without blocking; endpoints allowlisted)
