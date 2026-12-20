@@ -105,7 +105,7 @@ CASES = [
      lambda c: c["activity"].update(crossChecks=[{"position": "agreement", "internal": True, "eligible": True}]), ci),
     ("a listed report without a hash", lambda c: c["activity"].update(reports=[{"path": "x", "published": "2026-12-19"}]), ci),
     ("a subclaim with neither quote nor paraphrase", lambda c: c.update(subclaims=[{"id": "a"}]), ci),
-    # review 191's mutations, and their neighbours
+    # draft-only, reference and source-path mutations, and their neighbours
     ("a ready card claimed with an issue while the catalogue is inactive",
      lambda c: c["activity"].update(activation="claimed", issue=123456), ci),
     ("an unbound cross-check carrying only a position", lambda c: c["activity"].update(crossChecks=[{"position": "agreement"}]), ci),
@@ -124,12 +124,12 @@ check("1. caught: a changed standing label", broken(lambda cat: cat.update(label
 check("1. caught: activated true", broken(lambda cat: cat.update(activated=True)) != [])
 check("1. caught: another schema", broken(lambda cat: cat.update(schema="qpcp-tasks/catalogue/0")) != [])
 xxx = first(lambda c: c["id"] == "C-XXX-01")
-check("1. caught (review 191): C-XXX-01 with Theorem 2.1 as its locator and no structured reference to it",
+check("1. caught: C-XXX-01 with Theorem 2.1 as its locator and no structured reference to it",
       broken(lambda c: (c["source"].update(locator="Theorem 2.1"), c.update(relatedTargets=[])), xxx) != [])
 srcf = CARDS[ci]["source"]["file"]
 for bad in ("javascript:void(0)", "https://example.com/x.pdf", "docs/volumes/../../x.pdf", "/etc/passwd",
             "docs/volumes/other.pdf", f"volumes/{srcf}", f"docs/volumes/{srcf}?x=1"):
-    check(f"1. caught (review 191): a source path {bad!r}",
+    check(f"1. caught: a source path {bad!r}",
           broken(lambda cat: cat["sources"][srcf].update(path=bad)) != [])
 evil_src = copy.deepcopy(CAT)
 evil_src["sources"][srcf]["path"] = "javascript:void(0)"
@@ -178,10 +178,10 @@ for cid in HELD:
     narrowed = c["state"] == "ready" and c["revision"] >= 2 and (
         narrowing.get("change", "").startswith("narrowed") or "removed" in narrowing.get("change", ""))
     held = c["state"] == "candidate" and c["candidateReason"].startswith("held after review")
-    check(f"2. {cid} (held by review 191) is either a narrowed revision (2 or later) with its scope change stated, or a candidate "
+    check(f"2. {cid} (a held scope) is either a narrowed revision (2 or later) with its scope change stated, or a candidate "
           "with the reason", (narrowed or held) and not tb._unresolved(c) if c["state"] == "ready" else held,
           (c["state"], c["revision"], c.get("scopeChange")))
-# Review 192 cleanup: out-of-scope material is out of the working fields, kept only as labelled context.
+# Cleanup: out-of-scope material is out of the working fields, kept only as labelled context.
 x = BY["C-XXXII-01"]
 check("2. C-XXXII-01: no operator or tensor fact in its proof dependencies or formula transcription",
       x["proof"]["dependencies"] == [] and "⊗" not in x["claim"]["formulaTranscription"]["text"]
