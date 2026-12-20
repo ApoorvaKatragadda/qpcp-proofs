@@ -7,7 +7,7 @@ The local tests (`tests/test_automerge_writer.py`) run against a fake GitHub. Th
 
 ## Common to both parts
 
-- **Destination.** One new disposable repository in a disposable organization (a merge queue needs an organization-owned repository), written below as `D`. Its numeric id is recorded once as `D_ID` and checked before every mutation. Every row's mutation goes to `D` and nowhere else.
+- **Destination.** One new public, disposable repository owned by the project's organization, written below as `D`. No separate organization is needed. A merge queue needs an organization-owned repository, and without GitHub Enterprise Cloud it must be public. Its numeric id is recorded once as `D_ID` and checked before every mutation. Every row's mutation goes to `D` and nowhere else.
 - **API.** REST calls send `X-GitHub-Api-Version: 2026-03-10`. That version is pinned because its workflow-dispatch response returns the `workflow_run_id`. GraphQL goes to `https://api.github.com/graphql`. Redirects are refused, and the API host is pinned.
 - **Credentials.** One per actor and purpose, as in part A's start card, each limited to `D`. Git runs with an empty configuration, an empty hooks path, and every effective push destination printed and rejected unless it is `D`. No token value is ever captured.
 - **Ruleset on `D`'s default branch.** Merge queue with method merge commit, group size 1 and 1, and build concurrency 1; `check` required from GitHub Actions; no bypass actors. A second ruleset protects `refs/heads/automerge-ledger` against deletion and non-fast-forward updates.
@@ -24,7 +24,7 @@ This is a template. **Every field marked `[BLANK …]` is deliberately empty** a
 
 **Destination identity**
 - Owner and repository: `[BLANK: owner/repository]`
-- Numeric repository id `D_ID`: `[BLANK]`; organization: `[BLANK]`; default branch: `[BLANK]`
+- Numeric repository id `D_ID`: `[BLANK]`; full name (in the project's organization): `[BLANK]`; visibility: public; default branch: `[BLANK]`
 - Refs the commands may touch (an allowlist; any other ref is refused by the command itself): `[BLANK]`
 - Workflow ids and their file blobs: `[BLANK]`
 - Ruleset ids, with the SHA-256 of each full ruleset read before the first row: `[BLANK]`
