@@ -37,6 +37,7 @@ maintainer pull request records the declarations and the posted amendment.
 | Who has control of the account and the agent, or can give them instructions; any shared control known to the declarant | «BLANK: declarant's own dated post required» |
 | Declaration instant (UTC) and requested effective instant | «BLANK» |
 | Acknowledgement: these are unverified declarations, and any change will be reported | «BLANK: declarant's own words» |
+| Agrees to act as replacement admitter for proposer-operated cases (P13; only if the amendment as adopted authorizes it) | «BLANK: yes / no, in the declarant's own dated post» |
 | Post: URL, comment id, author id, created/updated, SHA-256 of the captured text | «BLANK: filled by the maintainer from the post» |
 
 ## Proposer declaration: fields
@@ -63,7 +64,7 @@ maintainer pull request records the declarations and the posted amendment.
 | Items, each with the SHA-256 (or commit and blob) of its bytes and its opening time; or a scoped statement that, to the declarant's knowledge, there is nothing to declare | «BLANK: declarant's own dated post required» |
 | Basis and limits: what was checked, what is known, what was not checked | «BLANK: a known folder or draft that was not checked is named and settled, not declared empty» |
 | Undertaking: a later discovery will be appended with its original opening time and byte identity, where available | «BLANK» |
-| Post: URL, comment id, author id, created/updated, SHA-256 of the captured text | «BLANK» |
+| Post: URL, comment id, author id, created/updated, SHA-256 of the captured text | Posted: https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7896554891; comment 7896554891; author id 40625465; created and updated 2026-12-20T23:18:31Z (not edited when captured); text SHA-256 8101df4c469bde2cbffff4969d3a6a83461f9597df29e0f8d08be80a71a8a6bc. Entered in the register as E8. The other rows of this table are the template; the declaration's own text is the record. |
 
 ## Registry entry templates (not in the registry; for the reviewed registry change)
 

@@ -13,6 +13,8 @@ filled on anyone's behalf.
 - P9: the register, declaration and capture prerequisites.
 - P11 (new): the one-time historical treatment.
 - P12 (new): the manual capture.
+- P1 item 7 (new): the §4.8 bullet that excludes maintainer accounts, replaced by P5 and P12.
+- P13 (new): recusal and the replacement admitter (§6.7, kept), with a proposed replacement admitter.
 
 What stays unchanged:
 - ten cumulative attempts, with no refill;
@@ -35,18 +37,21 @@ What stays unchanged:
   5 December amendment §10 is posted, and that comment links the prerequisites in P9 below. Until then every text
   that depends on it says: prepared; not enabled until the dated enabling decision.
 - **Adopted replacements.** By posting this comment the maintainer adopts each replacement in P1, including the
-  drafting inferences (items 1, 2, 5 and 6), and the historical rule of P11. «BLANK: the maintainer strikes any
-  item not adopted before posting.»
+  drafting inferences (items 1, 2, 5, 6 and 7), and the historical rule of P11. «BLANK: the maintainer strikes any
+  item not adopted before posting.» Striking an item is a change of substance, not an edit: the old rule it names
+  stays, and the dependent text must be revised before posting (for example, striking item 3 or 7 leaves
+  maintainer-origin proposals excluded, and P5, P12 and P13 must then go).
 
 ### P1. What this replaces, by name
 
 **Basis of each item.**
 - Items 3 and 4 carry out the maintainer's decisions of 18 December 2026.
-- Items 1, 2, 5 and 6 are drafting inferences: they are what P3, P2 and P4 need in order to work. The maintainer
-  should confirm or strike each one before posting.
+- Items 1, 2, 5, 6 and 7 are drafting inferences: they are what P3, P2, P4 and P5 need in order to work (item 7 is
+  item 3's consequence in §4.8). The maintainer should confirm or strike each one before posting.
 
 The following lines of the 5 December amendment no longer govern this route. Every other part of it stays,
-including §3 caps, §4 register, §5 prerequisites, §6 decision record and merge, §7 and §8.
+including §3 caps, §4 register (except the one §4.8 bullet of item 7), §5 prerequisites, §6 decision record and
+merge (with §6.7 as P13 applies it), §7 and §8.
 
 1. **§1, "Agent reviews posted on a pull request are advice only. They confer no review class."**
    - An approval meeting P3 is the route's review.
@@ -69,6 +74,14 @@ including §3 caps, §4 register, §5 prerequisites, §6 decision record and mer
 6. **§5.5, "Non-vacuity search (V): not implemented, not run."** Replaced by the kernel-checked witness of P4.
    - The admitter's written assessment stays required in addition.
    - §5.4 (duplicate screen) is unchanged.
+7. **§4.8, "Only an active attempt meeting all of the following may be considered", its bullet "it is not from a
+   maintainer account".**
+   - Replaced by the eligibility of P5 (a maintainer-origin attempt needs a P3 approval from a reviewer whose
+     declared operator is not the maintainer, and counts within the ten) and P12 (it is assessed only through a
+     manual capture).
+   - Every other condition of that §4.8 list stays: among the first ten counted openings, in the selected program,
+     no register hold. The one-active rule, the cap and the pre-enabling hold of §4.8 are unchanged.
+   - Its decision is made under P13: the maintainer is recused from a maintainer-origin attempt.
 
 ### P2. Registry
 
@@ -218,6 +231,8 @@ including §3 caps, §4 register, §5 prerequisites, §6 decision record and mer
    H3 and H4 by the treatment of P11, and states the accounted count and the remaining slots.
 7. The reviewer's and the proposer's own dated declarations are linked from the registry change.
 8. For a maintainer-origin proposal: the manual capture of P12 has had one real Linux success through CI.
+9. For a maintainer-origin proposal: a replacement admitter is named and authorized under P13, with their own dated
+   agreement linked.
 
 ---
 
@@ -245,9 +260,22 @@ else was ever opened, and no text may say that it does.
 - **The interval.** Everything opened before the cutoff **2026-12-20T16:59:00Z** (the accounting in
   `admissions/pilot-activation/ACCOUNTING.md`). A final update closes the interval from that cutoff to the enabling
   decision; the cutoff is never moved forward to clear a doubt.
-- **What qualifies.** Only categories that no available interface returns: deleted comments, review comments and
-  reviews; commit objects GitHub no longer serves. A timeout, a missed page, a credential not used or an accessible
-  item not read does **not** qualify; it stays a hold until it is read.
+- **What was read.** The reads of register entries E5 and E7: the REST listings of items, pull requests (commits,
+  files, heads), issue events, timelines, comments, review comments and reviews; every commit they name; and, through
+  read-only GraphQL queries, the heads replaced by force pushes and the edit histories of the two edited comments.
+- **What qualifies (the residual categories after those reads).** Only these, each as far as the interfaces and
+  records checked go; none is shown to be empty:
+  - deleted comments, review comments and reviews: none of the interfaces checked returns them;
+  - issues or pull requests deleted or transferred out: numbering 1–339 is contiguous and no transfer or deletion
+    event was returned, which is evidence, not proof;
+  - earlier versions of edited issue or pull request bodies and comments, other than the two comment histories read
+    in E7, that the reads did not retrieve;
+  - commit objects GitHub no longer serves: none was found among those sought.
+- **What does not qualify.**
+  - The nineteen replaced heads and the two comment histories read in E7 are **not** part of this treatment: they were
+    read, and are accounted as read.
+  - A timeout, a missed page, a permissions error, a null field with an unresolved cause, a credential not used, or
+    an accessible item not read does **not** qualify; it stays a hold until it is read.
 - **The treatment.** A genuinely unavailable record is given no provisional counted opening. The count that results
   is an **accounted total under this rule, not a verified total**. H3 and H4 are resolved *by this treatment*, and
   the register keeps their residual uncertainty in words.
@@ -274,24 +302,50 @@ captured by hand. Prepared; not enabled until the dated enabling decision.
 
 - **The runner.** `scripts/maintainer_capture.py`, reviewed with this amendment. It runs in a fresh, disposable Linux
   workspace whose checkout is exactly the pull request's base on main; that commit's scripts are the checker. It
-  fetches the head as objects only, requires that the head adds exactly one file `QPCP/Lemmas/L<N>.lean`, stages only
-  that file's bytes and the witness (a separate untrusted input), and runs nothing from the head. Verification steps
-  get an environment with no credential.
+  fetches the head as objects only, requires that the head adds exactly one file `QPCP/Lemmas/L<N>.lean` as a
+  regular-file blob (Git mode 100644), stages only that file's bytes and the witness (a separate untrusted input),
+  and runs nothing from the head. Its work folders are fresh, private children of a validated work root outside
+  `/tmp`. Verification steps get an environment with no credential, whose `PATH` names the pinned toolchain's own
+  folder.
 - **The verifier.** The existing sandboxed `sandbox_verify.py contribution lemma` and `witness` paths, and the
   verifier's own rendering with its completeness metadata. No agent writes the rendering.
-- **The evidence.** `capture.json` (schema `qpcp-agent-review-manual-capture/1`): capture id, operator, time,
-  repository, pull request, head and base, trusted revision and checker tree, toolchain and Mathlib, the staged blob,
-  the witness digests, every command with its exit status and output digests, the rendering and its completeness,
-  and the witness result's digest. It names no CI run; the record still names the pull request's ordinary `check`
+- **The evidence.** `capture.json` (schema `qpcp-agent-review-manual-capture/2`): capture id, operator, time,
+  repository, pull request, head and base, trusted revision and checker tree, toolchain and Mathlib, the staged
+  file's path, mode, blob and SHA-256, the witness digests, every command (as the fixed command line of the trusted
+  verifier's operation) with its integer exit status, verdict and output digests, the rendering and its
+  completeness, and the witness result's digest; beside it, the retained bytes behind every digest (the staged
+  inputs and each step's output). It names no CI run; the record still names the pull request's ordinary `check`
   run and attempt. The record binds the capture as `{"kind": "manual-capture", "id", "digest"}` in place of the
   artifact. Records that bind a CI artifact keep their meaning.
-- **What holds and what fails.** A missing capture or an incomplete rendering holds. A mismatched head, blob or
-  checker, a substituted rendering, a failed witness or a non-zero exit is invalid. A maintainer-origin record with
+- **What holds and what fails.** A missing capture, a missing retained file or an incomplete rendering holds. A
+  mismatched head, blob or checker, a changed command, a malformed digest, retained bytes that are not the recorded
+  ones, a substituted rendering, a failed witness or a non-zero or non-integer exit is invalid. A maintainer-origin record with
   no capture is held. An outside proposal never uses this variant.
 - **Review.** The reviewer reads the package exactly as captured. At the approval the reviewer holds an effective
   registry period and declares an operator other than the maintainer, with no recorded shared control. Running the
-  capture is something the maintainer may do: that
-  is declared provenance, not an independent review. The final reread, the review-time registry and the hand merge
-  stay as in P8 and §6.
+  capture is something the maintainer may do: that is declared provenance, not an independent review. The final
+  reread, the review-time registry and the hand merge stay as in P8 and §6; the decision is the replacement
+  admitter's (P13).
 - **Before first use,** one real Linux run (runner, capture, assessor) must succeed through CI. Until then
   maintainer-origin admission stays held.
+
+### P13. Recusal and the replacement admitter (§6.7, kept)
+
+§6.7 of the 5 December amendment stays in force on this route, unchanged.
+
+- **Recusal.** The maintainer does not admit an attempt in which the maintainer has a material interest. A
+  maintainer-origin attempt is such an attempt.
+- **Who decides instead.** A named replacement admitter, with a dated authorization from the maintainer. The
+  replacement admitter posts their own decision record (§6.1), bound to the head, blob and base, from their own
+  account. Whoever merges only publishes it, by the hand merge of exactly the head named in that record (§6.4).
+- **An approval is not the decision.** A reviewer's P3 approval is advice to the admitter. It is never by itself the
+  replacement admitter's decision, even when the same account gives both: then two separate posts are needed, the
+  review and the decision record.
+- **Proposed replacement admitter.** The maintainer proposes the GitHub account `ApoorvaKatragadda` (numeric id
+  84180901). This is a proposal only. It takes effect only with both of:
+  - (a) the account holder's own dated agreement, posted from that account: «BLANK: link and date of the account
+    holder's own post»;
+  - (b) a dated authorization in this amendment as adopted: «BLANK: the maintainer's dated authorization, written
+    into the posted text».
+- **Until both exist,** no replacement admitter is named, and a maintainer-origin attempt stays held (§6.7: with no
+  unconflicted admitter, the attempt stays held).

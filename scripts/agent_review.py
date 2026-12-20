@@ -123,7 +123,26 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 INSTANT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RECORD_ID = re.compile(r"AR-L\d{1,9}-\d{1,4}")
 CAPTURE_ID = re.compile(r"MC-L\d{1,9}-\d{1,4}")
-CAPTURE_SCHEMA = "qpcp-agent-review-manual-capture/1"
+CAPTURE_SCHEMA = "qpcp-agent-review-manual-capture/2"
+CAPTURE_MAX_BYTES = 200_000   # equal to check.MAX_BYTES and maintainer_capture.MAX_BYTES (tested)
+CAPTURE_KEYS = {"schema", "kind", "id", "operator", "at", "repository", "pr", "head", "base", "trusted", "interpreter",
+                "staged", "witness", "steps", "rendering", "witnessResultSha256", "ci"}
+STEP_KEYS = {"step", "argv", "exit", "verdict", "stdoutSha256", "stderrSha256"}
+
+
+def capture_argv(step, sid):
+    """The one command line a manual capture's step may record (maintainer_capture.py writes host paths as the
+    named roots {python}, {checker} and {stage}): the trusted checkout's own verifier, its operation, and only the
+    staged statement and witness as inputs."""
+    head = ["{python}", "-I", "{checker}/scripts/sandbox_verify.py"]
+    if step == "statement":
+        return head + ["contribution", "lemma", sid, f"{{stage}}/{sid}.lean"]
+    return head + ["witness", sid, f"{{stage}}/{sid}.witness.lean", f"{{stage}}/{sid}.lean"]
+
+
+def last_verdict(raw):
+    lines = [x for x in raw.decode("utf-8", "replace").splitlines() if re.match(r"(ACCEPTED|REJECTED|FAULT)\b", x)]
+    return lines[-1][:1000] if lines else ""
 REPOSITORY = "qpcpconjecture/qpcp-proofs"
 FIXED_INPUTS = ("lean-toolchain", "lake-manifest.json")
 TRUSTED_MODULES = ("QPCP/Defs.lean", "QPCP/Qudit.lean", "QPCP/Promise.lean", "QPCP/Statements.lean")
@@ -591,38 +610,84 @@ def manual_capture_problems(rec, ev):
         c = None
     if not isinstance(c, dict) or c.get("schema") != CAPTURE_SCHEMA or c.get("kind") != "manual-capture":
         return [], [f"the manual capture is not a {CAPTURE_SCHEMA} capture"]
+    if set(c) != CAPTURE_KEYS:
+        return [], ["the manual capture's fields are not exactly the capture schema's "
+                    f"(missing {sorted(CAPTURE_KEYS - set(c))}, extra {sorted(set(c) - CAPTURE_KEYS)[:5]})"]
     tr = c.get("trusted") if isinstance(c.get("trusted"), dict) else {}
     staged = c.get("staged") if isinstance(c.get("staged"), list) else None
     wt = c.get("witness") if isinstance(c.get("witness"), dict) else {}
     steps = c.get("steps") if isinstance(c.get("steps"), list) else []
     rnd = c.get("rendering") if isinstance(c.get("rendering"), dict) else {}
     at = instant(c.get("at"))
+    s0 = staged[0] if staged and isinstance(staged[0], dict) else {}
     for ok, why in (
             (c.get("id") == cap_ref["id"], "the capture id is not the record's"),
-            (isinstance(c.get("operator"), str) and text(c["operator"]), "the capture names no operator"),
+            (isinstance(c.get("operator"), str) and text(c["operator"]) and len(c["operator"]) <= 200,
+             "the capture names no operator (at most 200 characters)"),
             (at is not None and at <= instant(rec["reread"]["at"]), "the capture has no valid time before the final reread"),
             (c.get("repository") == REPOSITORY, "the capture is for another repository"),
-            (c.get("pr") == rec["pr"] and c.get("head") == rec["head"] and c.get("base") == rec["base"],
+            (type(c.get("pr")) is int and c.get("pr") == rec["pr"] and c.get("head") == rec["head"] and c.get("base") == rec["base"],
              "the capture's pull request, head or base is not the record's"),
             (tr.get("revision") == rec["base"], "the capture did not run on the base as its trusted revision"),
             (tr.get("checkerTree") == rec["checker"]["scripts"], "the capture's checker is not the record's"),
             (tr.get("toolchain") == rec["toolchain"] and tr.get("mathlib") == rec["mathlib"],
              "the capture's toolchain or Mathlib is not the record's"),
-            (staged == [{"path": st["path"], "blob": st["blob"], "sha256": (staged or [{}])[0].get("sha256")}]
-             and SHA256.fullmatch(str((staged or [{}])[0].get("sha256"))),
-             "the capture must stage exactly the statement file, with the record's blob"),
-            (wt.get("blob") == rec["witness"]["blob"] and wt.get("sha256") == rec["witness"]["sha256"],
-             "the capture's witness is not the record's"),
+            (isinstance(c.get("interpreter"), str) and re.fullmatch(r"3\.\d{1,3}\.\d{1,3}\S{0,20}", c["interpreter"]),
+             "the capture does not name the Python that ran the verifier"),
+            (staged is not None and len(staged) == 1 and set(s0) == {"path", "mode", "blob", "sha256"}
+             and s0.get("path") == st["path"] and s0.get("mode") == "100644" and s0.get("blob") == st["blob"]
+             and isinstance(s0.get("sha256"), str) and SHA256.fullmatch(s0["sha256"]),
+             "the capture must stage exactly the statement file, a regular file (mode 100644), with the record's blob"),
+            (wt.keys() == {"blob", "sha256"} and wt.get("blob") == rec["witness"]["blob"]
+             and wt.get("sha256") == rec["witness"]["sha256"], "the capture's witness is not the record's"),
             (c.get("witnessResultSha256") == rec["witness"]["resultSha256"],
              "the capture's witness result is not the record's"),
             (c.get("ci") is None, "a manual capture names no CI run; CI metadata stays in the record's checker")):
         if not ok:
             bad.append(why)
-    names = [s.get("step") for s in steps if isinstance(s, dict)]
-    if sorted(names) != ["statement", "witness"]:
-        bad.append("the capture must record exactly the statement and witness steps")
-    elif any(s.get("exit") != 0 for s in steps):
-        bad.append("a capture step failed (a non-zero exit status): the statement or the witness was not accepted")
+    # The retained inputs: the staged bytes are the bytes the digests name, and the record's.
+    for name, want_blob, want_sha in ((f"staged/{sid}.lean", st["blob"], s0.get("sha256")),
+                                      (f"staged/{sid}.witness.lean", rec["witness"]["blob"], wt.get("sha256"))):
+        b = ev(name)
+        if b is None:
+            held.append(f"the capture's retained input {name} is not captured")
+        elif len(b) > CAPTURE_MAX_BYTES or blob_id(b) != want_blob or sha256(b) != want_sha:
+            bad.append(f"the capture's retained input {name} is not the staged bytes (size, blob or SHA-256)")
+        else:
+            try:
+                b.decode("utf-8")
+            except UnicodeDecodeError:
+                bad.append(f"the capture's retained input {name} is not UTF-8")
+    # The steps: exactly the two verifier operations, as fixed command lines, each a success with retained output.
+    names = [x.get("step") for x in steps if isinstance(x, dict)]
+    if len(steps) != 2 or names != ["statement", "witness"]:
+        bad.append("the capture must record exactly the statement and witness steps, in that order")
+        steps = []
+    for x in steps:
+        n = x["step"]
+        if set(x) != STEP_KEYS:
+            bad.append(f"the capture's {n} step does not have exactly the step fields {sorted(STEP_KEYS)}")
+            continue
+        if x.get("argv") != capture_argv(n, sid):
+            bad.append(f"the capture's {n} step is not the trusted verifier's {n} operation on the staged inputs")
+        if type(x.get("exit")) is not int:
+            bad.append(f"the capture's {n} step has no integer exit status")
+        elif x["exit"] != 0:
+            bad.append("a capture step failed (a non-zero exit status): the statement or the witness was not accepted")
+        if not (isinstance(x.get("verdict"), str) and len(x["verdict"]) <= 1000 and x["verdict"].startswith("ACCEPTED")):
+            bad.append(f"the capture's {n} step does not record the verifier's ACCEPTED verdict")
+        for stream in ("stdout", "stderr"):
+            d = x.get(f"{stream}Sha256")
+            if not (isinstance(d, str) and SHA256.fullmatch(d)):
+                bad.append(f"the capture's {n} {stream} digest is not a SHA-256")
+                continue
+            raw_out = ev(f"steps/{n}.{stream}")
+            if raw_out is None:
+                held.append(f"the capture's retained {n} {stream} (steps/{n}.{stream}) is not captured")
+            elif sha256(raw_out) != d:
+                bad.append(f"the capture's retained {n} {stream} is not the recorded output (digest)")
+            elif stream == "stdout" and last_verdict(raw_out) != x.get("verdict"):
+                bad.append(f"the capture's {n} verdict is not the retained output's last verdict line")
     if not (rnd.get("ident") == sid and isinstance(rnd.get("text"), str) and sha256(rnd["text"]) == rec["rendering"]["textSha256"]
             and f"QPCP.Lemma.{sid}" in rnd["text"]):
         bad.append("the captured rendering is not the record's (statement or text digest): it may be substituted")

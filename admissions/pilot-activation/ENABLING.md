@@ -37,14 +37,24 @@ Every «BLANK» comes from that real state.
 > - §10.5 L admission handling, with tests: «BLANK: links»
 > - §10.6 the complete-rendering procedure: «BLANK: link»
 > - §10.7 the form checker on maintainer-added records: «BLANK: link»
-> - §10.8 resource limits, only if D1 or V is built: «BLANK: link or "not built"»
-> - P9 1–8 of the pilot amendment: «BLANK: one link each, including the Linux CI run of the manual capture if a
->   maintainer-origin proposal is to be considered»
+> - §10.8 resource limits: V is built (the witness check of P4). Its limits are the sandboxed verifier's per-step
+>   limits (`LIMITS` in [`scripts/sandbox_verify.py`](../../scripts/sandbox_verify.py), applied by
+>   [`scripts/limit_exec.py`](../../scripts/limit_exec.py)), described in
+>   [MAINTAINERS.md, "Known limits of the checker"](../../MAINTAINERS.md#known-limits-of-the-checker); D1 is not
+>   built. «BLANK: the same links at the enabling commit»
+> - P9 1–9 of the pilot amendment: «BLANK: one link each, including the Linux CI run of the manual capture and the
+>   replacement admitter's agreement and authorization (P13) if a maintainer-origin proposal is to be considered»
 >
-> **Who does what.** I, «BLANK: the maintainer's account», capture the evidence by `CAPTURE.md`, make the final
-> reread, decide and merge by hand. No bot, label, approval count or merge admits a statement. Every admitted
-> statement carries the weaker-assurance labels: agent-reviewed, operator separation declared and unverified, no
-> specialist review.
+> **Who does what.** I, «BLANK: the maintainer's account», capture the evidence by `CAPTURE.md` and make the final
+> reread. For an attempt in which I have no material interest, I decide, and I merge by hand. For a
+> maintainer-origin attempt, or any other attempt in which I have a material interest, I am recused (§6.7, P13):
+> the decision is the replacement admitter's, «BLANK: the replacement admitter named and authorized in the adopted
+> amendment (proposed: `ApoorvaKatragadda`, id 84180901), with the account holder's own dated agreement linked»,
+> posted from their own account, and my merge only publishes it. With no such admitter, the attempt stays held.
+>
+> No bot, label or bare approval admits a statement. Only the prescribed hand merge of exactly the head named in
+> the decision record (§6.4) publishes an authorized admission. Every admitted statement carries the
+> weaker-assurance labels: agent-reviewed, operator separation declared and unverified, no specialist review.
 >
 > **Stopping.** I hold admission again by a dated comment here. Until a later dated comment lifts it, no attempt is
 > considered. Reliance on a decision is suspended by a successor record (`suspended`, `superseded`, or a new

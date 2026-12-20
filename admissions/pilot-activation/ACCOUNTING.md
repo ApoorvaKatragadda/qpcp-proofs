@@ -5,8 +5,12 @@ activation package. It changes no setting, enables nothing and declares no attem
 
 ## Cutoff and reads
 
-- **Cutoff: 2026-12-20T16:59:00Z.** It was planned for 17:00:00Z. The first read began at 16:59:57Z, so the cutoff
-  was moved before every read. Nothing read was created between the two times.
+- **Cutoff: 2026-12-20T16:59:00Z (corrected from the planned 17:00:00Z).** The cutoff was planned for
+  2026-12-20T17:00:00Z, and the raw read log, kept as written, still records that planned value. The first read
+  began at 16:59:57Z, before the planned cutoff, so a cutoff at 17:00:00Z would have fallen inside the reads. The
+  cutoff was therefore fixed at 16:59:00Z, before every read. Nothing read (no item, event or comment) was created
+  between the two times, so no result changed; only the stated cutoff did. The correction is recorded here and in
+  register entry E5, not by rewriting the read log.
 - **Reads.** 761 REST `GET` calls through `gh api`, from 2026-12-20T16:59:57Z to 17:07:48Z, plus `git fetch` of
   every pull request head (`refs/pull/*/head`) and of each commit id named by an event. `main` was
   `d6c42a81e574a6a22d348575773584425cee6fb5` before and after. **No read failed** and no page was skipped: each
@@ -26,23 +30,26 @@ activation package. It changes no setting, enables nothing and declares no attem
 | Pull request heads | `refs/pull/*/head` | all 183 fetched |
 | Force pushes | issue events and timelines | 19 events, on #183 (4), #184 (4), #218, #231 (5), #278, #286, #294 and #296 (2); every new head fetched; one replaced head recovered (#296, `26a3c1d6…`, from a repository push event), and all nineteen replaced heads in the second read (E7) |
 | Issue events | `issues/events` | 1,417 events, 2026-11-23T23:57:23Z to 2026-12-20T16:55:50Z; no `proposal` label event; no `transferred`, `deleted` or discussion conversion; one rename since the effective instant (#337's title, not proposal-like) |
-| Comments | `issues/comments`, `pulls/comments`, reviews | 338 issue comments, 0 review comments, 1 review; 13 comments since the effective instant; no comment from an account other than the maintainer's and the bots was ever edited |
+| Comments | `issues/comments`, `pulls/comments`, reviews | 338 issue comments, 0 review comments, 1 review; 13 comments since the effective instant; in the comments read, none from an account other than the maintainer's and the bots shows an edit |
 | Labels | `labels` | the `proposal` label is on no item |
 
 **Contents.** Every commit reachable from a pull request head or a fetched force-push head (586 commits; 391 not
-on `main`) was read for its changed paths and its added lines:
-- The only path ever added under `QPCP/Lemmas/` is `QPCP/Lemmas/.gitkeep` (#92).
+on `main`) was read for its changed paths and its added lines. The statements below cover those commits, the
+replaced heads read in E7 and the item versions read, and nothing else: deleted, transferred or unretrieved
+history and private work (H1) are outside them.
+- In the commits and versions examined, the only path added under `QPCP/Lemmas/` is `QPCP/Lemmas/.gitkeep` (#92).
 - 24 commits not on `main` add lines with a statement marker (`PLAIN:`, `PROGRAM:`, `QPCP.Lemma`, `QPCP/Lemmas/L<N>`).
   Each is listed only in a pull request the maintainer's account opened. Each changes the project's own tooling,
   documentation or test fixtures (`tests/…`), never a `QPCP/Lemmas/L<N>.lean` file.
 - Items #315–#339, all opened after the effective instant, were opened by the maintainer's account. None adds a
   file under `QPCP/Lemmas/`, carries the `proposal` label or has a title starting "Proposal".
-- No body or comment from another account contains a statement marker.
+- No body or comment from another account, in the versions read, contains a statement marker.
 
 ## The twenty items first left unread (now read)
 
 The first read could not reach these items, so they were listed as unread, not as unavailable. All twenty have now
-been read (register entry E7). **Nothing remains unread.**
+been read (register entry E7). **None of the twenty remains unread.** This is scoped to that list and the
+cutoff; anything opened after the cutoff is for the closing update.
 
 1. **Eighteen replaced heads.** The REST events name only the head a force push installed, so GraphQL
    (`HeadRefForcePushedEvent.beforeCommit`) was read for every force-push event on the eight pull requests. That
@@ -50,16 +57,33 @@ been read (register entry E7). **Nothing remains unread.**
    recovered). Each was matched to its event id by its installed head and time, and every replaced head was
    fetched; GitHub still serves all of them.
 
-   | Pull request | Events | Replaced heads | Counted |
-   |---|---|---|---|
-   | #183 | 37619045512, 37622615740, 37664666113, 37666631510 | `5da5937e`, `ff49ecc4`, `28b5e39d`, `5648b6b4` | none |
-   | #184 | 37619047320, 37622617862, 37664669588, 37666634859 | `3fa1834b`, `47a46064`, `7c19f4b1`, `cf9d23cc` | none |
-   | #218 | 37720356185 | `518dc8a1` | none |
-   | #231 | 37870772203, 37916212457, 37932769576, 37947793398, 37963656610 | `9a4bfb79`, `3c457285`, `caadb6b3`, `f8728ac9`, `ec12cbb9` | none |
-   | #278 | 37951761380 | `388b91a9` | none |
-   | #286 | 37982922265 | `ded1a4b0` | none |
-   | #294 | 38022123596 | `815610ed` | none |
-   | #296 | 38023778971 | `c35bd21b` | none |
+   **Force-push events: the head before each push and the head after it.** One table, keyed by pull request and
+   event. *Head after the push* is the head the push installed, named by the REST events and fetched in the first
+   read. *Head before the push* is the head it replaced, named by GraphQL (`beforeCommit`) and fetched in the
+   second read; for #296's second event the first read had already recovered it from a repository push event.
+   The two columns are two different heads, read once each, not two confirmations of one head.
+
+   | Pull request | Event | Time (UTC) | Head before the push (replaced) | Head after the push (installed) | Counted |
+   |---|---|---|---|---|---|
+   | #183 | 37619045512 | 2026-11-29T15:47:28Z | `5da5937ec9bb` | `ff49ecc41961` | no |
+   | #183 | 37622615740 | 2026-11-29T16:59:48Z | `ff49ecc41961` | `28b5e39d9eea` | no |
+   | #183 | 37664666113 | 2026-11-30T06:25:23Z | `28b5e39d9eea` | `5648b6b4c02f` | no |
+   | #183 | 37666631510 | 2026-11-30T06:53:55Z | `5648b6b4c02f` | `f4b29a3748e2` | no |
+   | #184 | 37619047320 | 2026-11-29T15:47:31Z | `3fa1834bba87` | `5ca47e15da31` | no |
+   | #184 | 37622617862 | 2026-11-29T16:59:51Z | `47a4606402cf` | `7c19f4b148ea` | no |
+   | #184 | 37664669588 | 2026-11-30T06:25:26Z | `7c19f4b148ea` | `cf9d23cc7e4b` | no |
+   | #184 | 37666634859 | 2026-11-30T06:53:57Z | `cf9d23cc7e4b` | `ac6afae33fa6` | no |
+   | #218 | 37720356185 | 2026-11-30T16:07:39Z | `518dc8a1f7d4` | `11099498e936` | no |
+   | #231 | 37870772203 | 2026-12-01T19:17:34Z | `9a4bfb79a1e2` | `3c4572853323` | no |
+   | #231 | 37916212457 | 2026-12-02T04:41:09Z | `3c4572853323` | `caadb6b34498` | no |
+   | #231 | 37932769576 | 2026-12-02T08:22:36Z | `caadb6b34498` | `f8728ac9b205` | no |
+   | #231 | 37947793398 | 2026-12-02T10:54:01Z | `f8728ac9b205` | `ec12cbb932d1` | no |
+   | #231 | 37963656610 | 2026-12-02T13:34:24Z | `ec12cbb932d1` | `98aaaa586ac7` | no |
+   | #278 | 37951761380 | 2026-12-02T11:35:58Z | `388b91a974ce` | `642180e7ff90` | no |
+   | #286 | 37982922265 | 2026-12-02T16:23:28Z | `ded1a4b03875` | `ad300e42ea87` | no |
+   | #294 | 38022123596 | 2026-12-02T23:24:35Z | `815610edc074` | `9b17baec9a90` | no |
+   | #296 | 38023778971 | 2026-12-02T23:46:20Z | `c35bd21b7d24` | `26a3c1d6afae` | no |
+   | #296 | 38054936174 | 2026-12-03T07:06:19Z | `26a3c1d6afae` | `ccbe5229af18` | no |
 
    Each replaced head was read against its merge base with `main`, for the paths it changes and the lines added by
    every commit not on `main`:
@@ -80,7 +104,11 @@ been read (register entry E7). **Nothing remains unread.**
 
 ## Genuinely unavailable categories
 
-- Comments, review comments and reviews deleted before the read: no interface returns them.
+- Comments, review comments and reviews deleted before the read: none of the interfaces read returns them.
+- Issues or pull requests deleted or transferred out: none is known; contiguous numbering and the absence of a
+  transfer or deletion event are evidence, not proof.
+- Earlier versions of edited issue or pull request bodies and comments that the reads did not retrieve (the two
+  comment histories read in E7 are complete and are not in this category).
 - Work never on GitHub: private or local drafts. This is the declared inventory (H1), not a search result.
 - Commit objects GitHub no longer serves: none was found. Every listed commit, every head named by an event and every
   replaced head was fetched.
@@ -108,12 +136,14 @@ No item has statement bytes to identify, so no byte identity or opening time is 
 
 ## Result
 
-- **Accounted openings found in what was read: 0.** This is an accounted figure under the drafted historical rule
-  (`AMENDMENT.md`, P11), not a verified total.
-- On what was read, that leaves **10 remaining slots**. It is an accounted total under this rule, not a verified
-  total.
-- Nothing accessible remains unread. The figure is still conditional on the maintainer's own dated inventory
-  declaration (H1), which may add items.
-- Until that declaration is posted and the register update is merged, no remaining-slot figure is in force.
+- **Zero found in the material examined; a conditional remainder of ten.** This is a provisional report under the
+  drafted historical rule (`AMENDMENT.md`, P11), not an operative allowance: an accounted total under this rule, not
+  a verified total.
+- No item on the unread list remains unread. The maintainer's own dated inventory declaration (register E8, which
+  resolves H1 within its stated knowledge and basis) declares no item for either interval. The figure is still
+  conditional on the residual-history treatment being adopted (P11, register E9) and on the closing update from the
+  cutoff to the enabling decision (E10).
+- Until those records exist, the register states no count and no remaining-slot figure is in force. A later
+  discovery keeps its original opening time and its charge.
 
 The raw responses are kept with the maintainer, outside the repository.
