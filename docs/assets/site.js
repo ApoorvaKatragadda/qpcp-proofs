@@ -356,6 +356,8 @@
 
   /* What a valid review rests on (agent_review.BASIS). */
   var REVIEW_BASIS = "The assessment rests on captured evidence and the maintainer's recorded final reread, not on a continuous check of current GitHub state.";
+  /* A maintainer-origin record captured by hand (agent_review.BASIS_MANUAL): said so, never shown as a CI artifact. */
+  var REVIEW_BASIS_MANUAL = REVIEW_BASIS + " The rendering and witness were captured by hand on a pinned trusted checker in a disposable Linux workspace (a manual capture), not taken from a CI artifact.";
   /* The record's classification and its substantive case (kernel-checked is disabled in this pilot). */
   var REVIEW_SUBSTANTIVE = { assessed: "a substantive instance was assessed in prose (not kernel-checked)",
     "not-applicable": "no substantive instance applies (explained in the record)",
@@ -365,7 +367,7 @@
     var k = ADMISSION_KIND[s.reviewClassification];
     if (!k) return "";
     return "Classified as: " + k + "; " + (REVIEW_SUBSTANTIVE[s.reviewSubstantive] || REVIEW_SUBSTANTIVE.unknown) +
-      ". The accepted witness shows feasibility only. " + REVIEW_BASIS;
+      ". The accepted witness shows feasibility only. " + (s.reviewBasis === REVIEW_BASIS_MANUAL ? REVIEW_BASIS_MANUAL : REVIEW_BASIS);
   }
 
   /* "Agent-reviewed statements, counted apart: 2 (1 proved, 0 refuted)." or "" when there are none. */
@@ -516,7 +518,7 @@
     loadVerifiedStatus: function (maxAgeMs) { return loadStatus(maxAgeMs).then(enforceVerified); }, loadReleases: loadReleases, stamp: stamp, chrome: chrome, fail: fail,
     verificationLine: verificationLine, availability: availability,
     admissionLine: admissionLine, admissionCounts: admissionCounts, labelLine: labelLine,
-    reviewLine: reviewLine, reviewCounts: reviewCounts, reviewClassLine: reviewClassLine, reviewLabel: REVIEW_LABEL, reviewNot: REVIEW_NOT, reviewBasis: REVIEW_BASIS,
+    reviewLine: reviewLine, reviewCounts: reviewCounts, reviewClassLine: reviewClassLine, reviewLabel: REVIEW_LABEL, reviewNot: REVIEW_NOT, reviewBasis: REVIEW_BASIS, reviewBasisManual: REVIEW_BASIS_MANUAL,
     admissionKind: ADMISSION_KIND, admissionClass: ADMISSION_CLASS,
     // For tests/test_site_fallback.py: the builder the pages use when the feed is unavailable.
     _buildFromApi: build,

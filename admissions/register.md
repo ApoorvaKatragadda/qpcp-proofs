@@ -9,6 +9,10 @@ is this file's own; where the amendment is silent, the choice is labelled as suc
   Only a later dated comment that links every §10 prerequisite does that. None has
   been posted.
 - **No program is selected,** so admission stays off in any case (§3).
+- **The agent-review pilot is prepared; not enabled until the dated enabling decision.** Its activation package
+  (`admissions/pilot-activation/`) holds the drafted amendment, the declaration templates and the register update
+  that would follow the maintainer's own declarations; none of it is a record here until a reviewed pull request
+  appends it.
 - **Append-only, by discipline (§4.1).** This file changes only through reviewed
   maintainer pull requests. A change adds entries; an old entry is never edited or
   deleted, and a mistake is corrected by a new dated entry in section 9. Git history
@@ -109,6 +113,8 @@ is this file's own; where the amendment is silent, the choice is labelled as suc
 | E2 | 2026-12-05T11:12:27Z | `scan` | Read-only re-read through the effective instant (section 8): items 1–314, all created before 2026-12-05T11:00:00Z; every item from #293 to #314 classified; no proposal-like item, label, label event, rename, file or comment found; no read failed. No attempt is entered from it. |
 | E4 | 2026-12-05T16:37:03Z | `note` | The maintainer's clarification of the effective instant, comment 7441238057 on #160 (created 2026-12-05T16:21:23Z, not edited when read): 5 December 2026, 19:00 SGT = 2026-12-05T11:00:00Z, deliberately later than the posting; "of posting" imprecise; year 2026; it changes no earlier record or counted opening and enables nothing. It confirms the reading of section 1; it resolves no hold and enters no attempt. |
 | E3 | 2026-12-05T11:12:27Z | `hold` | Hold status at this version (section 6): H2 resolved by E2; H1, H3 and H4 open. |
+| E5 | 2026-12-20T17:20:00Z | `scan` | Read-only accounting through the cutoff 2026-12-20T16:59:00Z (section 8, "E5"): items 1–339, contiguous; every pull request's commits, files and head, and every head installed by a force push; no read failed. No attempt or counted rehearsal found. Twenty accessible items were not read (eighteen replaced heads, earlier versions of two comments) and are listed there. No attempt is entered from it. |
+| E6 | 2026-12-20T17:20:00Z | `note` | The eight `rehearsal` search hits of E2 (#160, #168, #171, #173, #174, #176, #191, #297), each read in full: none contains a contributed statement or a rehearsal of statement admission; none is counted (section 8, "E5", and `admissions/pilot-activation/ACCOUNTING.md`). It resolves no hold. |
 
 ## 4. Attempts
 
@@ -264,6 +270,32 @@ committed 2026-12-05T06:30:05Z), unchanged through the scan.
   and `main` was still `0e68542`. That read is outside E2's coverage and enters nothing.
 - Forks are read only through pull requests opened from them.
 - Coverage ends at the reads above. Events after them are for the next register entry.
+
+### E5: accounting through the cutoff 2026-12-20T16:59:00Z
+
+**Method.** Read-only: 761 `gh api` GET calls from 2026-12-20T16:59:57Z to 17:07:48Z, and `git fetch` of every pull
+request head and of every commit an event names; nothing was written to GitHub. `main` was
+`d6c42a81e574a6a22d348575773584425cee6fb5` before and after. The cutoff was moved from a planned 17:00:00Z to
+16:59:00Z so that it precedes every read; nothing read falls between the two. GraphQL was not used.
+
+**Coverage and results.** In full in `admissions/pilot-activation/ACCOUNTING.md`. In brief:
+- 339 items, numbers 1–339, contiguous; 183 pull requests. Every commit list and file listing equals the pull
+  request's own count, and every listed commit was fetched.
+- 1,417 issue events: no `proposal` label event; no transfer, deletion or conversion. 338 comments, 0 review
+  comments, 1 review. No comment from another account was ever edited, and none has a statement marker.
+- The only path ever added under `QPCP/Lemmas/` is `.gitkeep` (#92). Statement markers in commits not on `main`
+  occur only in the project's own tooling, documentation and test fixtures, in pull requests from the maintainer's
+  account.
+- Items #315–#339, all from the maintainer's account, are not attempts (§1).
+- The eight `rehearsal` hits are classified in the accounting file: none is counted (E6).
+
+**Unread accessible items** (they are not "unavailable"; they hold whatever depends on them): the heads replaced
+by eighteen of the nineteen force pushes on #183, #184, #218, #231, #278, #286, #294 and #296 (the head each
+push installed was read); and the earlier versions of comments 7253079001 (#170) and 7253079256 (#173), both
+from the maintainer's account.
+
+**Limits.** Private work never on GitHub is H1's. Deleted comments and reviews are returned by no interface. The
+pattern test is lexical.
 
 **Earlier scans.** The amendment's own day-one scan (E1) stands as dated evidence. A
 read-only scan of the same kind on 2026-12-05 at 08:17:30Z–08:23:36Z (items 1–313,

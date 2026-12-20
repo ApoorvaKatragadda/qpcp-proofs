@@ -103,7 +103,9 @@ HEADERS = {
     "Corrections": ["Entry", "Date (UTC)", "Corrects entry", "Correction", "Reason"],
 }
 
-ENTRY_KINDS = {"scan", "opening", "transition", "hold", "inventory", "correction", "note"}
+# `policy`: a register entry recording a posted policy treatment (for example the pilot amendment's one-time
+# historical rule) that resolves a hold by treatment rather than by evidence; it may be cited by a resolved hold.
+ENTRY_KINDS = {"scan", "opening", "transition", "hold", "inventory", "correction", "note", "policy"}
 STATE_PLAIN = {"opened", "statement-pr-open", "awaiting-decision", "rehearsal (archival)",
                "admitted", "withdrawn", "stale-closed", "over-cap"}
 STATE_REASON = re.compile(r"(held|declined|refused) \([^()]+\)")
