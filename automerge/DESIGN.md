@@ -6,17 +6,12 @@
 
 ## a. Scope
 
-The writer may act on one kind of pull request only. It must:
+Only one kind of pull request qualifies. It must:
 - target `main`, be open and not a draft, and come from someone other than a maintainer;
 - add exactly one file, either `QPCP/Proofs/S<N>.lean` (a proof) or `QPCP/Refutations/S<N>.lean` (a refutation). The checker stores refutations in `QPCP/Refutations/` (`scripts/check.py`), so that is the second directory;
 - concern an `S` step whose statement exists at the captured main, whose status is positively `open`, and which is neither retired nor disputed.
 
-This scope is the model's `PATH` and `refuse` rules, reused unchanged (`scripts/automerge_model.py`). The writer never acts on:
-- statements, lemma steps or definitions;
-- workflows, scripts, tests or dependencies;
-- policy or the registry;
-- a maintainer's pull request;
-- any other file.
+This is the model's `PATH` and `refuse` rules, unchanged (`scripts/automerge_model.py`). Statements, lemma steps, definitions, workflows, scripts, tests, dependencies, policy, the registry, maintainers' pull requests and any other file are refused.
 
 ## b. Eligibility inputs and how each is bound
 
@@ -104,7 +99,7 @@ A dispatch acknowledgement, or a green run on another commit, is not confirmatio
   - a charge is taken at reservation and is never refunded;
   - the remaining allowance is the authorization's allowance minus its charges, so closing or failing does not refill it.
 - **Retirement:** an authorization is retired the first time it is seen disabled or replaced, and a retired id is never honoured again. A new enable never revives a reservation made under an old one.
-- **One at a time:** at most one operation is open, from reservation through follow-ups. A second worker loses the compare-and-swap.
+- **One at a time:** one open operation, from reservation through follow-ups. A second worker loses the compare-and-swap.
 - **Stop:**
   1. set `enabled: false`;
   2. the next run dequeues any entry the writer enqueued and records it;
@@ -127,7 +122,7 @@ A dispatch acknowledgement, or a green run on another commit, is not confirmatio
 - `step_issues.py` as the issue authority;
 - `triage.compute` for claims.
 
-**Not reused:** `automerge.py`. It has no write path and describes the old rules; it stays a report.
+`automerge.py` is not reused: it has no write path and describes the old rules.
 
 **Findings from the earlier writer design that still apply:**
 - that strict mode is not a base compare-and-swap (answered here by the queue);

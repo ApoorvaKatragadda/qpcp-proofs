@@ -497,7 +497,7 @@ check("9. a spent allowance never refills (after a dequeue, nothing more is sent
 
 def stale_worker(w, s):
     w.enable = enable_bytes(enabled=False, auth=None, allowance=0)
-    w.enable = enable_bytes(auth="C3")      # stopped and re-enabled while this worker held A1's reservation
+    w.enable = enable_bytes(auth="N3")      # stopped and re-enabled while this worker held A1's reservation
 w, st = World(), Store()
 orig = w.snapshot
 k = {"n": 0}
