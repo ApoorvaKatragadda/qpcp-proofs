@@ -4,6 +4,8 @@
     verify_export.py canon <untrusted.ndjson> <canonical.ndjson>
     verify_export.py <kind> <ident> <untrusted.ndjson> <reference.ndjson>[,<more.ndjson>...] [<names>]
     verify_export.py deps <ident> <untrusted.ndjson>
+    verify_export.py stmtdeps <dotted-statement-name> <statement.ndjson>
+    verify_export.py witness <ident> <untrusted.ndjson> <reference.ndjson> <names> <statement.ndjson>
 
 Both files are lean4export NDJSON (format 3.x). The untrusted file was produced
 inside the sandbox from the contributed module and may be forged; it is read
@@ -64,6 +66,23 @@ The comparison, all of which must hold:
       lemma       definition QPCP.Lemma.L<N>    : Prop
     with no universe parameters. Expected names are built from fixed strings,
     component by component, never looked up by their printed form.
+
+Witness (agent-review pilot; a review artifact, never a file of the record). For a statement
+`QPCP.Statement.S<n>` or `QPCP.Lemma.L<n>` : Prop whose value is a telescope
+`∀ (x₁ : T₁) … (xₙ : Tₙ), C` (hypotheses are binders too), the witness is a theorem
+`QPCP.Witness.<ID>`, without universe parameters, whose type is exactly
+`∃ (x₁ : T₁), … ∃ (xₙ : Tₙ), True`: the same binder types, in the same order, each turned into an
+existential. One closed term therefore supplies one choice of every parameter, instance and
+hypothesis, jointly. The expected type is derived here, by trusted code, from the statement's own
+declaration in <statement.ndjson> (main's trusted export for S<n>, the lemma's verified canonical
+export for L<n>); nothing about it is read from the witness. Refused: a statement that is not a
+top-level ∀ (`n = 0`), or whose conclusion is `False` (a witness of its hypotheses would refute it);
+a witness type with any extra premise (`h : False → …`), any missing or reordered binder, or two
+separate theorems; a witness that refers to the statement itself or to a proof or refutation of it
+(circular); any axiom but propext, Classical.choice and Quot.sound. The universe levels of the
+`Exists` nodes are left to the kernel, which type-checks the witness (Lean, then nanoda). Every
+constant of the reference must occur, identical, in the witness export, and every declaration the
+witness export shares with <statement.ndjson> must be identical, so both mean the same.
 
 Prints one line, ACCEPTED or REJECTED: <reason>, and exits 0 or 1.
 """
@@ -582,9 +601,10 @@ def verify(kind, ident, untrusted_path, reference_path, names_path=None):
         raise Bad(f"`{target}` does not have exactly the required type")
 
 
-def lemma_deps(ident, untrusted_path):
+def lemma_deps(ident, untrusted_path, own=None):
     """Names outside the lemma that QPCP.Lemma.<ident> refers to, directly or
-    through constants of its own (QPCP.Lemma.<ident>.*)."""
+    through constants of its own (QPCP.Lemma.<ident>.*). With `own`, the same for that
+    declaration (a statement's dependencies, for a witness)."""
     table = {}
     unt = Export(untrusted_path, table)
     inv = {i: k for k, i in table.items()}
@@ -592,7 +612,7 @@ def lemma_deps(ident, untrusted_path):
     for nid in unt.raw_names:
         if nid:
             strings.setdefault(unt.names[nid], unt.name_str(nid))
-    own = f"QPCP.Lemma.{ident}"
+    own = own or f"QPCP.Lemma.{ident}"
     mine = lambda n: n == own or n.startswith(own + ".")
     own_id = name_id(table, own)
     if own_id is None or own_id not in unt.decls:
@@ -635,6 +655,124 @@ def lemma_deps(ident, untrusted_path):
     return sorted(out)
 
 
+def statement_name(ident):
+    return f"QPCP.Statement.{ident}" if ident.startswith("S") else f"QPCP.Lemma.{ident}"
+
+
+def mentions(inv, roots, targets):
+    """Whether any expression reachable from `roots` (canonical ids) contains a constant in `targets`."""
+    stack, seen = list(roots), set()
+    while stack:
+        c = stack.pop()
+        if not isinstance(c, int) or c in seen or c not in inv:
+            continue
+        seen.add(c)
+        k = inv[c]
+        if k[0] == "const":
+            if k[1] in targets:
+                return True
+        elif k[0] in ("app", "lam", "forallE"):
+            stack.extend((k[1], k[2]))
+        elif k[0] == "letE":
+            stack.extend((k[1], k[2], k[3]))
+        elif k[0] == "proj":
+            stack.append(k[3])
+    return False
+
+
+def witness_shape(table, stmt_value, got_type):
+    """None if got_type is exactly the existential closure of the statement's telescope,
+    ending in True; otherwise why not."""
+    inv = {i: k for k, i in table.items()}
+    exists_id, true_id = name_id(table, "Exists"), name_id(table, "True")
+    true_c = table.get(("const", true_id, ())) if true_id is not None else None
+    # The statement's shape first, independent of the witness.
+    s, n = stmt_value, 0
+    while inv.get(s, ("",))[0] == "forallE":
+        s, n = inv[s][2], n + 1
+    if n == 0:
+        return "unsupported statement shape: it is not a top-level ∀ (nothing to witness)"
+    false_id = name_id(table, "False")
+    if false_id is not None and s == table.get(("const", false_id, ())):
+        return "unsupported statement shape: its conclusion is False (a witness would refute it)"
+    s, w, n = stmt_value, got_type, 0
+    while inv.get(s, ("",))[0] == "forallE":
+        _, ty, body = inv[s]
+        k = inv.get(w)
+        # Exists.{u} T (fun x : T => rest): app(app(const Exists [u], T), lam(T, rest))
+        if not (k and k[0] == "app" and inv.get(k[1], ("",))[0] == "app"):
+            return f"binder {n + 1} of the statement is not an existential in the witness"
+        fn, pred = inv[k[1]], inv.get(k[2], ("",))
+        head = inv.get(fn[1], ("",))
+        if not (head[0] == "const" and head[1] == exists_id and len(head[2]) == 1):
+            return f"binder {n + 1} of the statement is not an existential in the witness"
+        if fn[2] != ty or pred[0] != "lam" or pred[1] != ty:
+            return f"binder {n + 1} has a different type in the witness"
+        s, w, n = body, pred[2], n + 1
+    if true_c is None or w != true_c:
+        return f"the witness does not end in True after the statement's {n} binders (extra or missing parts)"
+    return None
+
+
+def verify_witness(ident, untrusted_path, reference_path, names_path, statement_path):
+    table = {}
+    ref = MergedReference([Export(reference_path, table)])
+    src = Export(statement_path, table)
+    unt = Export(untrusted_path, table)
+    if ref.lean is None or unt.lean != ref.lean or src.lean != ref.lean:
+        raise Bad(f"export was made by Lean {unt.lean}, expected {ref.lean}")
+    requested = [*ALWAYS_REQUIRED, "Exists", "True"]
+    requested += [line.strip() for line in open(names_path, encoding="utf-8") if line.strip()]
+    for n in requested:
+        nid = name_id(table, n)
+        if nid is None or nid not in ref.decls:
+            raise Bad(f"main has no `{n}` (the reference export is incomplete)")
+    # The witness's type covers the statement's binders, not its conclusion, so constants used only
+    # in the conclusion need not occur in the witness export. The fixed names, Exists and True must;
+    # every other declaration of main's reference that does occur must be identical to main's.
+    must = {name_id(table, n) for n in (*ALWAYS_REQUIRED, "Exists", "True")}
+    for nid, key in ref.decls.items():
+        name = ref.decl_names[nid]
+        if nid not in unt.decls:
+            if nid in must:
+                raise Bad(f"`{name}` from main is missing")
+            continue
+        if unt.decl_names[nid] != name or unt.by_string.get(name) != nid:
+            raise Bad(f"`{name}` is not named as on main")
+        if unt.decls[nid] != key:
+            raise Bad(f"`{name}` differs from main's")
+    for nid, key in src.decls.items():
+        if nid in unt.decls and unt.decls[nid] != key:
+            raise Bad(f"`{src.decl_names[nid]}` differs from the statement's")
+    allowed = {name_id(table, a) for a in ALLOWED_AXIOMS}
+    for nid, key in unt.decls.items():
+        if key[0] == "axiom" and nid not in allowed:
+            raise Bad(f"declares the axiom `{unt.decl_names[nid]}`")
+    stmt = statement_name(ident)
+    sid = name_id(table, stmt)
+    if sid is None or sid not in src.decls:
+        raise Bad(f"the statement export does not contain `{stmt}`")
+    skey = src.decls[sid]
+    if skey[0] != "def" or skey[1] != () or skey[2] != table.get(("sort", LZERO)):
+        raise Bad(f"`{stmt}` is not a definition of type Prop without universe parameters")
+    target = f"QPCP.Witness.{ident}"
+    tid = name_id(table, target)
+    if tid is None or tid not in unt.decls:
+        raise Bad(f"`{target}` is missing")
+    got = unt.decls[tid]
+    if got[0] != "thm" or got[1] != ():
+        raise Bad(f"`{target}` is not a theorem without universe parameters")
+    why = witness_shape(table, skey[3], got[2])
+    if why:
+        raise Bad(why)
+    inv = {i: k for k, i in table.items()}
+    forbidden = {i for i in (name_id(table, stmt), name_id(table, f"QPCP.Proof.{ident}"),
+                             name_id(table, f"QPCP.Refutation.{ident}")) if i is not None}
+    own = [key for nid, key in unt.decls.items() if nid not in ref.decls and nid not in src.decls]
+    if mentions(inv, [part for key in own for part in key[2:4]], forbidden):
+        raise Bad(f"the witness refers to `{stmt}` or to a proof or refutation of it (circular)")
+
+
 def canonicalize(untrusted_path, out_path):
     with open(out_path, "w", encoding="utf-8") as sink:
         Export(untrusted_path, {}, sink=sink)
@@ -648,6 +786,17 @@ def main(argv):
             return 0
         if len(argv) == 4 and argv[1] == "deps":
             print("\n".join(lemma_deps(argv[2], argv[3])))
+            return 0
+        if len(argv) == 4 and argv[1] == "stmtdeps":
+            ident = argv[2].rsplit(".", 1)[-1]
+            if argv[2] != statement_name(ident):
+                print("REJECTED: not a statement name")
+                return 1
+            print("\n".join(lemma_deps(ident, argv[3], own=argv[2])))
+            return 0
+        if len(argv) == 7 and argv[1] == "witness":
+            verify_witness(*argv[2:7])
+            print(f"ACCEPTED: witness {argv[2]}")
             return 0
         if len(argv) not in (5, 6) or argv[1] not in ("proof", "refutation", "lemma"):
             print(__doc__)

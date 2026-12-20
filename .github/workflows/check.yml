@@ -472,9 +472,17 @@ jobs:
           import json, os, sys
           from pathlib import Path
           r = Path(sys.argv[1]); c = json.loads((r / "contribution.json").read_text())
+          # No second slice: the producer bounds the text and says whether it is complete.
+          try:
+              meta = json.loads((r / "statement-preview.json").read_text())
+          except (OSError, ValueError):
+              meta = {}
+          text = (r / "statement-preview.txt").read_text().rstrip("\n")
           Path(sys.argv[2]).write_text(json.dumps({
               "pr": int(os.environ["PR_NUMBER"]), "head_sha": os.environ["HEAD_SHA"],
-              "ident": c["ident"], "text": (r / "statement-preview.txt").read_text()[:20000]}))
+              "ident": c["ident"], "text": text,
+              "complete": meta.get("complete") is True and meta.get("characters") == len(text),
+              "characters": len(text)}))
           PY
 
       - name: Upload the statement preview
@@ -549,6 +557,12 @@ jobs:
 
       - name: Proposals are "proposed, not admitted" (#160 plan revision 2, section 5)
         run: python3 -I tests/test_proposed_label.py
+
+      - name: Agent-review pilot (drafted, not enabled) - empty registry, eligibility, bound review records, separate origin / review class / verdict
+        run: python3 -I tests/test_agent_review.py
+
+      - name: Agent-review pilot - the witness harness requires the verifier's exit status (stand-in verifiers, no Lean)
+        run: python3 -I tests/test_witness_harness.py
 
       - name: The admissions register (#160 amendment, section 4) is well formed, names the posted amendment and its instant, and marks each of H1-H4 resolved by an existing entry or open
         run: python3 -I tests/test_admissions_register.py
@@ -717,6 +731,9 @@ jobs:
 
       - name: Attack and honest-contribution tests
         run: tests/run_tests.sh
+
+      - name: Agent-review pilot - feasibility witnesses through the sandboxed compile, export and kernel path (one accepted, every rejection case refused)
+        run: tests/witness/run_witness_cases.sh
 
       # Also after a failed or interrupted full run; not when nothing was planted (#128).
       - name: The planted S900030 and S900031 are unchanged after the full run

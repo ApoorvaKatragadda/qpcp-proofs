@@ -8,7 +8,7 @@ body:
       value: |
         The number of this issue becomes the lemma's id (issue 123 is lemma L123).
         After filing, open a pull request adding `QPCP/Lemmas/L<number>.lean`.
-        A different contributor must review the statement before it opens.
+        Admission of contributed statements is not enabled yet; every review is advice and the statement waits.
   - type: input
     id: program
     attributes:

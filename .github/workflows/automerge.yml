@@ -10,10 +10,10 @@ name: automerge
 # QPCP.Statements and Mathlib are, and every verdict comes from text exports
 # checked outside the sandbox (scripts/sandbox_verify.py). What this does not
 # cover is listed in MAINTAINERS.md ("Known limits of the checker"). Lemma
-# statements also need an approval from a reviewer listed in reviewers.json.
+# statements are never merged here, whatever their reviews.
 #
-# When enabled, it merges contributions the checker has accepted, so no person
-# has to click.
+# scripts/automerge.py has no write path: this job only reports. Any future
+# merger is a separate, reviewed component.
 #
 # Trust: this workflow always runs the version on main, checks out main only,
 # and never runs contributed code. scripts/automerge.py decides from pull
