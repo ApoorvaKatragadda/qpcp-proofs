@@ -115,6 +115,7 @@ is this file's own; where the amendment is silent, the choice is labelled as suc
 | E3 | 2026-12-05T11:12:27Z | `hold` | Hold status at this version (section 6): H2 resolved by E2; H1, H3 and H4 open. |
 | E5 | 2026-12-20T17:20:00Z | `scan` | Read-only accounting through the cutoff 2026-12-20T16:59:00Z (section 8, "E5"): items 1–339, contiguous; every pull request's commits, files and head, and every head installed by a force push; no read failed. No attempt or counted rehearsal found. Twenty accessible items were not read (eighteen replaced heads, earlier versions of two comments) and are listed there. No attempt is entered from it. |
 | E6 | 2026-12-20T17:20:00Z | `note` | The eight `rehearsal` search hits of E2 (#160, #168, #171, #173, #174, #176, #191, #297), each read in full: none contains a contributed statement or a rehearsal of statement admission; none is counted (section 8, "E5", and `admissions/pilot-activation/ACCOUNTING.md`). It resolves no hold. |
+| E7 | 2026-12-20T22:55:00Z | `scan` | The twenty accessible items E5 did not read (section 8, "E7"), read through ten read-only GraphQL queries run on 2026-12-20 at about 22:48 UTC: the heads replaced by all nineteen force pushes, each fetched; and the complete edit histories of comments 7253079001 (#170) and 7253079256 (#173). No replaced head adds a file under `QPCP/Lemmas/` or carries a statement marker; no earlier comment version contains a statement. No attempt or counted rehearsal found; nothing was unavailable. It narrows H4 and resolves no hold. No attempt is entered from it. |
 
 ## 4. Attempts
 
@@ -301,6 +302,31 @@ pattern test is lexical.
 read-only scan of the same kind on 2026-12-05 at 08:17:30Z–08:23:36Z (items 1–313,
 against the same `main`) found nothing proposal-like; it preceded the posting and is
 superseded for coverage by E2, not by any change to its results.
+
+### E7: the twenty items E5 did not read
+
+**Method.** Read-only. Ten GraphQL queries, run on 2026-12-20 at about 22:48 UTC, returned the force-push events
+(`HeadRefForcePushedEvent`: time, replaced head, installed head) of #183, #184, #218, #231, #278, #286, #294 and
+#296, and the comment edit histories (`userContentEdits`) of #170 and #173. Every page was complete and no read
+failed. Each replaced head was then fetched with `git fetch origin <commit>`. Nothing was written to GitHub.
+
+**Replaced heads.** Nineteen events, each matched to E5's event by its installed head and time: #183 (4), #184 (4),
+#218 (1), #231 (5), #278 (1), #286 (1), #294 (1) and #296 (2, one already recovered in E5). All nineteen replaced
+heads were fetched; GitHub still serves every one. Each was read against its merge base with `main` (paths
+changed, added lines of every commit not on `main`):
+- every tree holds only `QPCP/Lemmas/.gitkeep` under `QPCP/Lemmas/`, and none adds or changes a file there or a
+  `.lean` file;
+- each changes the project's own workflows, scripts, tests, site pages or archive files;
+- no commit reachable from them and not on `main` adds a line with a statement marker.
+
+**Earlier comment versions.** Each comment has two edit records, the complete history. The first is the original
+text, recorded at the comment's creation; the only later edit prepends a correction note and keeps the original
+text below it, unchanged. Neither version of either comment contains a contributed statement or a rehearsal of
+statement admission. Nothing the classification of #173 in E6 relies on differs between the versions, and neither
+bears on H1.
+
+**Result.** No attempt or counted rehearsal found; nothing is unread or unavailable among these items. What no
+interface returns (deleted comments, review comments and reviews) and private work (H1) are unchanged.
 
 ## 9. Corrections
 

@@ -12,8 +12,9 @@ activation package. It changes no setting, enables nothing and declares no attem
   `d6c42a81e574a6a22d348575773584425cee6fb5` before and after. **No read failed** and no page was skipped: each
   listing was paginated to its end, and a pull request's listed commits and files were compared with the counts
   the pull request reports.
-- **Not used.** GraphQL was not used. The items it alone would return are listed as **unread** below, not as
-  unavailable.
+- **Second read.** The first read used no GraphQL, so twenty accessible items were left unread. They were read
+  afterwards through ten read-only GraphQL queries, run on 2026-12-20 at about 22:48 UTC, and `git fetch` of each commit it
+  named (register entry E7). The section "The twenty items first left unread" below gives the result.
 
 ## Coverage
 
@@ -23,7 +24,7 @@ activation package. It changes no setting, enables nothing and declares no attem
 | Pull request commits | `pulls/<n>/commits` for all 183 | 391 listed (375 distinct), each equal to the pull request's own count; every one fetched |
 | Pull request files | `pulls/<n>/files` for all 183 | every listing equal to `changed_files` |
 | Pull request heads | `refs/pull/*/head` | all 183 fetched |
-| Force pushes | issue events and timelines | 19 events, on #183 (4), #184 (4), #218, #231 (5), #278, #286, #294 and #296 (2); every new head fetched; one replaced head recovered (#296, `26a3c1d6…`, from a repository push event) |
+| Force pushes | issue events and timelines | 19 events, on #183 (4), #184 (4), #218, #231 (5), #278, #286, #294 and #296 (2); every new head fetched; one replaced head recovered (#296, `26a3c1d6…`, from a repository push event), and all nineteen replaced heads in the second read (E7) |
 | Issue events | `issues/events` | 1,417 events, 2026-11-23T23:57:23Z to 2026-12-20T16:55:50Z; no `proposal` label event; no `transferred`, `deleted` or discussion conversion; one rename since the effective instant (#337's title, not proposal-like) |
 | Comments | `issues/comments`, `pulls/comments`, reviews | 338 issue comments, 0 review comments, 1 review; 13 comments since the effective instant; no comment from an account other than the maintainer's and the bots was ever edited |
 | Labels | `labels` | the `proposal` label is on no item |
@@ -38,31 +39,51 @@ on `main`) was read for its changed paths and its added lines:
   file under `QPCP/Lemmas/`, carries the `proposal` label or has a title starting "Proposal".
 - No body or comment from another account contains a statement marker.
 
-## Unread accessible items (not "unavailable")
+## The twenty items first left unread (now read)
 
-These exist and could be read; this GET-only read did not reach them. They do **not** qualify for the one-time
-treatment of genuinely unavailable history, and count-dependent work stays held until they are read.
+The first read could not reach these items, so they were listed as unread, not as unavailable. All twenty have now
+been read (register entry E7). **Nothing remains unread.**
 
-1. **Eighteen replaced heads.** Each force push below is known by its event id and by the head it installed, which
-   was read; the head it replaced is not named by the REST events, and the repository event listing starts at
-   2026-12-03T07:04:48Z. GraphQL (`HeadRefForcePushedEvent.beforeCommit`) names them.
-   - #183: events 37619045512, 37622615740, 37664666113, 37666631510
-   - #184: events 37619047320, 37622617862, 37664669588, 37666634859
-   - #218: event 37720356185
-   - #231: events 37870772203, 37916212457, 37932769576, 37947793398, 37963656610
-   - #278: event 37951761380
-   - #286: event 37982922265
-   - #294: event 38022123596
-   - #296: event 38023778971
+1. **Eighteen replaced heads.** The REST events name only the head a force push installed, so GraphQL
+   (`HeadRefForcePushedEvent.beforeCommit`) was read for every force-push event on the eight pull requests. That
+   gave nineteen events (the eighteen below, plus #296's second, whose replaced head the first read had already
+   recovered). Each was matched to its event id by its installed head and time, and every replaced head was
+   fetched; GitHub still serves all of them.
+
+   | Pull request | Events | Replaced heads | Counted |
+   |---|---|---|---|
+   | #183 | 37619045512, 37622615740, 37664666113, 37666631510 | `5da5937e`, `ff49ecc4`, `28b5e39d`, `5648b6b4` | none |
+   | #184 | 37619047320, 37622617862, 37664669588, 37666634859 | `3fa1834b`, `47a46064`, `7c19f4b1`, `cf9d23cc` | none |
+   | #218 | 37720356185 | `518dc8a1` | none |
+   | #231 | 37870772203, 37916212457, 37932769576, 37947793398, 37963656610 | `9a4bfb79`, `3c457285`, `caadb6b3`, `f8728ac9`, `ec12cbb9` | none |
+   | #278 | 37951761380 | `388b91a9` | none |
+   | #286 | 37982922265 | `ded1a4b0` | none |
+   | #294 | 38022123596 | `815610ed` | none |
+   | #296 | 38023778971 | `c35bd21b` | none |
+
+   Each replaced head was read against its merge base with `main`, for the paths it changes and the lines added by
+   every commit not on `main`:
+   - each tree holds only `QPCP/Lemmas/.gitkeep` under `QPCP/Lemmas/`, and none adds or changes a file there or
+     any `.lean` file;
+   - each changes the project's own workflows, scripts, tests, site pages or archive files;
+   - no added line carries a statement marker.
+
+   None is an opening under the counting rule.
 2. **Earlier versions of two edited comments**, both from the maintainer's account: 7253079001 on #170 and
-   7253079256 on #173. REST returns only the current text; GraphQL (`userContentEdits`) returns the edits.
+   7253079256 on #173. Each has two edit records, which is its complete history:
+   - the first record is the original text, recorded when the comment was created;
+   - the only later edit prepends a correction note and keeps the original text below it, unchanged.
+
+   Neither version of either comment contains a contributed statement or a rehearsal of statement admission. #170
+   reports a guide route and mentions a proof of an existing step, which is not a statement. #173's classification
+   below rests on text present in both versions. Neither changes what H1 relies on.
 
 ## Genuinely unavailable categories
 
 - Comments, review comments and reviews deleted before the read: no interface returns them.
 - Work never on GitHub: private or local drafts. This is the declared inventory (H1), not a search result.
-- Commit objects GitHub no longer serves: none was found. Every listed commit and every head named by an event was
-  fetched.
+- Commit objects GitHub no longer serves: none was found. Every listed commit, every head named by an event and every
+  replaced head was fetched.
 
 ## The eight search hits for "rehearsal"
 
@@ -89,9 +110,10 @@ No item has statement bytes to identify, so no byte identity or opening time is 
 
 - **Accounted openings found in what was read: 0.** This is an accounted figure under the drafted historical rule
   (`AMENDMENT.md`, P11), not a verified total.
-- It is conditional on:
-  - the maintainer's own dated inventory declaration (H1), which may add items;
-  - the twenty unread items above.
-- Until both are settled, no remaining-slot figure is in force.
+- On what was read, that leaves **10 remaining slots**. It is an accounted total under this rule, not a verified
+  total.
+- Nothing accessible remains unread. The figure is still conditional on the maintainer's own dated inventory
+  declaration (H1), which may add items.
+- Until that declaration is posted and the register update is merged, no remaining-slot figure is in force.
 
 The raw responses are kept with the maintainer, outside the repository.
