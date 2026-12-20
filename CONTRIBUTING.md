@@ -34,8 +34,10 @@ the step's submission card (its page on the site, or `submission` in
 #146).
 
 What can be accepted today: proofs and refutations of the existing open
-steps. No statement reviewer is listed in `reviewers.json` yet, so a new
-statement waits until the maintainer lists one.
+steps. Admission of contributed statements is not enabled
+(`admissions/register.md`), so a new statement waits. Listing a reviewer in
+`reviewers.json` would not change that: only a later dated enabling comment
+on #160 does.
 
 ## What the checker accepts
 
@@ -57,11 +59,10 @@ A pull request is ACCEPTED only when all of these hold:
   contains exactly one definition, of type `Prop`.
 
 For now the maintainer merges accepted contributions by hand, after reading
-the one changed file; automatic merging is switched off while the checker is
-hardened. An accepted lemma is merged only after a reviewer listed in
-`reviewers.json` (kept by the maintainer) other than its author has approved
-it. Anyone else's approval is advice: it helps, but the statement waits for the
-maintainer.
+the one changed file; there is no automatic merging (`scripts/automerge.py` has
+no write path). No approval admits a statement, including one from anyone
+listed in `reviewers.json`: approvals are advice, and a statement waits until
+admission is enabled and the maintainer admits it by hand.
 
 ## Reviewing a statement
 
@@ -73,10 +74,12 @@ plain sentence. Check quantifiers, hypotheses and edge cases; check that the cla
 not vacuous, not a duplicate, and serves its program. Approve only what you
 have checked. Do not review your own proposals from another account.
 
-Every honest review is welcome, but only an approval from a reviewer listed in
-`reviewers.json` opens a statement. Other approvals are advisory, and such a
-statement waits for the maintainer. The maintainer adds reviewers to that list
-by hand.
+Every honest review is welcome, and every approval is advice: none opens a
+statement. A pilot route is drafted and not in force: in the program `gap`, one
+eligible agent approval, from a reviewer in the maintainer's registry
+(`admissions/agent-review/registry.json`, empty) and bound to a review record,
+could support the maintainer's hand admission. Until it is posted and admission
+is enabled, `reviewers.json` is legacy and opens nothing.
 
 ## Reporting a problem with a statement or definition
 

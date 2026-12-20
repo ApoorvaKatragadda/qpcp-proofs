@@ -481,19 +481,25 @@ esac
         return r, (d / "comment").read_text() if (d / "comment").exists() else ""
 
     r, body = run("[]")
-    check("5. no listed reviewer: the bot says the statement waits",
-          r.returncode == 0 and "No reviewer is listed" in body and "cannot open today" in body, (r.stderr, body))
+    check("5. the bot says admission is not enabled, so the statement waits",
+          r.returncode == 0 and "Admission of contributed statements is not enabled" in body and "cannot open today" in body,
+          (r.stderr, body))
     check("5. it says proofs and refutations of existing steps are accepted today",
           "Proofs and refutations of the existing open steps are accepted" in body, body)
     check("5. it gives the statement's title and body, and says not to close the issue",
           "State L7" in body and "Proposal #7" in body and "Do not write `Closes #7`" in body, body)
     check("5. it never says another contributor's approval opens the lemma",
           "approving review opens" not in body.lower(), body)
-    r, body = run('["a", "b"]')
-    check("5. two listed reviewers: the bot says so", r.returncode == 0 and "2 reviewers are listed" in body, (r.stderr, body))
-    r, body = run("[]", api_ok=False)
-    check("5. reviewers.json unreadable: the bot says so and still comments",
-          r.returncode == 0 and "could not read" in body, (r.returncode, r.stderr, body))
+    # A reviewer list changes nothing (agent-review pilot reconciliation): the same reply whether
+    # reviewers.json lists two reviewers or cannot be read, and no listed reviewer is said to open it.
+    r2, body2 = run('["a", "b"]')
+    check("5. two listed reviewers: the same reply, nothing opens", r2.returncode == 0 and body2 == body
+          and "reviewers are listed" not in body2, (r2.stderr, body2))
+    r3, body3 = run("[]", api_ok=False)
+    check("5. reviewers.json unreadable: the same reply, and it still comments",
+          r3.returncode == 0 and body3 == body, (r3.returncode, r3.stderr, body3))
+    check("5. it says every approval is advice and the pilot is not in force",
+          "Every approval is advice" in body and "drafted and not in force" in body, body)
 
 
 # ----------------------------------------------- 6. the manual route, option (b) (#169)

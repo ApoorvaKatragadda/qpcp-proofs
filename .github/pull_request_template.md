@@ -27,4 +27,4 @@ merges, so that someone can prove or refute it. -->
 
 - [ ] This pull request adds exactly one file, `QPCP/Lemmas/L<N>.lean`, and comes from the account that opened issue #<N>.
 - [ ] `lake build QPCP.Lemmas.L<N>` succeeds in a disposable workspace.
-- [ ] I understand it opens only after a reviewer listed in `reviewers.json` approves it, and that none may be listed yet.
+- [ ] I understand that admission of contributed statements is not enabled, so it waits, and that every approval is advice.

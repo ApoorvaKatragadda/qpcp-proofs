@@ -4,6 +4,7 @@
     sandbox_verify.py trusted-build
     sandbox_verify.py record [--only M,M,...] [--shard K/N] [--jobs N] [--replay-only]
     sandbox_verify.py contribution <kind> <ident> <file>
+    sandbox_verify.py witness <ident> <witness-file> [<lemma-file>]
     common options: [--no-sandbox] [--skip-scan-for-tests]
 
 Each invocation works in a directory of its own, never shared and never
@@ -51,6 +52,15 @@ which then execs the sandbox, so no Python runs between fork and exec), and
 every file taken out of a sandbox is size-checked. Every sandboxed step is
 listed in logs/steps.log, for the tests.
 
+`witness` (agent-review pilot) checks a statement's feasibility witness, a hash-bound review
+artifact that is never a file of the record: the gate that decides which files a pull request may
+add (check.PATH_RES) is unchanged. The witness file is scanned like a proof, may import only Mathlib
+and the maintainer-written modules, and goes through the same sandboxed compile, replay, export,
+canonical form and nanoda steps; verify_export.py's `witness` mode then compares its type with the
+existential closure of the statement, derived from the statement's trusted export (main's, for
+S<n>) or verified canonical export (the lemma file given, for a proposed L<n>, which is first
+verified exactly as a lemma contribution). result/witness.json records the verdict.
+
 `record` verifies every contribution in the tree (CI: the maintainer's pull
 requests and verify-main). `contribution` verifies one new file, with the
 merged modules it imports (CI: contributors' pull requests). --no-sandbox runs
@@ -82,10 +92,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TRUSTED_MODULES = ["QPCP.Defs", "QPCP.Qudit", "QPCP.Statements", "QPCP.Promise"]
 FIXED = ["propext", "Classical.choice", "Quot.sound", "Quot", "Quot.mk", "Quot.lift", "Quot.ind", "Not"]
-CONTRIB_FOLDERS = {"lemma": "QPCP/Lemmas", "proof": "QPCP/Proofs", "refutation": "QPCP/Refutations"}
+CONTRIB_FOLDERS = {"lemma": "QPCP/Lemmas", "proof": "QPCP/Proofs", "refutation": "QPCP/Refutations",
+                   # A review artifact, compiled under this module name only in the work directory;
+                   # never read from the tree (tree_modules) and never a path a pull request may add.
+                   "witness": "QPCP/Witnesses"}
+RECORD_KINDS = ("lemma", "proof", "refutation")
 # The verdict of `record --replay-only`. Not an acceptance: see the docstring.
 REPLAYED_ONLY = "REPLAYED-ONLY"
-TARGET_NS = {"lemma": "QPCP.Lemma", "proof": "QPCP.Proof", "refutation": "QPCP.Refutation"}
+TARGET_NS = {"lemma": "QPCP.Lemma", "proof": "QPCP.Proof", "refutation": "QPCP.Refutation", "witness": "QPCP.Witness"}
 
 # Limits for sandboxed steps: (timeout seconds, largest file the step may write).
 LIMITS = {
@@ -504,10 +518,18 @@ class Module:
     def __repr__(self):
         return self.name
 
+    @classmethod
+    def named(cls, name):
+        """A name-only handle, for a trusted reference export that belongs to no file."""
+        m = cls.__new__(cls)
+        m.name = name
+        return m
+
 
 def tree_modules():
     mods = {}
-    for kind, folder in CONTRIB_FOLDERS.items():
+    for kind in RECORD_KINDS:
+        folder = CONTRIB_FOLDERS[kind]
         for path in sorted((ROOT / folder).glob("*.lean")):
             k, ident = check.classify(f"{folder}/{path.name}")
             if k == kind:
@@ -517,7 +539,7 @@ def tree_modules():
 
 
 def contributed(name):
-    return any(name.startswith(f.replace("/", ".") + ".") for f in CONTRIB_FOLDERS.values())
+    return any(name.startswith(CONTRIB_FOLDERS[k].replace("/", ".") + ".") for k in RECORD_KINDS)
 
 
 def closure(selected, mods):
@@ -627,8 +649,9 @@ class Verifier:
         # names the reference always carries, so a target whose own closure lacks them (a plain Nat
         # lemma) is not rejected for their absence. The target is still required by name, kind and
         # exact type in verify_export.py; FIXED holds no project target.
+        extra = ["Exists", "True"] if m.kind == "witness" else []
         ok, why = e.run_sandboxed("export", [e.inside(e.bin / "leanexport"), m.name, "--", target_of(m.kind, m.ident),
-                                             *FIXED],
+                                             *FIXED, *extra],
                                   [export_dir], self.log(m.name, "export"), stdout_path=raw, lean=True)
         shutil.rmtree(export_dir, ignore_errors=True)
         if not ok:
@@ -722,6 +745,8 @@ class Verifier:
                 return
             export = self.canonicalize(m, raw)
             refs, names = [], [*FIXED]
+            if m.kind == "witness":
+                return self.verify_witness(m, export)
             if m.kind == "lemma":
                 ok, out, _ = self.verify_export(m, "verify", "deps", m.ident, export, inputs=[export])
                 if not ok:
@@ -750,6 +775,30 @@ class Verifier:
             m.verdict, m.export, m.references = "ACCEPTED", export, [ref, *refs]
         except Reject as r:
             self.reject(m, str(r))
+
+    def verify_witness(self, m, export):
+        """Called from verify_one's try block: raises Reject, or sets the verdict."""
+        stmt = f"QPCP.Statement.{m.ident}" if m.ident.startswith("S") else f"QPCP.Lemma.{m.ident}"
+        if m.ident.startswith("S"):
+            source, _ = self.trusted_reference(Module.named(f"{m.name}.statement"), [stmt])
+        else:
+            lemma = self.mods.get(module_of("lemma", m.ident))
+            if lemma is None or lemma.verdict != "ACCEPTED" or lemma.export is None:
+                raise Reject(f"its statement {m.ident} is not verified ({lemma.reason if lemma else 'not given'})")
+            source = lemma.export
+        ok, out, _ = self.verify_export(m, "verify", "stmtdeps", stmt, source, inputs=[source])
+        if not ok:
+            raise Reject(out[-1].removeprefix("REJECTED: "))
+        deps = [d for d in out if d]
+        if len(deps) > MAX_DEPS:
+            raise Reject(f"the statement refers to more than {MAX_DEPS} constants")
+        ref, names_file = self.trusted_reference(m, [*FIXED, "Exists", "True", *deps])
+        self.nanoda(m, export)
+        ok, out, _ = self.verify_export(m, "verify", "witness", m.ident, export, ref, names_file, source,
+                                        inputs=[export, ref, names_file, source])
+        if not ok or out[-1] != f"ACCEPTED: witness {m.ident}":
+            raise Reject(out[-1].removeprefix("REJECTED: "))
+        m.verdict, m.export, m.references = "ACCEPTED", export, [ref, source]
 
     def verify_all(self, names, replay_only=False):
         order = sorted(names, key=lambda n: (self.mods[n].kind != "lemma", n))
@@ -909,7 +958,7 @@ def write_evidence(env, opts, selected, mods, locations=None):
 
 
 def cmd_contribution(env, opts, kind, ident, file):
-    if kind not in CONTRIB_FOLDERS:
+    if kind not in RECORD_KINDS:  # a witness is never a contribution: see `witness`
         raise Fault("kind must be proof, refutation or lemma")
     if not re.fullmatch(r"S\d{3,6}|L\d{1,9}", ident) or (kind == "lemma" and not ident.startswith("L")):
         raise Fault(f"bad id: {ident}")
@@ -953,12 +1002,128 @@ def cmd_contribution(env, opts, kind, ident, file):
     return 1
 
 
+def scan_witness(ident, data):
+    """The source checks for a witness file: the proof scanner's forbidden constructs, imports of
+    Mathlib and the maintainer-written modules only (so no proof, refutation or lemma of the record
+    can be used), and the one required theorem."""
+    try:
+        code = check.strip_comments(data.decode("utf-8"))
+    except UnicodeDecodeError:
+        raise check.Rejected("the witness file is not valid UTF-8")
+    for line in code.splitlines():
+        mm = re.match(r"^\s*(?:public\s+|private\s+|meta\s+)*import\s+(.*)$", line)
+        for mod in (mm.group(1).split() if mm else []):
+            if not check.LEMMA_IMPORT_RE.match(mod):
+                raise check.Rejected(f"import of `{mod}` is not allowed in a witness file")
+    reason = check.forbidden_construct(code, "proof")
+    if reason:
+        raise check.Rejected(f"{reason} is not allowed in a witness file")
+    if not re.search(rf"\btheorem\s+(QPCP\.Witness\.)?{ident}\b", code):
+        raise check.Rejected(f"the file must declare `theorem QPCP.Witness.{ident}`")
+
+
+def _git_tree_id(path):
+    """The Git tree id that `path` would have if committed as it is: computed from the files themselves, with no
+    process started (so it is the tree actually run, not the last commit's). .git, __pycache__ and .DS_Store are skipped
+    (never recorded or ignored by the repository); any other uncommitted change gives a different id, which then matches no record."""
+    entries = []
+    for e in os.scandir(path):
+        if e.name in (".git", "__pycache__", ".DS_Store"):
+            continue
+        if e.is_symlink():
+            mode, data = b"120000", hashlib.sha1(b"blob %d\0" % len(os.readlink(e.path).encode()) + os.readlink(e.path).encode()).digest()
+        elif e.is_dir():
+            sub = _git_tree_id(e.path)
+            if sub is None:
+                continue
+            mode, data = b"40000", bytes.fromhex(sub)
+        else:
+            body = Path(e.path).read_bytes()
+            mode = b"100755" if os.access(e.path, os.X_OK) else b"100644"
+            data = hashlib.sha1(b"blob %d\0" % len(body) + body).digest()
+        entries.append((e.name.encode() + (b"/" if mode == b"40000" else b""), mode, e.name.encode(), data))
+    if not entries:
+        return None
+    body = b"".join(m + b" " + n + b"\0" + d for _, m, n, d in sorted(entries))
+    return hashlib.sha1(b"tree %d\0" % len(body) + body).hexdigest()
+
+
+def checker_versions():
+    """The toolchain, Mathlib revision and scripts tree of this checkout (None where unavailable)."""
+    tc = ROOT / "lean-toolchain"
+    try:
+        mathlib = next(p["rev"] for p in json.loads((ROOT / "lake-manifest.json").read_text())["packages"]
+                       if p.get("name") == "mathlib")
+    except (OSError, ValueError, KeyError, StopIteration):
+        mathlib = None
+    try:
+        tree = _git_tree_id(ROOT / "scripts")
+    except OSError:
+        tree = None
+    return {"toolchain": tc.read_text().strip() if tc.is_file() else None, "mathlib": mathlib, "scriptsTree": tree}
+
+
+def cmd_witness(env, opts, ident, file, lemma_file=None):
+    if not re.fullmatch(r"S\d{3,6}|L\d{1,9}", ident):
+        raise Fault(f"bad id: {ident}")
+    if ident.startswith("S") and lemma_file:
+        raise Fault("a lemma file is given only for an L<n> statement")
+    new = Module("witness", ident, Path(file))
+    if not opts["skip_scan"]:
+        scan_witness(ident, new.data)
+    env.setup()
+    env.trusted_build()
+    mods = tree_modules()
+    mods[new.name] = new
+    needed = {new.name}
+    if ident.startswith("L"):
+        lname = module_of("lemma", ident)
+        if lemma_file:
+            if lname in mods:
+                raise Fault(f"QPCP/Lemmas/{ident}.lean is in the tree; do not give a lemma file")
+            if not opts["skip_scan"]:
+                check.scan_source("lemma", ident, path=lemma_file)
+            mods[lname] = Module("lemma", ident, Path(lemma_file))
+        if lname not in mods:
+            print(f"REJECTED: there is no statement {ident}")
+            return 1
+        needed |= closure([lname], mods)
+    v = Verifier(env, mods, opts["jobs"])
+    v.compile_all(needed)
+    if ident.startswith("L"):
+        v.verify_all([module_of("lemma", ident)])
+    if new.verdict is None:
+        v.verify_one(new)
+    (env.work / "result" / "witness.json").write_text(json.dumps({
+        "kind": "witness", "ident": ident, "verdict": new.verdict, "reason": new.reason,
+        "witnessBlob": hashlib.sha1(b"blob %d\0" % len(new.data) + new.data).hexdigest(),
+        "witnessSha256": hashlib.sha256(new.data).hexdigest(),
+        "statementBlob": (hashlib.sha1(b"blob %d\0" % len(mods[module_of('lemma', ident)].data)
+                                       + mods[module_of('lemma', ident)].data).hexdigest()
+                          if ident.startswith("L") else None),
+        # The versions that ran this check, for the agent-review record (scripts/agent_review.py compares them).
+        **checker_versions(),
+    }))
+    if new.verdict == "ACCEPTED":
+        print(f"ACCEPTED: witness {ident}")
+        return 0
+    print(log_safe(f"REJECTED: {new.reason}"))
+    return 1
+
+
+PREVIEW_LIMIT = 20000   # the longest rendering a review may rely on (agent_review.PREVIEW_LIMIT, tested equal)
+PREVIEW_READ = 200_000  # printer output read; anything longer cannot be confirmed complete
+
+
 def write_preview(env, m):
     """The kernel's own rendering of a verified statement, for the reviewer.
 
     nanoda_bin, in a sandbox of its own, prints the declaration from the
     verified canonical export; the statement-preview workflow posts it on the
-    pull request."""
+    pull request. statement-preview.json says whether the rendering is
+    complete: one over PREVIEW_LIMIT, or longer than the output read, is cut
+    for display with a visible marker and marked incomplete, and a review
+    decision cannot rely on it."""
     cfg = env.work / "ref" / "preview.nanoda.json"
     out = env.work / "result" / "statement-preview.txt"
     cfg.write_text(json.dumps({
@@ -973,10 +1138,24 @@ def write_preview(env, m):
     raw = env.capture_path("preview.out")
     ok, _ = env.run_sandboxed("preview", [env.inside(env.bin / "nanoda_bin"), env.inside(cfg)], [d],
                               env.log_path("preview.log"), stdout_path=raw, ro=[cfg, m.export])
-    text = read_head(raw, 200_000) if ok else ""
+    text = read_head(raw, PREVIEW_READ) if ok else ""
+    whole = ok and raw.is_file() and raw.stat().st_size <= PREVIEW_READ
     # Keep only the statement itself (the axioms follow it, separated by a blank line).
-    text = text.split("\n\n")[0].strip()[:20000]
-    out.write_text((text or "(the kernel could not render this statement)") + "\n")
+    statement = text.split("\n\n")[0].strip()
+    complete = bool(whole and statement and len(statement) <= PREVIEW_LIMIT)
+    if complete:
+        shown = statement
+    elif statement:
+        # Never a silent slice: the display copy says it is cut, and the metadata says it is not complete.
+        # Cut early enough that the marker survives the comment's own display limit (also PREVIEW_LIMIT).
+        shown = (statement[:PREVIEW_LIMIT - 200] + "\n… [truncated for display: not a complete rendering; "
+                 f"{len(statement) if whole else 'more than ' + str(len(statement))} characters, "
+                 f"the supported limit is {PREVIEW_LIMIT}]")
+    else:
+        shown = "(the kernel could not render this statement)"
+    out.write_text(shown + "\n")
+    (env.work / "result" / "statement-preview.json").write_text(json.dumps({
+        "complete": complete, "characters": len(shown), "limit": PREVIEW_LIMIT}))
 
 
 def main(argv):
@@ -1021,6 +1200,8 @@ def main(argv):
             return cmd_record(env, opts)
         if len(rest) == 4 and rest[0] == "contribution":
             return cmd_contribution(env, opts, rest[1], rest[2], rest[3])
+        if len(rest) in (3, 4) and rest[0] == "witness":
+            return cmd_witness(env, opts, *rest[1:])
     except check.Rejected as e:  # a contribution file that is not a safe, regular file
         print(log_safe(f"REJECTED: {e}"))
         return 1
