@@ -1,0 +1,47 @@
+name: automerge-writer
+
+# DISABLED. The proof-automerge writer (automerge/DESIGN.md). Nothing here can
+# merge, enqueue, dispatch or write:
+#   - the only trigger is a manual dispatch;
+#   - every permission below is read-only;
+#   - the `send` job is `if: false`, and scripts/automerge_writer.py offers no
+#     command that sends (only `plan`, which is read-only);
+#   - automerge/enable.json says enabled: false with allowance 0.
+# The permissions the send job WOULD need (contents: write for the ledger ref,
+# pull-requests: write to enqueue, actions: write to dispatch follow-ups) are a
+# separate, reviewed decision, as is turning on the merge queue for main.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: read
+
+concurrency:
+  group: automerge-writer
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: What one writer run would do (read-only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/automerge_writer.py plan
+
+  send:
+    needs: plan
+    if: false  # disabled: there is no send path in this package
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "disabled"
