@@ -175,11 +175,11 @@ maintainer's record check (formerly `check.py all`), `verify-main`'s
 each of the four, that a merged file with build-time code cannot reach the
 host or alter a later verdict.
 
-Automatic merging nevertheless stays forced to dry-run: turning it on is
-your decision, and "Known limits of the checker" lists what the sandbox does
-not cover. To enable it, remove the forced `--dry-run` and the `if: false`
-in `.github/workflows/automerge.yml`, and set its `permissions` back to
-`write` (they are read-only while it is a dry run).
+Automatic merging stays off, and "Known limits of the checker" lists what
+the sandbox does not cover. `scripts/automerge.py` has no write path and
+refuses to run without `--dry-run`: removing the flags or the `if: false` in
+`.github/workflows/automerge.yml` would not make it merge. Any future merger is
+a separate, reviewed component with its own activation decision.
 
 ### The required check
 
@@ -235,8 +235,9 @@ The ruleset itself: `gh api repos/qpcpconjecture/qpcp-proofs/rules/branches/main
 - `sandbox_verify.py record --replay-only` accepts nothing: its verdict is
   `REPLAYED-ONLY` and its exit code 3 when every replay passed.
 
-Once enabled, the `automerge` workflow runs after every check, review and
-claim (and hourly as a backstop), and merges a pull request only if it adds exactly one contribution
+The `automerge` workflow is a report only (no write path). The rules it reports
+on, for a future reviewed merger, are: it runs after every check, review and
+claim (and hourly as a backstop), and would merge a pull request only if it adds exactly one contribution
 file, the `check` workflow succeeded on its current head commit, and the step
 rules in `scripts/automerge.py` hold. It merges proofs and refutations only. Because such a pull request
 changes no other file, the check that ran on it was main's own. A pull request
@@ -261,9 +262,23 @@ row and is not listed as a proposal, even while its issue still carries
 
 `scripts/automerge.py` never merges a statement, whatever its reviews (#160).
 Approvals, including from anyone listed in `reviewers.json`, are advice: no
-approval opens a statement. `reviewers.json` and `accepting.statementReviewers`
-in `status.json` are legacy, still read by `proposal.yml`; `accepting.statements`
-is `false`.
+approval opens a statement. A pilot route (agent-reviewed statements in the
+program `gap`: one eligible approval from a reviewer in
+`admissions/agent-review/registry.json`, bound to a review record checked by
+`scripts/agent_review.py` against the evidence you capture by `CAPTURE.md`,
+with a kernel-checked feasibility witness from `scripts/sandbox_verify.py
+witness`, and your hand merge) is drafted and not in force; the registry is
+empty and records no effective policy. A decision rests on that captured
+evidence and your recorded final reread, not on a continuous check of GitHub;
+maintainer-origin proposals stay held until a trusted capture route for them
+is specified. Under it, the audit of the first ten is an agent audit by a third
+declared operator: a weaker assurance, labelled as such, and not a specialist
+review. The ten-attempt allowance is cumulative and does not refill, and
+widening it, or admitting statements automatically, still needs the
+identified qualified person's review. `reviewers.json` and
+`accepting.statementReviewers` in `status.json` are legacy: nothing reads them
+to decide anything (`proposal.yml` no longer reads `reviewers.json`);
+`accepting.statements` is `false`.
 
 When it is enabled, admission will be your act alone, as set out in the #160
 plan (revision 2, section 1.4), and only after the dated policy replacement is
@@ -276,9 +291,8 @@ compare that, not only the source, with the `PLAIN:` sentence.
 Your own pull requests that change other files are not merged
 automatically. Review and merge them yourself.
 
-To see what it would merge, run the `automerge` workflow by hand; while it
-is dry-run only, every run is a report. Once enabled, pause it by disabling
-the workflow in the Actions tab.
+To see what it would merge, run the `automerge` workflow by hand; every run
+is a report, since it has no write path.
 
 The `verify-main` workflow re-checks the whole record after every push to
 main (and every six hours as a backstop). If it fails, find the offending file in its log, revert that commit, and add

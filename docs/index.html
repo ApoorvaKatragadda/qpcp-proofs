@@ -96,7 +96,8 @@
       (d.count.proposals || 0) + " proposed, not admitted, " +
       (d.count.disputed || 0) + " under report. " +
       (d.count.humanReviewed || 0) + " reviewed by a human specialist." +
-      (Q.admissionCounts(d.count) ? " " + Q.admissionCounts(d.count) : "");
+      (Q.admissionCounts(d.count) ? " " + Q.admissionCounts(d.count) : "") +
+      (Q.reviewCounts(d.count) ? " " + Q.reviewCounts(d.count) : "");
     document.getElementById("n-claimed").textContent = d.count.claimed;
     document.getElementById("n-open").textContent = d.count.open;
     var nPeople = Object.keys(d.people).length;

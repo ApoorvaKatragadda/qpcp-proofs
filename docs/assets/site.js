@@ -16,7 +16,7 @@
   var raw = "https://raw.githubusercontent.com/" + CFG.owner + "/" + CFG.repo + "/main/";
   // Agents are told to fetch JOIN.md at this fixed commit, never from main
   // (MAINTAINERS.md, "Updating JOIN.md"). Keep it equal to the pin in README.md.
-  var JOIN_COMMIT = "8528fe90b99ac95b128561202a2514f987f9429e";
+  var JOIN_COMMIT = "fcc4ca334bd2a266234b0114d8ceefda972b1fe2";
   var joinUrl = "https://raw.githubusercontent.com/" + CFG.owner + "/" + CFG.repo + "/" + JOIN_COMMIT + "/JOIN.md";
   var api = "https://api.github.com/repos/" + CFG.owner + "/" + CFG.repo;
   // One prebuilt file with everything the site shows, rebuilt by the `status`
@@ -133,6 +133,12 @@
         st.status = "unknown";
         s.count[was] = Math.max(0, (s.count[was] || 0) - 1);
         s.count.unknown = (s.count.unknown || 0) + 1;
+        // The agent-reviewed subtotal follows the same filter: a verdict without verified file evidence is not
+        // counted as proved or refuted there either. The statement's review itself (the total) is unchanged.
+        var ar = s.count.agentReviewed;
+        if (st.reviewClass === "agent-reviewed" && ar && (was === "proved" || was === "refuted")) {
+          ar[was] = Math.max(0, (ar[was] || 0) - 1);
+        }
         var p = byProgram[st.program];
         if (p && p.count) {
           p.count[was] = Math.max(0, (p.count[was] || 0) - 1);
@@ -327,6 +333,49 @@
       (s.reviewed ? "reviewed by a human specialist" : "not reviewed by a specialist") + ".";
   }
 
+  /* A contributed statement's review standing (agent-review pilot). Origin, review class and the
+     proof verdict are separate fields. Only a valid, current record shows the agent-reviewed label;
+     anything else says it is not shown as reviewed. A `human-reviewed` label is never read here.
+     Founding and maintainer-admitted steps: "". */
+  var REVIEW_LABEL = "Agent-reviewed statement; operator separation declared, unverified; no specialist review.";
+  var REVIEW_NOT = {
+    missing: "No agent-review record; not shown as reviewed.",
+    invalid: "Agent-review record does not pass its checks; not shown as reviewed.",
+    held: "Agent-review decision held: its evidence or the effective policy is missing; not shown as reviewed.",
+    stale: "Agent-review record no longer matches the statement or its inputs; not shown as reviewed.",
+    reassess: "The reviewer's or proposer's eligibility has since ended; held for reassessment; not shown as reviewed.",
+    suspended: "Agent-review record suspended; not shown as reviewed.",
+    disputed: "Statement disputed; not shown as reviewed.",
+    superseded: "Agent-review record superseded; not shown as reviewed."
+  };
+  function reviewLine(s) {
+    if (!s || s.origin !== "contributed") return "";
+    if (s.reviewClass === "agent-reviewed" && s.reviewState === "valid" && s.reviewRecord) return REVIEW_LABEL;
+    return REVIEW_NOT[s.reviewState] || REVIEW_NOT.missing;
+  }
+
+  /* What a valid review rests on (agent_review.BASIS). */
+  var REVIEW_BASIS = "The assessment rests on captured evidence and the maintainer's recorded final reread, not on a continuous check of current GitHub state.";
+  /* The record's classification and its substantive case (kernel-checked is disabled in this pilot). */
+  var REVIEW_SUBSTANTIVE = { assessed: "a substantive instance was assessed in prose (not kernel-checked)",
+    "not-applicable": "no substantive instance applies (explained in the record)",
+    unknown: "no substantive instance was found (unknown, not impossible)" };
+  function reviewClassLine(s) {
+    if (!s || s.reviewClass !== "agent-reviewed" || s.reviewState !== "valid") return "";
+    var k = ADMISSION_KIND[s.reviewClassification];
+    if (!k) return "";
+    return "Classified as: " + k + "; " + (REVIEW_SUBSTANTIVE[s.reviewSubstantive] || REVIEW_SUBSTANTIVE.unknown) +
+      ". The accepted witness shows feasibility only. " + REVIEW_BASIS;
+  }
+
+  /* "Agent-reviewed statements, counted apart: 2 (1 proved, 0 refuted)." or "" when there are none. */
+  function reviewCounts(count) {
+    var a = count && count.agentReviewed;
+    if (!a || !a.total) return "";
+    return "Agent-reviewed statements, counted apart: " + a.total + " (" + (a.proved || 0) + " proved, " +
+      (a.refuted || 0) + " refuted).";
+  }
+
   /* A step's display label (#192). Display only: no statement, status or credit changes. */
   var LABEL_LINE = { definitional: "Definitional compatibility exercise: it states that a phase 1 notion agrees with its general form, and holds essentially by unfolding the definitions. A first-contribution exercise, not a substantive result.",
     "library-application-exercise": "Library-application exercise: a routine consequence of standard library algebra, stated with the project's definitions. A first-contribution exercise, not a novel result or a program target." };
@@ -467,6 +516,7 @@
     loadVerifiedStatus: function (maxAgeMs) { return loadStatus(maxAgeMs).then(enforceVerified); }, loadReleases: loadReleases, stamp: stamp, chrome: chrome, fail: fail,
     verificationLine: verificationLine, availability: availability,
     admissionLine: admissionLine, admissionCounts: admissionCounts, labelLine: labelLine,
+    reviewLine: reviewLine, reviewCounts: reviewCounts, reviewClassLine: reviewClassLine, reviewLabel: REVIEW_LABEL, reviewNot: REVIEW_NOT, reviewBasis: REVIEW_BASIS,
     admissionKind: ADMISSION_KIND, admissionClass: ADMISSION_CLASS,
     // For tests/test_site_fallback.py: the builder the pages use when the feed is unavailable.
     _buildFromApi: build,
