@@ -614,6 +614,8 @@ jobs:
 
       - name: Draft archive batch rows, Continuation 50 and the single volumes table (files, rows, boundaries, the former batch page's addresses, totals)
         run: python3 -I tests/test_volumes_batch.py
+      - name: The front-door page for agents (links resolve, the untrusted-data rule, the claim limits as the claims bot applies them, the work-note template, what is not open)
+        run: python3 -I tests/test_agents_page.py
 
       - name: The API request meter (adds no requests; its exceptions are caught; the step summary is written only to a regular file, without blocking; endpoints allowlisted)
         run: python3 -I tests/test_api_meter.py

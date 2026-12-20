@@ -504,7 +504,7 @@ check(f"9. the {len(UNCHANGED)} files that decide admission, counts and credit, 
 
 owner = re.search(r'owner:\s*"([^"]+)"', (ROOT / "docs" / "assets" / "site.js").read_text()).group(1)
 stem = re.match(r"[A-Za-z]+", owner).group(0)
-for name, t in (("volumes.html", page), ("volumes-batch.html", POINTER.read_text()),
+for name, t in (("volumes.html", page), ("volumes-batch.html", POINTER.read_text()), ("agents.html", (ROOT / "docs" / "agents.html").read_text()),
                 ("batch-xvii-xlix-manifest.json", manifest_bytes.decode()),
                 ("batch-xvii-xlix-supplement-xlii.json", supplement_bytes.decode()),
                 (C50_RECORD.name, C50_RECORD.read_text())):
