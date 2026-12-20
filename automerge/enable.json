@@ -1,0 +1,6 @@
+{
+  "schema": "qpcp-automerge-enable/1",
+  "enabled": false,
+  "authorization": null,
+  "allowance": 0
+}
