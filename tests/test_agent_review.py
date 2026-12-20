@@ -9,33 +9,33 @@ fixture world in which the good record is `valid`; every case changes one thing.
 
   1. Main: the registry is valid, EMPTY, says declarations are unverified, and has no effective policy (so no
      record could be valid); no review record or evidence exists; `validate` on main reports `missing`.
-  2. Registry (R2, R3): one entry per account, whatever the order; explicit non-overlapping periods, in any
+  2. Registry (chronology, robustness): one entry per account, whatever the order; explicit non-overlapping periods, in any
      order; a malformed or impossible instant is a validation error, never an exception.
-  3. Eligibility and chronology (R2), at the approval and at the decision: a proposer declaration after the
+  3. Eligibility and chronology (chronology), at the approval and at the decision: a proposer declaration after the
      approval holds; a decision after the reviewer's revocation, or before the approval, fails; a reviewer
      revoked after the decision is `reassess`, never valid; same account / operator / shared control
      disqualify; maintainer-origin needs a non-maintainer operator; reordered registries give the same verdict.
   4. Records (schema): bare approvals and placeholder headings fail; classification and the feasibility /
      substantive distinction (a program target needs an assessed substantive instance; `kernel-checked` is
      disabled in this pilot, so a copied or foreign feasibility receipt can never give a stronger label).
-  5. Evidence (R1): the reviewer's probes - an unrelated rendering with its own hash, arbitrary head / base /
+  5. Evidence: probes - an unrelated rendering with its own hash, arbitrary head / base /
      checker / Mathlib values, a typed APPROVED without a matching receipt, a witness result with other
      versions - are `invalid`; missing evidence is `held`; predecessors must be kept; inputs and PROGRAM /
      PLAIN changes are `stale`; changing only registryVersion never revalidates. The review-time registry,
-     read from Git at the recorded registryCommit, must itself authorize the approval (R1c); every maintainer
-     module and the toolchain/manifest are inputs whatever the import spelling (R1a); an incomplete or
-     over-limit rendering holds, through the real producer (R1d); maintainer-origin proposals are held.
+     read from Git at the recorded registryCommit, must itself authorize the approval (review-time registry); every maintainer
+     module and the toolchain/manifest are inputs whatever the import spelling (inputs); an incomplete or
+     over-limit rendering holds, through the real producer (rendering completeness); maintainer-origin proposals are held.
   6. Display: only `valid` shows the label (with its classification line); every other state is "not shown as
      reviewed"; the site's texts are the feed's; the record link is pinned to the judged commit.
   7. Feed (real builder): PROGRAM / PLAIN mismatch is stale; a malformed date invalidates only its row; a
      `human-reviewed` label changes nothing; every S step is unchanged.
-  8. Site counts (R4): the verification filter removes unverified proofs and refutations from the agent-reviewed
+  8. Site counts (counts): the verification filter removes unverified proofs and refutations from the agent-reviewed
      subtotal as well, keeping the review total (Node, or JavaScriptCore where Node is absent).
   9. The scripts tree id recorded with a witness result equals Git's own tree id.
- 10. Review 2: every maintainer module is an input whatever the import spelling (R1a); `kernel-checked` is
-     disabled, so a copied or foreign feasibility receipt never strengthens a label (R1b); the review-time registry
-     at the recorded commit must authorize the approval, and a later revocation keeps valid history (R1c); the real
-     preview producer marks an over-limit rendering incomplete and the assessor holds it (R1d); maintainer-origin
+ 10. Pilot revision 2: every maintainer module is an input whatever the import spelling (inputs); `kernel-checked` is
+     disabled, so a copied or foreign feasibility receipt never strengthens a label (substantive case); the review-time registry
+     at the recorded commit must authorize the approval, and a later revocation keeps valid history (review-time registry); the real
+     preview producer marks an over-limit rendering incomplete and the assessor holds it (rendering completeness); maintainer-origin
      proposals are held; the display states what a valid review rests on.
 """
 import copy
@@ -257,11 +257,11 @@ for bad in ("2026-99-18T00:00:00Z", "2026-02-30T00:00:00Z", "2026-12-18T25:00:00
     try:
         p = ar.registry_problems(g)
         st, pb = assess(GOOD, EV, ACT, reg=g)
-        check(f"2. R3 probe: a malformed or impossible registry instant {bad!r} is a validation error, never an exception",
+        check(f"2. robustness probe: a malformed or impossible registry instant {bad!r} is a validation error, never an exception",
               any("instant" in x for x in p) and st == "invalid", (p, st))
     except Exception as e:  # noqa: BLE001
-        check(f"2. R3 probe: a malformed or impossible registry instant {bad!r} is a validation error, never an exception", False, repr(e))
-check("2. R3: an impossible policy instant is a validation error", bool(ar.registry_problems(mutate(REG, ("policy", "effective"), "2026-13-01T00:00:00Z"))))
+        check(f"2. robustness probe: a malformed or impossible registry instant {bad!r} is a validation error, never an exception", False, repr(e))
+check("2. robustness: an impossible policy instant is a validation error", bool(ar.registry_problems(mutate(REG, ("policy", "effective"), "2026-13-01T00:00:00Z"))))
 
 # 3. eligibility and chronology -------------------------------------------------------------------
 A, D = T(20), T(20, "12:00:00")
@@ -301,7 +301,7 @@ check("3. probe: an approval given before revocation cannot support a decision a
 st, pb = assess(mutate(GOOD, ("proposer", "githubId"), 9000105), EV, ACT)
 check("3. probe: a proposer declaration dated after the review and decision holds the decision", st == "held", (st, pb))
 st, pb = assess(mutate(GOOD, ("decided",), T(19, "23:00:00")), EV, ACT)
-check("3. probe: a decision dated before the approval is invalid", st == "invalid" and "chronology" in pb[0], (st, pb))
+check("3. probe: a decision earlier than its approval is invalid", st == "invalid" and "chronology" in pb[0], (st, pb))
 st, pb = assess(mutate(GOOD, ("reread", "at"), T(20, "13:00:00")), EV, ACT)
 check("3. a reread after the decision is invalid", st == "invalid", (st, pb))
 st, pb = assess(mutate(GOOD, ("decided",), T(26)), EV, ACT)
@@ -366,7 +366,7 @@ s113 = mutate(mutate(GOOD, ("witness", "feasibility"), {"description": "The empt
 check("4. an S113-style empty feasibility witness with substantive `unknown` can be an exercise but never a program target",
       not ar.record_problems(s113) and bool(ar.record_problems(mutate(s113, ("classification",), "program-target"))))
 
-# 5. evidence (R1) ---------------------------------------------------------------------------------
+# 5. evidence (evidence) ---------------------------------------------------------------------------------
 check("5. a schema-valid record is not by itself a supported decision: with no evidence it is held",
       not ar.record_problems(GOOD) and assess(GOOD, {}, ACT)[0] == "held")
 for name in ("statement-preview.zip", "witness.json", "approval.json"):
@@ -444,9 +444,9 @@ for desc, rec in (("garbage", {"schema": ar.RECORD_SCHEMA, "statement": 5}), ("a
                   ("an impossible date", mutate(GOOD, ("decided",), "2026-12-32T00:00:00Z"))):
     try:
         st, _ = assess(rec, EV, ACT)
-        check(f"5. R3: {desc} gives `invalid`, not an exception", st == "invalid", st)
+        check(f"5. robustness: {desc} gives `invalid`, not an exception", st == "invalid", st)
     except Exception as e:  # noqa: BLE001
-        check(f"5. R3: {desc} gives `invalid`, not an exception", False, repr(e))
+        check(f"5. robustness: {desc} gives `invalid`, not an exception", False, repr(e))
 
 # 6. display ------------------------------------------------------------------------------------
 show = lambda rec, ev=EV, act=ACT, **kw: ar.review_of("L900901", rec, REG, actual=act, ev=lambda n: ev.get(n), git=FakeGit(), now=NOW,
@@ -518,7 +518,7 @@ for doc, name in ((plain_doc, "without"), (labelled, "with a human-reviewed labe
           and a["reviewRecordCommit"] == "c" * 40 and a["reviewClassification"] == "exercise" and a["reviewed"] is False, a)
     for sid, state, desc in (("L905", "missing", "no record"), ("L906", "stale", "PLAIN differs from the record (probe)"),
                              ("L907", "stale", "PROGRAM differs from the record (probe)"),
-                             ("L908", "invalid", "R3: a malformed decision date, this row only"), ("L909", "held", "no evidence")):
+                             ("L908", "invalid", "robustness: a malformed decision date, this row only"), ("L909", "held", "no evidence")):
         x = row(doc, sid)
         check(f"7. ({name}) {sid} {desc}: {state}, not reviewed", x and x["reviewState"] == state and x["reviewClass"] == "none"
               and x["reviewed"] is False, x and (x["reviewState"], x.get("reviewProblems")))
@@ -539,7 +539,7 @@ try:
 except (TypeError, ValueError) as e:
     check("7. the feed stays serializable", False, repr(e))
 
-# 8. site counts (R4) ---------------------------------------------------------------------------------
+# 8. site counts (counts) ---------------------------------------------------------------------------------
 DRIVER = r"""
 var feed = {
   steps: [{id:'L1', program:'gap', status:'proved', verified:null, origin:'contributed', reviewClass:'agent-reviewed', reviewState:'valid'},
@@ -570,9 +570,9 @@ if r is not None:
         out = json.loads(r.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         out = {"error": r.stdout + r.stderr}
-    check("8. R4 probe: unverified proved and refuted rows leave the agent-reviewed subtotal; the verified proof stays; the total is kept",
+    check("8. counts probe: unverified proved and refuted rows leave the agent-reviewed subtotal; the verified proof stays; the total is kept",
           out.get("a") == {"total": 3, "proved": 1, "refuted": 0} and out.get("proved") == 1 and out.get("refuted") == 0, out)
-    check("8. R4: the displayed subtotal agrees", out.get("line") == "Agent-reviewed statements, counted apart: 3 (1 proved, 0 refuted).", out)
+    check("8. counts: the displayed subtotal agrees", out.get("line") == "Agent-reviewed statements, counted apart: 3 (1 proved, 0 refuted).", out)
 
 
 # 9. The scripts tree id recorded with a witness result is Git's own tree id, computed without a process.
@@ -611,8 +611,8 @@ else:
     print("  skip  9. scripts/ has uncommitted changes or no Git here; the fixture comparison above still ran")
 
 
-# 10. Review 2 findings: inputs (R1a), the substantive case (R1b), the review-time registry (R1c), the rendering's
-#     completeness (R1d), and maintainer-origin proposals.
+# 10. Pilot revision 2: inputs, the substantive case, the review-time registry, the rendering's
+#     completeness and maintainer-origin proposals.
 cspec = importlib.util.spec_from_file_location("check_for_review", ROOT / "scripts" / "check.py")
 ck = importlib.util.module_from_spec(cspec)
 cspec.loader.exec_module(ck)
@@ -636,30 +636,30 @@ with tempfile.TemporaryDirectory() as td:
             scanned = f"{type(e).__name__}: {e}"
         (t / "QPCP" / "Lemmas" / "L900901.lean").write_text(src)
         before = ar.actual_of(t, "L900901")["inputs"]
-        check(f"10. R1a ({label}, scanner: {scanned[:40]}): every maintainer module, the toolchain and the manifest are inputs",
+        check(f"10. inputs ({label}, scanner: {scanned[:40]}): every maintainer module, the toolchain and the manifest are inputs",
               set(before) == set(ar.REQUIRED_INPUTS) and None not in before.values(), before)
         defs = t / "QPCP" / "Defs.lean"
         keep = defs.read_bytes()
         defs.write_bytes(keep + b"\n-- changed upstream input\n")
         after = ar.actual_of(t, "L900901")["inputs"]
         defs.write_bytes(keep)
-        check(f"10. R1a ({label}): a change to Defs, reached only through Qudit, changes the inputs",
+        check(f"10. inputs ({label}): a change to Defs, reached only through Qudit, changes the inputs",
               after["QPCP/Defs.lean"] != before["QPCP/Defs.lean"] and after["QPCP/Qudit.lean"] == before["QPCP/Qudit.lean"])
     (t / "QPCP" / "Promise.lean").unlink()
-    check("10. R1a: a required module missing on the tree is recorded as missing",
+    check("10. inputs: a required module missing on the tree is recorded as missing",
           ar.actual_of(t, "L900901")["inputs"]["QPCP/Promise.lean"] is None)
 st, pb = assess(GOOD, EV, dict(ACT, inputs=dict(INPUTS, **{"QPCP/Defs.lean": "f" * 40})))
-check("10. R1a: a changed transitive dependency (Defs) makes the decision stale", st == "stale", (st, pb))
+check("10. inputs: a changed transitive dependency (Defs) makes the decision stale", st == "stale", (st, pb))
 st, pb = assess(GOOD, EV, dict(ACT, inputs=dict(INPUTS, **{"QPCP/Promise.lean": None})))
-check("10. R1a: a required input missing now holds", st == "held" and "missing" in " ".join(pb), (st, pb))
-check("10. R1a: a record that omits a maintainer module is malformed",
+check("10. inputs: a required input missing now holds", st == "held" and "missing" in " ".join(pb), (st, pb))
+check("10. inputs: a record that omits a maintainer module is malformed",
       ar.record_problems(mutate(GOOD, ("inputs", "QPCP/Promise.lean"), KeyError)) != [])
 
 r = mutate(mutate(GOOD, ("classification",), "program-target"), ("witness", "substantive"),
            {"status": "kernel-checked", "description": "A nondegenerate substantive case, claimed by the record.",
             "artifactSha256": sha(EV["witness.json"])})
 st, pb = assess(r, dict(EV, **{"substantive.json": EV["witness.json"]}), ACT)
-check("10. R1b probe: the feasibility receipt copied as a kernel-checked substantive one never gives a program target",
+check("10. substantive case probe: the feasibility receipt copied as a kernel-checked substantive one never gives a program target",
       st != "valid" and "disabled" in " ".join(pb), (st, pb))
 other = json.dumps({"kind": "witness", "ident": "L999999", "verdict": "ACCEPTED", "statementBlob": "0" * 40,
                     "toolchain": "unrelated", "scriptsTree": "0" * 40}).encode()
@@ -667,30 +667,30 @@ r = mutate(mutate(GOOD, ("classification",), "program-target"), ("witness", "sub
            {"status": "kernel-checked", "description": "A substantive instance, claimed to have been checked.",
             "artifactSha256": sha(other)})
 st, pb = assess(r, dict(EV, **{"substantive.json": other}), ACT)
-check("10. R1b probe: a receipt naming another statement never gives a stronger label", st != "valid", (st, pb))
-check("10. R1b: assessed, unknown and not-applicable remain", set(ar.SUBSTANTIVE) == {"assessed", "unknown", "not-applicable"})
+check("10. substantive case probe: a receipt naming another statement never gives a stronger label", st != "valid", (st, pb))
+check("10. substantive case: assessed, unknown and not-applicable remain", set(ar.SUBSTANTIVE) == {"assessed", "unknown", "not-applicable"})
 
 main_bytes = (ROOT / ar.REGISTRY).read_bytes()
 EMPTY_COMMIT = "f3" * 20
 r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(main_bytes)), ("registryCommit",), EMPTY_COMMIT)
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: main_bytes}))
-check("10. R1c probe: a review-time registry with no policy and no reviewers cannot authorize the approval, "
+check("10. review-time registry probe: a review-time registry with no policy and no reviewers cannot authorize the approval, "
       "whatever the current registry says", st == "invalid" and "no effective policy" in " ".join(pb), (st, pb))
 no_rev = dict(REG, reviewers=[x for x in REG["reviewers"] if x["githubId"] != 9000001])
 nb = json.dumps(no_rev).encode()
 r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(nb)), ("registryCommit",), EMPTY_COMMIT)
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: nb}))
-check("10. R1c: a reviewer absent from the review-time registry is not authorized by a later registry",
+check("10. review-time registry: a reviewer absent from the review-time registry is not authorized by a later registry",
       st == "invalid" and "not listed" in " ".join(pb), (st, pb))
 other_pol = dict(REG, policy=dict(POLICY, amendment="https://example.invalid/another-amendment"))
 ob = json.dumps(other_pol).encode()
 r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(ob)), ("registryCommit",), EMPTY_COMMIT)
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: ob}))
-check("10. R1c: a review-time registry under another amendment does not authorize the approval", st == "invalid", (st, pb))
+check("10. review-time registry: a review-time registry under another amendment does not authorize the approval", st == "invalid", (st, pb))
 
 r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(ob)), ("registryCommit",), EMPTY_COMMIT)
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: nb}))
-check("10. R1c: a registryVersion that is not the registry blob at registryCommit is invalid",
+check("10. review-time registry: a registryVersion that is not the registry blob at registryCommit is invalid",
       st == "invalid" and "not the registry file at the recorded registry commit" in " ".join(pb), (st, pb))
 
 
@@ -700,11 +700,11 @@ class OffHistory(FakeGit):
 
 
 st, pb = assess(GOOD, EV, ACT, git=OffHistory())
-check("10. R1c: a registry commit that is not on this history is invalid", st == "invalid" and "history" in " ".join(pb), (st, pb))
+check("10. review-time registry: a registry commit that is not on this history is invalid", st == "invalid" and "history" in " ".join(pb), (st, pb))
 later = mutate(REG, ("reviewers", 0, "periods", 0, "revoked"), T(22))
 st_then, _ = assess(GOOD, EV, ACT, reg=later, now=datetime(2026, 12, 21))
 st_now, pb_now = assess(GOOD, EV, ACT, reg=later, now=NOW)
-check("10. R1c: a legitimate revocation after the decision keeps the history valid (valid before it, `reassess` after)",
+check("10. review-time registry: a legitimate revocation after the decision keeps the history valid (valid before it, `reassess` after)",
       st_then == "valid" and st_now == "reassess", (st_then, st_now, pb_now))
 with tempfile.TemporaryDirectory() as td:
     g = Path(td)
@@ -719,17 +719,17 @@ with tempfile.TemporaryDirectory() as td:
     (g / ar.REGISTRY).write_bytes(json.dumps(later).encode())
     git("commit", "-q", "-am", "a later revocation")
     gv = ar.GitView(g)
-    check("10. R1c (real Git): the review-time registry is read at its commit, on this history",
+    check("10. review-time registry (real Git): the review-time registry is read at its commit, on this history",
           gv.on_history(c1) and gv.object_at(c1, ar.REGISTRY) == REG_BLOB and gv.file_at(c1, ar.REGISTRY) == REG_BYTES
           and not gv.on_history("0" * 40))
 
 pspec = importlib.util.spec_from_file_location("sandbox_verify_preview", ROOT / "scripts" / "sandbox_verify.py")
 pv_mod = importlib.util.module_from_spec(pspec)
 pspec.loader.exec_module(pv_mod)
-check("10. R1d: the producer's and the assessor's limits are the same", pv_mod.PREVIEW_LIMIT == ar.PREVIEW_LIMIT)
+check("10. rendering completeness: the producer's and the assessor's limits are the same", pv_mod.PREVIEW_LIMIT == ar.PREVIEW_LIMIT)
 cy = (ROOT / ".github" / "workflows" / "check.yml").read_text()
 packer = re.search(r'python3 -I - "\$r" "\$RUNNER_TEMP/preview/preview.json" <<\'PY\'\n(.*?)\n\s*PY\n', cy, re.S)
-check("10. R1d: check.yml's preview step is found, and no longer slices the text", packer is not None and "[:20000]" not in cy)
+check("10. rendering completeness: check.yml's preview step is found, and no longer slices the text", packer is not None and "[:20000]" not in cy)
 packer = textwrap.dedent(packer.group(1)) if packer else ""
 
 
@@ -785,23 +785,23 @@ def admit(preview):
 
 short = "def QPCP.Lemma.L900901 : Prop :=\n  ∀ (n : ℕ), 0 < n → n ≤ 3 → n * n ≤ 9\n\nAXIOMS\npropext\n"
 pv_short = produce(short)
-check("10. R1d (producer to assessor): a complete rendering is marked complete and can support a decision",
+check("10. rendering completeness (producer to assessor): a complete rendering is marked complete and can support a decision",
       pv_short.get("complete") is True and admit(pv_short)[0] == "valid", (pv_short, admit(pv_short)))
 long = "def QPCP.Lemma.L900901 : Prop :=\n" + "  ∀ (n : Nat),\n" * 1800 + "  True\n\nAXIOMS\n"
 pv_long = produce(long)
 st, pb = admit(pv_long)
-check("10. R1d probe (producer to assessor): an over-limit rendering is marked incomplete, says so, and holds admission",
+check("10. rendering completeness probe (producer to assessor): an over-limit rendering is marked incomplete, says so, and holds admission",
       pv_long.get("complete") is False and "truncated" in pv_long["text"] and len(pv_long["text"]) <= ar.PREVIEW_LIMIT
       and st == "held" and "complete" in " ".join(pb), (pv_long.get("complete"), len(pv_long["text"]), st, pb))
 huge = "def QPCP.Lemma.L900901 : Prop :=\n  True" + " " * 250_000 + "\n"
 pv_huge = produce(huge)
-check("10. R1d: printer output longer than what is read cannot be confirmed complete: held",
+check("10. rendering completeness: printer output longer than what is read cannot be confirmed complete: held",
       pv_huge.get("complete") is False and admit(pv_huge)[0] == "held", pv_huge.get("complete"))
 forged = dict(pv_short, complete=False)
-check("10. R1d: a preview that does not claim completeness holds", admit(forged)[0] == "held")
+check("10. rendering completeness: a preview that does not claim completeness holds", admit(forged)[0] == "held")
 forged = dict(pv_short)
 forged.pop("complete")
-check("10. R1d: a preview with no completeness field (the old producer) holds", admit(forged)[0] == "held")
+check("10. rendering completeness: a preview with no completeness field (the old producer) holds", admit(forged)[0] == "held")
 
 mo = mutate(mutate(GOOD, ("proposer",), {"githubId": 9000102, "login": "example-proposer-9000102"}),
             ("reviewer",), {"githubId": 9000001, "login": "example-reviewer-9000001"})

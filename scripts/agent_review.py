@@ -46,7 +46,7 @@ the decision is supported by evidence the record binds, and only then can a stat
     record `stale`: reliance is suspended until a new decision is recorded.
 Missing evidence HOLDS the decision (`held`); contradicting evidence makes it `invalid`.
 
-Chronology (R2): the proposer's declaration in force at the approval precedes it; the policy was effective at
+Chronology (chronology): the proposer's declaration in force at the approval precedes it; the policy was effective at
 the approval; approval <= the maintainer's recorded reread <= decision <= now. Eligibility is judged at the
 approval AND at the decision (the same registry period must cover both), and again for current reliance: if the
 reviewer's period or the proposer's declaration has since ended, the record is `reassess`, never shown as valid.
@@ -136,7 +136,7 @@ def sha256(data):
 
 def instant(v):
     """A UTC instant `YYYY-MM-DDTHH:MM:SSZ` as a datetime, or None for anything else, including an impossible
-    calendar value such as month 99 (R3: never an exception)."""
+    calendar value such as month 99 (robustness: never an exception)."""
     if not (isinstance(v, str) and INSTANT.fullmatch(v)):
         return None
     try:
@@ -574,7 +574,7 @@ def review_time_registry_problems(rec, git):
 
 def assess(sid, rec, reg, *, actual, ev, git, now, disputed=False):
     """(state, problems) for a contributed statement's decision. `actual` is the statement as it is now:
-    {"blob", "program", "plain", "inputs"}. Never raises on bad input (R3)."""
+    {"blob", "program", "plain", "inputs"}. Never raises on bad input (robustness)."""
     try:
         return _assess(sid, rec, reg, actual or {}, ev, git, now, disputed)
     except Exception as e:  # noqa: BLE001 - a malformed file must never break the feed or other rows
