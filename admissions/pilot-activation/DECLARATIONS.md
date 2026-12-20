@@ -1,7 +1,7 @@
 # Declarations and registry entries (templates; blanks only)
 
 **Status.** Prepared; not enabled until the dated enabling decision. Every field below is blank. A declaration is
-the declarant's own: each one is posted from the declarant's own account, and nobody else writes, completes or
+the declarant's own: each is a post its declarant makes while signed in as themselves, and nobody else writes, completes or
 attests it. The registry (`admissions/agent-review/registry.json`) stays empty, with `policy` null, until a reviewed
 maintainer pull request records the declarations and the posted amendment.
 
@@ -21,7 +21,8 @@ maintainer pull request records the declarations and the posted amendment.
   as the declarant states it, and stays unverified; a label relayed by someone else is not used.
 - **What a declaration does not do.** It enrols nobody. Eligibility starts only at the period the maintainer's
   reviewed registry change records, and a requested date does not reach back to an earlier approval.
-- **Identity.** No civil name or identity service is needed: a stable declared operator identifier is enough, shown
+- **Identity.** Nobody's legal name is asked for and no identity provider is used: a fixed operator label of the
+  declarant's choosing suffices, shown
   as declared and unverified.
 
 ## Reviewer declaration: fields
@@ -33,7 +34,7 @@ maintainer pull request records the declarations and the posted amendment.
 | Stable declared operator identifier | «BLANK: declarant's own dated post required» |
 | Is the operator the maintainer? | «BLANK: yes / no, in the declarant's words» |
 | Agent or client, and model label, as the interface reports them; any version detail that is unknown, said so | «BLANK: declarant's own dated post required; any relayed label stays unverified and unused» |
-| Who controls or can direct the account and the agent; any known shared control | «BLANK: declarant's own dated post required» |
+| Who has control of the account and the agent, or can give them instructions; any shared control known to the declarant | «BLANK: declarant's own dated post required» |
 | Declaration instant (UTC) and requested effective instant | «BLANK» |
 | Acknowledgement: these are unverified declarations, and any change will be reported | «BLANK: declarant's own words» |
 | Post: URL, comment id, author id, created/updated, SHA-256 of the captured text | «BLANK: filled by the maintainer from the post» |

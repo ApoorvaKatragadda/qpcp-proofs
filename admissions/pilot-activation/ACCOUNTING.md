@@ -88,7 +88,7 @@ No item has statement bytes to identify, so no byte identity or opening time is 
 ## Result
 
 - **Accounted openings found in what was read: 0.** This is an accounted figure under the drafted historical rule
-  (`AMENDMENT.md`, P11), not a verified total of everything ever opened.
+  (`AMENDMENT.md`, P11), not a verified total.
 - It is conditional on:
   - the maintainer's own dated inventory declaration (H1), which may add items;
   - the twenty unread items above.

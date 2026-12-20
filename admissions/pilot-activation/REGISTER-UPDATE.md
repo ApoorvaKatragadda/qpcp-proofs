@@ -30,7 +30,7 @@ a real post or a real read, never on anyone's behalf.
 
 > Accounted openings under the pilot amendment's historical rule (P11), through «BLANK: E10's end»:
 > «BLANK: 0 found by E5, plus any item E7, E8 or E10 adds». Remaining slots: «BLANK: 10 minus that number».
-> This is an accounted total under that rule, not a verified total of everything ever opened. The ten do not
+> This is an accounted total under that rule, not a verified total. The ten do not
 > refill: refused, withdrawn, archival and over-cap attempts keep their slots.
 
 On the reads so far (E5), the figure is **0 accounted openings and 10 remaining slots**. It becomes the register's

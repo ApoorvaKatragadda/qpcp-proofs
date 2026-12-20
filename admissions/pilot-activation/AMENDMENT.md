@@ -88,7 +88,7 @@ including §3 caps, §4 register, §5 prerequisites, §6 decision record and mer
 - **Holds and disqualifications:**
   - a missing or conflicting declaration holds the proposal;
   - known shared control, the same operator or the same account disqualifies the approval.
-- **Authority:** the registry on main at the review instant governs, never a copy modified by the proposal.
+- **Authority:** the registry file on main when the approval was given decides, never a copy the proposal changed.
 - **Scope:** model-family difference is provenance only. It is not required, and it is not proof of independence.
 - **Initial state:** shipped empty.
 
@@ -134,7 +134,7 @@ including §3 caps, §4 register, §5 prerequisites, §6 decision record and mer
   - One selected program: **gap** ("Manipulating the promise gap"). This amendment selects it; the enabling comment
     names it again.
   - The ten are an **accounted** total: openings are counted under the register's rules and, for the defined
-    historical interval, under P11. It is not a verified total of everything ever opened.
+    historical interval, under P11. It is not a verified total.
   - One active attempt per account.
   - There is no forty-statement or five-per-proposer cap.
 - **Maintainer-origin proposals:** allowed only with a P3 approval from a reviewer whose declared operator is not
@@ -204,7 +204,7 @@ including §3 caps, §4 register, §5 prerequisites, §6 decision record and mer
     evidence digests.
 - **Schema:** `qpcp-agent-review-record/2`, checked by `scripts/agent_review.py`.
 - **Evidence:** captured by the maintainer under `CAPTURE.md` (five steps, ending with the final reread). A decision rests on
-  that captured evidence and the recorded reread, not on a continuous check of current GitHub state.
+  that captured evidence and the maintainer's final reread as recorded, not on a continuous check of current GitHub state.
 - **Errors:** corrected by a new dated record, never by editing.
 
 ### P9. Before enabling (in addition to §10 of the 5 December amendment)
@@ -261,7 +261,7 @@ else was ever opened, and no text may say that it does.
   and the order and the count are computed again.
   - At ten accounted openings nothing more is allocated. Above ten, new allocation and admission stop, and the excess
     is recorded.
-  - If the discovery affects an active attempt's eligibility, that attempt is held.
+  - If the discovery changes whether an active attempt is eligible, that attempt is held.
   - If it affects a statement already admitted, the admission stays in history as decided; an accounting incident is
     recorded, with the reassessment or suspension it calls for. Nothing is deleted or rewritten.
 - **After the cutoff,** openings are entered as they happen. A new doubt holds the work that depends on the count.
@@ -288,8 +288,9 @@ captured by hand. Prepared; not enabled until the dated enabling decision.
 - **What holds and what fails.** A missing capture or an incomplete rendering holds. A mismatched head, blob or
   checker, a substituted rendering, a failed witness or a non-zero exit is invalid. A maintainer-origin record with
   no capture is held. An outside proposal never uses this variant.
-- **Review.** The reviewer checks the captured package, is effective in the registry at the approval, and declares
-  an operator who is not the maintainer, with no known shared control. The maintainer may operate the capture: that
+- **Review.** The reviewer reads the package exactly as captured. At the approval the reviewer holds an effective
+  registry period and declares an operator other than the maintainer, with no recorded shared control. Running the
+  capture is something the maintainer may do: that
   is declared provenance, not an independent review. The final reread, the review-time registry and the hand merge
   stay as in P8 and §6.
 - **Before first use,** one real Linux run (runner, capture, assessor) must succeed through CI. Until then
