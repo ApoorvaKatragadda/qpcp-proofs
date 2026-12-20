@@ -53,6 +53,12 @@ manifest docs/volumes/batch-xvii-xlix-manifest.json, the tracked PDFs and the pa
      every page linked from the pointer exists, and no tracked page links to an id the volumes page lacks.
  14. Totals: the table's inventory (43 PDFs), the inventory with Continuation 50 (44 PDFs) and the batch's own
      inventory are each the sum of the bound pages and bytes.
+ 15. The home page's status block, directly under "The conjecture: open": the open-and-unresolved sentence with its
+     date; a machine-checked box whose step counts are written only by the page script from the live data (with a
+     plain fallback, and no number in the HTML); and a separate manuscript box whose label (manuscripts, internally
+     reviewed, not machine-checked, not externally refereed) sits next to its three bullets, each with the report's
+     pages, and links the consolidated report. The manuscript box never says proved, verified, novel or new, never
+     mentions Part F, and shows no score.
   Negative cases, on in-memory copies: a missing, changed, extra or swapped PDF; a dropped, reordered or altered
   row; a missing XLIII entry; Volume XLII's row dropped or its disclosure shortened to "near-proof"; the
   present-tense XLII sentence restored; the policy reworded or undated; the second decision's date a placeholder; the
@@ -662,6 +668,73 @@ for label, mutated in (
     check(f"negative: pointer with {label} fails", mutated != pointer and bool(pointer_problems(mutated, page, OLD_IDS)))
 check("negative: an id removed from the volumes page fails",
       bool(pointer_problems(pointer, page.replace('id="xlii-decision"', 'id="xlii-gone"', 1), OLD_IDS)))
+
+# ------------------------------------------------------------------ the home page's status block
+
+INDEX = ROOT / "docs" / "index.html"
+STATUS_OPEN = "<b>The quantum PCP conjecture is open. This project has not resolved it.</b>"
+STATUS_LABEL = "<b>Manuscripts: internally reviewed, not machine-checked, not externally refereed.</b>"
+STATUS_PAGES = ("(report page 1; page 4 cites Continuation 33, Theorem 5.1)", "(report pages 1 and 6)", "(report page 1)")
+FORBIDDEN_IN_MANUSCRIPTS = re.compile(r"\bprov(?:ed|en|es|ing)\b|\bverif|\bnovel\b|\bnew result|Part F|\bcomplete(?:ness)?\b", re.I)
+
+
+def status_problems(index):
+    out = []
+    verdict = '<p class="verdict sans">The conjecture: open</p>\n'
+    i_v, i_s = index.find(verdict), index.find('<section id="status-block"')
+    if index.count('<section id="status-block"') != 1 or i_v < 0 or i_s != i_v + len(verdict) + 2:
+        out.append("the status block is not once, directly under the statement that the conjecture is open")
+        return out
+    block = index[i_s:index.index("</section>", i_s)]
+    if STATUS_OPEN not in block or not re.search(r'<span id="status-date">\d{1,2} [A-Z][a-z]+ \d{4}</span>', block):
+        out.append("the open-and-unresolved sentence or its date is missing")
+    i_c, i_r = block.find('<div class="question" id="status-checked">'), block.find('<div class="note" id="status-research">')
+    if not (0 <= i_c < i_r) or block[i_c:i_r].count("</div>") != 1:
+        out.append("the machine-checked and manuscript parts are not two separate boxes in that order")
+    checked = block[i_c:i_r]
+    counts = re.search(r'<span id="status-counts"[^>]*>(.*?)</span>', checked, re.S)
+    if not counts or re.search(r"\d", counts.group(1)) or 'href="#map"' not in checked or 'id="map"' not in index:
+        out.append("the counts are written into the HTML, or the link to the open steps is missing")
+    script = index[index.index("<script>\n(function"):]
+    hook = re.search(r'getElementById\("status-counts"\)\.textContent =\s*d\.count\.proved \+ "[^"]*" \+ d\.count\.open', script)
+    fallback = re.search(r'function \(\) \{\s*document\.getElementById\("status-counts"\)\.textContent =\s*"[^"\d]+";', script)
+    if not hook or not fallback or "core.then" not in script[max(0, script.find("status-counts") - 200):script.find("status-counts")]:
+        out.append("the counts are not read from the live data with a plain fallback")
+    research = block[i_r:]
+    lbl, items = research.find(STATUS_LABEL), research.find('<ul class="small sans" id="status-research-items">')
+    heading = '<b id="status-research-heading">Strongest result reported in the research series</b>'
+    if heading not in research or not (0 <= lbl < items) or research[lbl:items].count("</p>") != 1 \
+            or "<p" in research[lbl:items]:
+        out.append("the manuscript label is not next to the manuscript bullets")
+    bullets = re.findall(r"<li>(.*?)</li>", research[items:research.find("</ul>", items)], re.S)
+    if len(bullets) != 3 or any(pg not in norm(b) for pg, b in zip(STATUS_PAGES, bullets)):
+        out.append("the three bullets, each with the report's pages, are not there")
+    if 'href="volumes.html#continuation-50"' not in research or 'id="continuation-50"' not in PAGE.read_text():
+        out.append("the manuscript box does not link the consolidated report")
+    words = norm(re.sub(r"<[^>]+>", " ", research))
+    if FORBIDDEN_IN_MANUSCRIPTS.search(words) or SCORE.search(words):
+        hit = FORBIDDEN_IN_MANUSCRIPTS.search(words) or SCORE.search(words)
+        out.append(f"the manuscript box says: {hit.group(0)}")
+    return out
+
+
+index = INDEX.read_text()
+check("15. home page: the status block under the open statement, live counts, separate labelled manuscript box",
+      not status_problems(index), status_problems(index))
+for label, mutated in (
+        ("the block moved below the heading", index.replace('<section id="status-block"', '<section id="status-moved"', 1)),
+        ("a count written into the HTML", index.replace('aria-live="polite">Step counts come', 'aria-live="polite">112 steps proved. Step counts come', 1)),
+        ("the live-data hook removed", index.replace('d.count.proved + " steps proved and " + d.count.open', '"some steps"', 1)),
+        ("the fallback removed", re.sub(r'"Step counts could not be loaded[^"]*"', '""', index, count=1)),
+        ("the label dropped", index.replace(STATUS_LABEL, "<b>Research series.</b>", 1)),
+        ("the label moved away from the bullets", index.replace(STATUS_LABEL, "", 1).replace("</section>", f"<p>{STATUS_LABEL}</p></section>", 1)),
+        ("'proved' in the manuscript box", index.replace("still the missing step", "proved to be the missing step", 1)),
+        ("'verified' in the manuscript box", index.replace("the series reports a gap", "the series verified a gap", 1)),
+        ("Part F mentioned", index.replace("(report page 1).</li>", "(report page 1). Part F is complete.</li>", 1)),
+        ("a score in the manuscript box", index.replace("(report page 1).</li>", "(report page 1). Rated " + "9" + "4" + "/" + "1" + "00" + ".</li>", 1)),
+        ("the two boxes merged", index.replace('    </div>\n    <div class="note" id="status-research">', '    <div class="note" id="status-research">', 1)),
+        ("a page reference dropped", index.replace(" (report pages 1 and 6)", "", 1))):
+    check(f"negative: home page with {label} fails", mutated != index and bool(status_problems(mutated)))
 
 # ------------------------------------------------------------------ negative cases
 
