@@ -22,10 +22,17 @@ a fake compare-and-swap ledger. Nothing here touches the network.
   9. Stop and budget: the out-of-queue latch, dequeue with a durable intent, a stale worker after
      stop and re-enable, retired ids, a spent allowance, the cumulative ceiling across authorizations.
  10. After the merge: the receipt (the merge-group job required), durable dispatch intents (a lost
-     save is reconciled, never dispatched again), status only after the verification record.
- 11. Effective protection of the actual default branch: target, include and exclude, inherited
-     rulesets, complete listings, the trusted source of `check`.
+     response holds for a manual receipt, never dispatched again), status only after the record.
+ 11. Effective protection of main, bound to the snapshot's repository and base: target, include and
+     exclude, inherited rulesets, complete listings, the trusted source of `check`, and the effective
+     rules compared parameter by parameter with the full rulesets.
  12. The external probes of the disabled writer, each as its own test.
+ 13. Boundary probes of the revised writer, each as its own test.
+ 14. The canary route: one fixed tuple, the maintainer's capture bound by hash, and re-assessment while
+     queued (deadline, base, lifecycle, holds); a merge on another first parent is no canary receipt.
+ 15. Stop levels as a table of allowed actions, the cumulative ceiling with the canary counted, and
+     follow-ups: returned run ids validated, lost responses held for a bound receipt, automatic
+     delivery recorded, an assessment of a merged operation consumed without dropping publication.
 """
 
 import copy
@@ -113,8 +120,14 @@ GOOD_RULESET = {"id": 1, "target": "branch", "enforcement": "active", "bypass_ac
 def good_view():
     return {"repository": {"id": CASE["repository"]["id"], "name": "qpcp-proofs", "default_branch": "main"},
             "rulesets": [copy.deepcopy(GOOD_RULESET)], "rulesets_complete": True,
-            "effective_rules": [{"type": "merge_queue", "ruleset_id": 1}, {"type": "required_status_checks", "ruleset_id": 1}],
+            "effective_rules": [{"type": r["type"], "ruleset_id": 1, "parameters": copy.deepcopy(r["parameters"])}
+                                for r in GOOD_RULESET["rules"]],
             "effective_complete": True}
+
+
+def prot_of(v, repository_id=None, base_ref="main"):
+    """protection_problems bound to the fixture's repository and base."""
+    return W.protection_problems(v, CASE["repository"]["id"] if repository_id is None else repository_id, base_ref)
 
 
 def enable_bytes(enabled=True, auth="A1", allowance=2):
@@ -137,6 +150,8 @@ class World:
         self.dispatch_mode = "ok"
         self.incomplete = set()
         self.commits, self.mg_runs, self.receipts, self.records = {}, {}, {}, set()
+        self.canary, self.captures, self.fresh = None, {}, {}
+        self.runs, self.auto_runs = {}, []
 
     def _maybe(self, what):
         if what in self.incomplete:
@@ -147,9 +162,25 @@ class World:
         return self.main
 
     def file_at(self, sha, path):
+        if path in W.WORKFLOW_FILE.values():
+            return b"workflow " + path.encode()
         self._maybe("enable")
         assert path == W.ENABLE_PATH
         return self.enable
+
+    def canary_decision(self, sha):
+        self._maybe("canary")
+        return self.canary
+
+    def canary_capture(self, pr):
+        return self.captures.get(pr)
+
+    def pr_fresh(self, pr):
+        if pr in self.fresh:
+            return dict(self.fresh[pr])
+        s = self.snaps[pr]["pr"]
+        return {"head_sha": s["head_sha"], "generation": s["generation"], "state": "open", "draft": False,
+                "base_ref": "main", "holds": []}
 
     def trusted_workflow(self, sha):
         return CHECK_YML
@@ -189,17 +220,31 @@ class World:
         self._maybe("pr_state")
         return dict(self.state[pr])
 
+    def run_for(self, wf, rid, event="workflow_dispatch", inputs=None, head=None, **over):
+        """A run as the adapter would return it."""
+        r = {"id": rid, "repository_id": CASE["repository"]["id"], "workflow_path": W.WORKFLOW_FILE[wf],
+             "workflow_blob": W.blob_id(self.file_at(None, W.WORKFLOW_FILE[wf])), "event": event,
+             "head_sha": head or self.main, "inputs": inputs, "status": "completed", "conclusion": "success",
+             "created_at": NOW, "pull_requests": []}
+        r.update(over)
+        return r
+
     def dispatch(self, wf, inputs):
         self.dispatched.append((wf, inputs))
+        rid = 900 + len(self.dispatched)
+        self.runs[rid] = self.run_for(wf, rid, inputs=inputs)
         if self.dispatch_mode == "uncertain":
             raise W.Uncertain("timeout")
-        return 900 + len(self.dispatched)
+        return rid
 
-    def dispatched_runs(self, wf, since, head):
-        return [900 + i + 1 for i, (w, _) in enumerate(self.dispatched) if w == wf]
+    def workflow_run(self, rid):
+        return copy.deepcopy(self.runs.get(rid))
 
-    def record_exists(self, sha):
-        return sha in self.records
+    def workflow_runs(self, wf, sha):
+        return [copy.deepcopy(r) for r in self.auto_runs if r["workflow_path"] == W.WORKFLOW_FILE[wf]]
+
+    def record_at(self, sha):
+        return "2026-12-20T02:00:00Z" if sha in self.records else None
 
     def commit(self, sha):
         return self.commits.get(sha)
@@ -215,7 +260,7 @@ class World:
 
     def merge_now(self, pr=PR, parents_ok=True, run_ok=True):
         mc = "cd" * 20
-        self.state[pr].update(merged=True, in_queue=False, merge_commit=mc)
+        self.state[pr].update(merged=True, in_queue=False, merge_commit=mc, merged_at=NOW)
         self.commits[mc] = {"parents": [M, H if parents_ok else OTHER], "tree": "ef" * 20}
         jobs = outside_pr_jobs()
         if not run_ok:
@@ -281,6 +326,35 @@ def to_merged(w, st):
     run(w, st)
     w.merge_now()
     run(w, st)
+
+
+def probe(name, fn):
+    """A test whose setup may not exist on an older writer: an exception is that test's FAIL."""
+    try:
+        ok, detail = fn()
+    except Exception as e:                      # noqa: BLE001 (recorded, never hidden)
+        ok, detail = False, f"{type(e).__name__}: {e}"
+    check(name, ok, detail)
+
+
+def canary_setup(w, deadline="2026-12-20T04:00:00Z", allowance=1, **cap_over):
+    """A canary.json and the maintainer's capture it binds; no verdict artifact exists."""
+    s = base_snapshot()
+    s["evidence"]["producer"] = "maintainer-captured-canary"
+    f = s["pr"]["files"][0]
+    tup = {"repository_id": s["repository"]["id"], "pr": PR, "generation": s["pr"]["generation"], "head": H,
+           "base": M, "path": f["filename"], "blob": f["sha"]}
+    cap = dict(tup, type="maintainer-captured-canary", by="maintainer", captured_at="2026-12-20T02:58:00Z", snapshot=s,
+               verifier={"result": "ACCEPTED", "path": f["filename"], "blob": f["sha"], "head": H, "base": M,
+                         "run_id": s["evidence"]["run_id"], "run_attempt": s["evidence"]["run_attempt"]})
+    cap.update(cap_over)
+    cb = json.dumps(cap).encode()
+    w.captures[PR] = cb
+    w.arts = {}
+    w.enable = enable_bytes(allowance=allowance)
+    w.canary = json.dumps(dict(tup, schema="qpcp-automerge-canary/1", authorization="A1", deadline=deadline,
+                               capture_sha256=hashlib.sha256(cb).hexdigest())).encode()
+    return cap
 
 
 # ---------------------------------------------------------------- 1
@@ -755,18 +829,25 @@ st.cas = lose_dispatch_save
 run(w, st)
 st.cas = orig_cas
 check("10. a lost save after the dispatch leaves the intent pending", ops(st)[0]["followups"]["verify-main"]["state"] == "pending")
+log = run(w, st)
+check("10. the pending intent with its response lost holds for a manual receipt: never matched, never dispatched again",
+      [d[0] for d in w.dispatched] == ["verify-main"] and ops(st)[0]["followups"]["verify-main"]["state"] == "pending"
+      and "manual receipt" in reasons(log), log)
+f = st.L["operations"][0]["followups"]["verify-main"]
+f["receipt"] = {"intent": f["nonce"], "run_id": 901, "by": "maintainer", "at": NOW, "evidence_sha256": "2" * 64}
+st.version += 1
 run(w, st)
-check("10. the pending intent is reconciled by reads to the one matching run, never dispatched again",
-      [d[0] for d in w.dispatched] == ["verify-main"] and ops(st)[0]["followups"]["verify-main"].get("reconciled") is True, w.dispatched)
+check("10. a bound manual receipt naming the intended run resolves the intent (validated), with no new dispatch",
+      [d[0] for d in w.dispatched] == ["verify-main"] and ops(st)[0]["followups"]["verify-main"]["state"] == "dispatched"
+      and ops(st)[0]["followups"]["verify-main"].get("validated") is True, ops(st)[0]["followups"])
 w, st = World(), Store()
 to_merged(w, st)
 w.dispatch_mode = "uncertain"
 run(w, st)
 w.dispatch_mode = "ok"
-w.dispatched_runs = lambda wf, since, head: []
 log = run(w, st)
-check("10. a pending dispatch with no matching run: manual assessment, never re-dispatched",
-      len(w.dispatched) == 1 and "manual assessment" in reasons(log), log)
+check("10. an uncertain dispatch: held for a manual receipt, never re-dispatched",
+      len(w.dispatched) == 1 and "manual" in reasons(log), log)
 w, st = World(), Store()
 to_merged(w, st)
 st.L["stop"] = {"level": "all", "at": NOW, "by": "maintainer"}
@@ -793,14 +874,14 @@ for name, mut in (("parents other than [base, head]", lambda w: w.merge_now(pare
     check(f"10. a merge with {name}: an incident", ops(st)[0]["state"] == "incident", ops(st))
 
 # ---------------------------------------------------------------- 11
-print("11. effective protection of the default branch")
-check("11. the intended queue on the actual default branch passes", W.protection_problems(good_view()) == [])
+print("11. effective protection of main, bound to the snapshot")
+check("11. the intended queue on main passes", prot_of(good_view()) == [])
 
 
 def prot(mut, name):
     v = good_view()
     mut(v)
-    p = W.protection_problems(v)
+    p = prot_of(v)
     check(f"11. {name}: no base guarantee", p != [], p)
 
 
@@ -830,6 +911,18 @@ prot(lambda v: v["rulesets"].append({"id": 9, "target": "branch", "enforcement":
                                      "rules": [{"type": "deletion"}]}),
      "an inherited organization ruleset with a bypass actor")
 prot(lambda v: v["rulesets"][0]["conditions"].update(something_new={"x": 1}), "a condition this reader does not understand")
+prot(lambda v: v["effective_rules"][0]["parameters"].pop("max_entries_to_build"),
+     "an effective merge queue missing a safety parameter")
+prot(lambda v: v["effective_rules"][1].pop("parameters"), "an effective `check` rule without its parameters")
+prot(lambda v: v["effective_rules"][1]["parameters"]["required_status_checks"][0].pop("integration_id"),
+     "an effective `check` without its source")
+prot(lambda v: v["effective_rules"].append({"type": "merge_queue", "ruleset_id": 77, "parameters": dict(GOOD_RULESET["rules"][0]["parameters"])}),
+     "an effective rule from a ruleset the full view does not apply")
+prot(lambda v: v["repository"].update(default_branch="trunk"), "a default branch other than main (refused explicitly)")
+prot(lambda v: v["repository"].update(id=1), "a view of another repository")
+check("11. a pull request whose base is not main: refused", prot_of(good_view(), base_ref="release") != [])
+check("11. the repository and base binding are required arguments, with no defaults",
+      W.protection_problems.__code__.co_argcount == 3 and W.protection_problems.__defaults__ is None)
 w, st = World(), Store()
 w.view["rulesets"][0]["conditions"]["ref_name"]["exclude"] = ["refs/heads/main"]
 run(w, st)
@@ -891,10 +984,10 @@ run(w, st)
 check("12. an uncertain request and one negative read: no second enqueue", len(w.enqueued) == 1, [o["state"] for o in ops(st)])
 v = good_view()
 v["rulesets"][0]["conditions"]["ref_name"]["exclude"] = ["refs/heads/main"]
-check("12. a ruleset excluding main fails", W.protection_problems(v) != [])
+check("12. a ruleset excluding main fails", prot_of(v) != [])
 v = good_view()
 v["rulesets"][0]["target"] = "tag"
-check("12. a tag-target ruleset fails", W.protection_problems(v) != [])
+check("12. a tag-target ruleset fails", prot_of(v) != [])
 w, st = World(), Store()
 run(w, st)
 mc = w.merge_now()
@@ -918,6 +1011,397 @@ run(w, st)
 check("12. the probe's literal outside-author shape (route, pull request, check; both attack-tests legs skipped): enqueued",
       len(w.enqueued) == 1, ops(st))
 
+# ---------------------------------------------------------------- 13
+print("13. boundary probes of the revised writer, each as a test")
+
+
+def t_reopen_with_artifact():
+    w, st = World(), Store()
+    orig, c = w.snapshot, [0]
+
+    def reopen(pr):
+        s = orig(pr)
+        c[0] += 1
+        if c[0] == 2:
+            s["pr"]["generation"] = s["evidence"]["pr_generation"] = "reopened:999"
+            w.arts[pr] = artifact_for(s)
+        return s
+    w.snapshot = reopen
+    run(w, st)
+    return len(w.enqueued) == 0, ops(st)
+
+
+probe("13. a fully coherent reopen (pull request, evidence and artifact) before the send: no enqueue", t_reopen_with_artifact)
+
+
+def t_view(change):
+    def t():
+        w, st = World(), Store()
+        change(w.view)
+        log = run(w, st)
+        return len(w.enqueued) == 0, log
+    return t
+
+
+probe("13. protection of a default branch other than main: refused, no enqueue",
+      t_view(lambda v: v["repository"].update(default_branch="release")))
+probe("13. a protection view of another repository id than the snapshot's: no enqueue",
+      t_view(lambda v: v["repository"].update(id=v["repository"]["id"] + 100)))
+probe("13. effective merge-queue parameters contradicting the full ruleset (squash, nine entries): no enqueue",
+      t_view(lambda v: v["effective_rules"][0].update(parameters={"merge_method": "SQUASH", "min_entries_to_merge": 1,
+                                                                  "max_entries_to_merge": 9, "max_entries_to_build": 9})))
+probe("13. an effective `check` from another integration than the full ruleset's: no enqueue",
+      t_view(lambda v: v["effective_rules"][1].update(parameters={"required_status_checks": [{"context": "check", "integration_id": 999999}]})))
+
+
+def t_assessment_on_merged():
+    w, st = World(), Store()
+    to_merged(w, st)
+    w.dispatch_mode = "uncertain"
+    run(w, st)
+    op = st.L["operations"][0]
+    op["assessment"] = assessment(op, outcome="incident-recorded")
+    st.version += 1
+    log = run(w, st)
+    op = st.L["operations"][0]
+    log2 = run(w, st)
+    return (op["state"] == "incident" and "assessment" not in op and op["followups"]["verify-main"]["state"] == "pending"
+            and "the assessment is not valid" not in reasons(log2)), {"state": op["state"], "log": log, "next": log2}
+
+
+probe("13. a merged operation whose verify-main response was lost: its attached assessment is consumed (held, duties kept)",
+      t_assessment_on_merged)
+
+
+def t_unrelated_run():
+    w, st = World(), Store()
+    to_merged(w, st)
+    op = st.L["operations"][0]
+    op["followups"] = {"verify-main": {"state": "dispatched", "run_id": 801}, "status": {"state": "dispatched", "run_id": 802}}
+    w.records.add(op["merge_commit"])
+    w.runs[801] = w.run_for("verify-main", 801, inputs={})
+    w.runs[802] = w.run_for("status", 802, inputs={})
+    other = w.run_for("triage", 99901, inputs={"pr": str(PR + 1), "event": "merged"})
+    w.runs[99901] = other
+    w.auto_runs.append(w.run_for("triage", 99901, event="pull_request_target", pull_requests=[PR + 1]))
+    w.dispatched_runs = lambda wf, since, head: [99901]
+    w.dispatch_mode = "uncertain"
+    run(w, st)
+    run(w, st)
+    run(w, st)
+    tri = st.L["operations"][0]["followups"].get("triage") or {}
+    return tri.get("run_id") != 99901 and st.L["operations"][0]["state"] == "merged", st.L["operations"][0]
+
+
+probe("13. a lone triage run for another pull request is never adopted for the pending intent", t_unrelated_run)
+
+
+def t_canary_base_moves():
+    w, st = World(), Store()
+    canary_setup(w)
+    run(w, st)
+    enq = len(w.enqueued) == 1
+    w.main = OTHER
+    run(w, st)
+    dq = w.dequeued == [PR] and ops(st)[0].get("dequeue", {}).get("state") == "done"
+    w2, st2 = World(), Store()
+    canary_setup(w2)
+    run(w2, st2)
+    mc = w2.merge_now()
+    w2.commits[mc]["parents"][0] = OTHER
+    run(w2, st2)
+    return enq and dq and ops(st2)[0]["state"] == "incident", {"queued": ops(st), "merged": ops(st2)}
+
+
+probe("13. a canary whose base moves while queued is dequeued; a merge on another first parent is no canary receipt",
+      t_canary_base_moves)
+
+
+def t_all_level():
+    table = getattr(W, "STOP_ACTIONS", None)
+    doc_ok = "no mutation of any kind" not in (W.__doc__ or "")
+    w, st = World(), Store()
+    run(w, st)
+    st.L["stop"] = {"level": "all"}
+    st.version += 1
+    writes = st.writes
+    run(w, st)
+    ok = (doc_ok and table is not None and table["all"] == {"read", "ledger", "dequeue"}
+          and w.dequeued == [PR] and st.writes > writes and len(w.enqueued) == 1)
+    return ok, {"doc_ok": doc_ok, "table": {k: sorted(v) for k, v in (table or {}).items() if k}, "dequeued": w.dequeued}
+
+
+probe("13. the `all` level allows exactly reads, ledger writes and the dequeue of the writer's own entry, as documented",
+      t_all_level)
+
+# ---------------------------------------------------------------- 14
+print("14. the canary route")
+w, st = World(), Store()
+calls = []
+w.verdict = lambda pr, ev: calls.append(pr)
+canary_setup(w)
+log = run(w, st)
+check("14. a canary with its bound capture: one enqueue, route canary, and the artifact interface never asked",
+      len(w.enqueued) == 1 and ops(st)[0]["identity"]["route"] == "canary" and calls == [], log)
+for name, kw in (("the deadline already passed", {"deadline": "2026-12-20T02:00:00Z"}),
+                 ("an allowance of two", {"allowance": 2})):
+    w, st = World(), Store()
+    canary_setup(w, **kw)
+    run(w, st)
+    check(f"14. {name}: no enqueue", len(w.enqueued) == 0, ops(st))
+for name, over in (("a capture posing as the trusted producer", {"snapshot": dict(base_snapshot())}),
+                   ("a capture of another head", {"head": OTHER}),
+                   ("a capture whose verifier result is not ACCEPTED", {"verifier": {"result": "REJECTED"}}),
+                   ("a capture of another type", {"type": "artifact"})):
+    w, st = World(), Store()
+    canary_setup(w, **over)
+    run(w, st)
+    check(f"14. {name}: no enqueue", len(w.enqueued) == 0, ops(st))
+w, st = World(), Store()
+canary_setup(w)
+w.captures[PR] = w.captures[PR] + b" "
+run(w, st)
+check("14. capture bytes other than the ones canary.json binds: no enqueue", len(w.enqueued) == 0)
+w, st = World(), Store()
+canary_setup(w)
+w.captures = {}
+w.arts = {PR: artifact_for(w.snaps[PR])}
+run(w, st)
+check("14. no capture, even with a good artifact present: no enqueue (the route never takes an artifact)", len(w.enqueued) == 0)
+w, st = World(), Store()
+canary_setup(w)
+w.fresh[PR] = {"head_sha": H, "generation": "reopened:999", "state": "open", "draft": False, "base_ref": "main", "holds": []}
+run(w, st)
+check("14. a fresh read shows another lifecycle: no enqueue", len(w.enqueued) == 0)
+
+
+def queued_canary():
+    w, st = World(), Store()
+    canary_setup(w)
+    run(w, st)
+    return w, st
+
+
+for name, change, when in (
+        ("unchanged", lambda w: None, NOW),
+        ("the deadline passes", lambda w: None, "2026-12-20T04:00:01Z"),
+        ("main moves", lambda w: setattr(w, "main", OTHER), NOW),
+        ("the lifecycle changes", lambda w: w.fresh.__setitem__(PR, {"head_sha": H, "generation": "reopened:999", "state": "open",
+                                                                     "draft": False, "base_ref": "main", "holds": []}), NOW),
+        ("a project hold is labelled", lambda w: w.fresh.__setitem__(PR, {"head_sha": H, "generation": CASE["pr"]["generation"],
+                                                                          "state": "open", "draft": False, "base_ref": "main",
+                                                                          "holds": ["disputed"]}), NOW),
+        ("canary.json is removed", lambda w: setattr(w, "canary", None), NOW)):
+    w, st = queued_canary()
+    change(w)
+    log = W.run_once(w, st, when)
+    want = [] if name == "unchanged" else [PR]
+    check(f"14. while queued, {name}: {'it waits' if not want else 'dequeued, with a durable intent first'}",
+          w.dequeued == want and len(w.enqueued) == 1 and (not want or ops(st)[0]["dequeue"]["state"] == "done"), log)
+w, st = queued_canary()
+w.merge_now()
+run(w, st)
+check("14. a canary merged on its fixed base: merged", ops(st)[0]["state"] == "merged", ops(st))
+for name, change in (("after its deadline", lambda w: w.state[PR].update(merged_at="2026-12-20T04:30:00Z")),
+                     ("with a project hold labelled", lambda w: w.fresh.__setitem__(PR, {"head_sha": H, "generation": CASE["pr"]["generation"],
+                                                                                         "state": "closed", "draft": False, "base_ref": "main",
+                                                                                         "holds": ["needs-maintainer"]})),
+                     ("with another lifecycle", lambda w: w.fresh.__setitem__(PR, {"head_sha": H, "generation": "reopened:999",
+                                                                                    "state": "closed", "draft": False, "base_ref": "main",
+                                                                                    "holds": []}))):
+    w, st = queued_canary()
+    w.merge_now()
+    change(w)
+    run(w, st)
+    check(f"14. a canary merged {name} (seen only afterwards): not a canary receipt, an incident with its merge commit recorded",
+          ops(st)[0]["state"] == "incident" and ops(st)[0].get("merge_commit") == "cd" * 20, ops(st))
+w, st = World(), Store()
+run(w, st)
+mc = w.merge_now()
+w.commits[mc]["parents"][0] = OTHER
+run(w, st)
+check("14. the general route keeps its queue rule (another first parent with the group run): merged, unchanged and deferred",
+      ops(st)[0]["state"] == "merged", ops(st))
+
+# ---------------------------------------------------------------- 15
+print("15. stop levels, the budget and follow-ups")
+check("15. the stop table: no-new allows reads, ledger, dequeue and dispatch; all drops dispatch",
+      W.STOP_ACTIONS["no-new"] == {"read", "ledger", "dequeue", "dispatch"} and W.STOP_ACTIONS["all"] == {"read", "ledger", "dequeue"})
+w, st = World(), Store()
+to_merged(w, st)
+st.L["stop"] = {"level": "no-new"}
+run(w, st)
+check("15. no-new: owed publication is still dispatched", [d[0] for d in w.dispatched] == ["verify-main"], w.dispatched)
+w, st = World(), Store()
+st.L["stop"] = {"level": "no-new"}
+run(w, st)
+check("15. no-new: no reservation", not ops(st) and not w.enqueued)
+w, st = World(), Store()
+st.L = W.empty_ledger()
+st.L["operations"] = [{"id": "c0", "state": "complete", "authorization": "CANARY-1", "pr": 500}] + \
+    [{"id": f"o{i}", "state": "complete", "authorization": "A2", "pr": 501 + i} for i in range(8)]
+st.L["charges"] = {"CANARY-1": 1, "A2": 8}
+st.L["seen"], st.L["retired"] = ["CANARY-1", "A2"], ["CANARY-1"]
+w.enable = enable_bytes(auth="A2", allowance=10)
+run(w, st)
+check("15. after one canary charge, the tenth charge in total is allowed (nine besides the canary)",
+      len(w.enqueued) == 1 and sum(st.L["charges"].values()) == 10, st.L["charges"])
+st.L["operations"][-1]["state"] = "complete"
+w.snaps[PR + 1] = base_snapshot()
+log = run(w, st)
+check("15. then the ceiling of ten holds, though the authorization's allowance is not spent",
+      len(w.enqueued) == 1 and "ceiling" in reasons(log), log)
+w, st = World(), Store()
+to_merged(w, st)
+w.runs = {}
+orig_dispatch = w.dispatch
+
+
+def odd_dispatch(wf, inputs):
+    rid = orig_dispatch(wf, inputs)
+    w.runs[rid]["inputs"] = {"pr": "188", "event": "merged"}
+    return rid
+w.dispatch = odd_dispatch
+run(w, st)
+log = run(w, st)
+check("15. the run id a dispatch returns is validated: other inputs hold, and nothing moves on",
+      ops(st)[0]["state"] == "merged" and not ops(st)[0]["followups"]["verify-main"].get("validated")
+      and len(w.dispatched) == 1 and "not the intended one" in reasons(log), log)
+w, st = World(), Store()
+to_merged(w, st)
+w.dispatch_mode = "uncertain"
+run(w, st)
+f = st.L["operations"][0]["followups"]["verify-main"]
+w.runs[555] = w.run_for("verify-main", 555, inputs={}, head=OTHER)
+f["receipt"] = {"intent": f["nonce"], "run_id": 555, "by": "maintainer", "at": NOW, "evidence_sha256": "3" * 64}
+st.version += 1
+log = run(w, st)
+check("15. a manual receipt naming a run on another head is refused", f["state"] == "pending" and "not valid" in reasons(log), log)
+f["receipt"] = {"intent": "0" * 32, "run_id": 901, "by": "maintainer", "at": NOW, "evidence_sha256": "3" * 64}
+st.version += 1
+log = run(w, st)
+check("15. a manual receipt bound to another intent is refused", "another intent" in reasons(log), log)
+w, st = World(), Store()
+to_merged(w, st)
+w.auto_runs.append(w.run_for("verify-main", 700, event="push", head="cd" * 20))
+run(w, st)
+check("15. an automatic verify-main run on the merge commit is recorded as delivered; nothing is dispatched",
+      not w.dispatched and ops(st)[0]["followups"]["verify-main"]["state"] == "delivered", ops(st)[0]["followups"])
+w, st = World(), Store()
+to_merged(w, st)
+w.auto_runs.append(w.run_for("verify-main", 701, event="push", head="cd" * 20, status="in_progress", conclusion=None))
+log = run(w, st)
+check("15. an automatic run in progress is awaited; nothing is dispatched", not w.dispatched and "in progress" in reasons(log), log)
+w, st = World(), Store()
+to_merged(w, st)
+w.auto_runs.append(w.run_for("verify-main", 702, event="push", head=OTHER))
+run(w, st)
+check("15. an automatic run on another head is not this merge's: the work is dispatched", [d[0] for d in w.dispatched] == ["verify-main"])
+w, st = World(), Store()
+to_merged(w, st)
+w.records.add("cd" * 20)
+w.auto_runs += [w.run_for("verify-main", 703, event="push", head="cd" * 20),
+                w.run_for("status", 704, event="push", head="cd" * 20),
+                w.run_for("triage", 705, event="pull_request_target", head=H, pull_requests=[PR])]
+run(w, st)
+check("15. all three delivered automatically: following, with no dispatch at all",
+      not w.dispatched and ops(st)[0]["state"] == "following", ops(st)[0])
+w, st = World(), Store()
+to_merged(w, st)
+w.records.add("cd" * 20)
+w.auto_runs.append(w.run_for("status", 706, event="push", head="cd" * 20, created_at="2026-12-20T01:00:00Z"))
+run(w, st)
+run(w, st)
+check("15. a status run that started before the verification record is not a delivery", "status" in [d[0] for d in w.dispatched], w.dispatched)
+w, st = World(), Store()
+to_merged(w, st)
+w.dispatch_mode = "uncertain"
+run(w, st)
+op = st.L["operations"][0]
+op["assessment"] = assessment(op, outcome="merged-accepted")
+st.version += 1
+log = run(w, st)
+check("15. accepting a merged operation without handing off what is owed: refused, and said so",
+      ops(st)[0]["state"] == "merged" and "hand off" in reasons(log), log)
+op = st.L["operations"][0]
+op["assessment"] = dict(assessment(op, outcome="merged-accepted"), handoff=["verify-main", "status", "triage"])
+st.version += 1
+run(w, st)
+w.snaps[PR + 1] = base_snapshot()
+log = run(w, st)
+check("15. with an explicit handoff it closes, and every later send waits until the handed-off publication is confirmed",
+      ops(st)[0]["state"] == "assessed" and len(w.enqueued) == 1 and "handed off" in reasons(log), log)
+w.receipts = {"verify": "succeeded", "record": "succeeded", "status": "succeeded", "triage": "succeeded"}
+log = run(w, st)
+check("15. once reads confirm that publication, the hold is released (candidates are judged again)",
+      "handed off" not in reasons(log) and any(e["what"] == "skip" and e.get("pr") == PR + 1 for e in log), log)
+w, st = World(), Store()
+to_merged(w, st)
+op = st.L["operations"][0]
+op["assessment"] = assessment(op, outcome="no-effect")
+st.version += 1
+log = run(w, st)
+check("15. a merged operation assessed as having had no effect: refused", ops(st)[0]["state"] == "merged" and "no effect" in reasons(log), log)
+w, st = World(), Store()
+to_merged(w, st)
+op = st.L["operations"][0]
+op["assessment"] = assessment(op, outcome="incident-recorded")
+st.version += 1
+run(w, st)
+op = st.L["operations"][0]
+op["assessment"] = assessment(op, outcome="incident-recorded")
+st.version += 1
+log = run(w, st)
+check("15. closing that incident still needs the explicit handoff of the owed follow-ups",
+      ops(st)[0]["state"] == "incident" and "hand off" in reasons(log), log)
+
+w, st = World(), Store()
+run(w, st)
+w.merge_now(run_ok=False)
+run(w, st)
+op = st.L["operations"][0]
+check("15. a merge with a bad receipt is an incident that still records its merge commit (publication owed)",
+      op["state"] == "incident" and op.get("merge_commit") == "cd" * 20, op)
+op["assessment"] = assessment(op, outcome="incident-recorded")
+st.version += 1
+log = run(w, st)
+check("15. closing it needs the handoff of all three follow-ups", ops(st)[0]["state"] == "incident" and "hand off" in reasons(log), log)
+op = st.L["operations"][0]
+op["assessment"] = dict(assessment(op, outcome="incident-recorded"), handoff=["verify-main", "status", "triage"])
+st.version += 1
+run(w, st)
+w.snaps[PR + 1] = base_snapshot()
+log = run(w, st)
+check("15. with the handoff it closes, and sends wait for the handed-off publication",
+      ops(st)[0]["state"] == "assessed" and "handed off" in reasons(log), log)
+w, st = World(), Store()
+w.enqueue_mode = "uncertain"
+run(w, st)
+w.merge_now()
+op = st.L["operations"][0]
+op["assessment"] = assessment(op, outcome="merged-accepted")
+st.version += 1
+log = run(w, st)
+check("15. an uncertain send that in fact merged: accepting it first reads the merge, and needs the handoff",
+      ops(st)[0]["state"] == "unresolved" and "hand off" in reasons(log), log)
+w, st = World(), Store()
+to_merged(w, st)
+w.records.add("cd" * 20)
+w.auto_runs += [w.run_for("verify-main", 710, event="schedule", head="cd" * 20),
+                w.run_for("status", 711, event="workflow_run", head="cd" * 20),
+                w.run_for("triage", 712, event="pull_request_target", head=M, pull_requests=[PR])]
+run(w, st)
+check("15. the workflows' own triggers count as delivery (a scheduled verify-main on the merge, status after verify-main)",
+      not w.dispatched and ops(st)[0]["state"] == "following", ops(st)[0].get("followups"))
+w, st = World(), Store()
+to_merged(w, st)
+w.records.add("cd" * 20)
+w.auto_runs += [w.run_for("verify-main", 720, event="push", head="cd" * 20),
+                w.run_for("status", 721, event="push", head="cd" * 20),
+                w.run_for("triage", 722, event="pull_request_target", pull_requests=[PR], created_at="2026-12-20T01:00:00Z")]
+run(w, st)
+check("15. a triage run of this pull request from before its merge is not the merged handling: triage is dispatched",
+      [d[0] for d in w.dispatched] == ["triage"], w.dispatched)
 print()
 print(f"passed: {len(FAILS)} failure(s)" if not FAILS else f"FAILED: {len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)
