@@ -184,7 +184,8 @@ def tree_with(meter_src):
     """A copy of the scripts triage.py needs, with the given api_meter.py (None: no meter file)."""
     t = Path(tempfile.mkdtemp(prefix="meter-tree-"))
     (t / "scripts").mkdir()
-    for f in ("scripts/triage.py", "scripts/build_status.py", "steps.json"):
+    # build_status.py loads scripts/agent_review.py (the agent-review pilot's display), so it is copied too.
+    for f in ("scripts/triage.py", "scripts/build_status.py", "scripts/agent_review.py", "steps.json"):
         shutil.copy(ROOT / f, t / f)
     if meter_src is not None:
         (t / "scripts" / "api_meter.py").write_text(meter_src)
