@@ -310,33 +310,55 @@ def route_table(check_yml):
 
 
 def expected_jobs(check_yml, event):
-    """The exact job set of a successful run for an OUTSIDE author's contribution, by event."""
+    """The exact job set of a successful run for an OUTSIDE author's contribution, by event.
+
+    required: listed, in the attempt, with that conclusion. inapplicable: jobs of other routes,
+    justified skips: absent or skipped, never anything else. On merge_group the `merge group` job
+    (it checks the group's base and parents) is required; on pull_request it does nothing, and
+    `route` (which needs it) succeeding already implies it succeeded, so it may be absent there."""
     t = route_table(check_yml).get("contribution:false")
-    if not t:
+    if not t or event not in ("pull_request", "merge_group"):
         return None
-    return {"fixed": {"merge group": "success", "route": "success", "research record": t["research"],
-                      "pull request": t["pull-request"], "check": "success"},
-            "attack": t["attack-tests"], "event": event}
+    required = {"route": "success", "check": "success"}
+    inapplicable = []
+    for key, name in (("research", "research record"), ("pull-request", "pull request")):
+        if t[key] == "success":
+            required[name] = "success"
+        else:
+            inapplicable.append(name)
+    if t["attack-tests"] == "success":
+        return None                     # an outside author's route never runs attack-tests
+    optional = {}
+    if event == "merge_group":
+        required["merge group"] = "success"
+    else:
+        optional["merge group"] = "success"
+    return {"required": required, "optional": optional, "inapplicable": inapplicable, "event": event}
 
 
 def jobs_problems(jobs, attempt, want):
-    """Every job of the attempt is listed, known, in that attempt, with its route's conclusion."""
+    """Every listed job is known and in the attempt; required jobs succeeded; jobs of other routes
+    (research, every attack-tests leg however GitHub names it) are absent or skipped."""
     if want is None:
         return ["the trusted check.yml's route table could not be read: the job set is unknown"]
+    if type(jobs) is not dict:
+        return ["the jobs are not listed"]
     p = []
-    for name, concl in want["fixed"].items():
+    for name, concl in want["required"].items():
         j = jobs.get(name)
         if j is None:
             p.append(f"the job {name!r} is missing")
-        elif j["attempt"] != attempt or j["conclusion"] != concl:
-            p.append(f"the job {name!r} is {j['conclusion']} in attempt {j['attempt']}, not {concl} in {attempt}")
-    legs = [n for n in jobs if n.startswith(ATTACK + " (")]
-    if not legs:
-        p.append("the attack-tests job is not listed (its skip must be visible)")
-    for n in legs:
-        if jobs[n]["attempt"] != attempt or jobs[n]["conclusion"] != want["attack"]:
-            p.append(f"{n!r} is {jobs[n]['conclusion']}, not {want['attack']} (the route's justified state)")
-    unknown = sorted(n for n in jobs if n not in want["fixed"] and n not in legs)
+        elif j.get("attempt") != attempt or j.get("conclusion") != concl:
+            p.append(f"the job {name!r} is {j.get('conclusion')} in attempt {j.get('attempt')}, not {concl} in {attempt}")
+    for name, concl in want["optional"].items():
+        j = jobs.get(name)
+        if j is not None and (j.get("attempt") != attempt or j.get("conclusion") != concl):
+            p.append(f"the job {name!r} is {j.get('conclusion')} in attempt {j.get('attempt')}, not {concl} in {attempt}")
+    other = [n for n in jobs if n in want["inapplicable"] or n == ATTACK or n.startswith(ATTACK + " (")]
+    for n in other:
+        if jobs[n].get("conclusion") != "skipped" or jobs[n].get("attempt") != attempt:
+            p.append(f"{n!r} belongs to another route and must be skipped (or absent), not {jobs[n].get('conclusion')}")
+    unknown = sorted(n for n in jobs if n not in want["required"] and n not in want["optional"] and n not in other)
     if unknown:
         p.append(f"jobs this workflow does not define: {unknown}")
     return p
@@ -388,8 +410,7 @@ def identity(snap, d, art, enable_bytes, auth, prot):
     return {"repository_id": snap["repository"]["id"], "pr": snap["pr"]["number"],
             "generation": snap["pr"]["generation"], "head": snap["pr"]["head_sha"], "base": snap["main"]["sha"],
             "kind": d["tuple"].get("kind"), "step": d["tuple"].get("step"), "path": f.get("filename"),
-            "blob": f.get("sha"), "evidence": {k: ev.get(k) for k in ("run_id", "run_attempt", "workflow_blob",
-                                                                     "merge_sha", "merge_tree", "pr_generation")},
+            "blob": f.get("sha"), "evidence": json.loads(canonical(ev)),
             "verdict": {"artifact_id": (art or {}).get("artifact_id"), "digest": (art or {}).get("digest")},
             "authorization": auth, "enable_sha256": sha256(enable_bytes), "protection_sha256": prot}
 
@@ -612,10 +633,7 @@ def manual(R, op, why):
 
 def reconcile(R, version, L, op):
     gw, now = R.gw, R.now
-    if op["state"] in OWNER_STATES:
-        manual(R, op, f"operation is {op['state']}: its owner may still act (a send may be in flight)")
-        return
-    if op["state"] in ("incident", "unresolved") and op.get("assessment") is not None:
+    if op["state"] in OWNER_STATES + ("incident", "unresolved") and op.get("assessment") is not None:
         ap = assessment_problems(op)
         if ap:
             R.say("stop", reason="the assessment is not valid: " + "; ".join(ap))
@@ -624,6 +642,9 @@ def reconcile(R, version, L, op):
         set_state(op, "assessed", now, assessment=op["assessment"])
         R.save(version, L, "the assessment")
         R.say("assessed", pr=op["pr"], outcome=op["assessment"]["outcome"])
+        return
+    if op["state"] in OWNER_STATES:
+        manual(R, op, f"operation is {op['state']}: its owner may still act (a send may be in flight)")
         return
     if op["state"] == "incident":
         manual(R, op, f"incident on #{op['pr']}")

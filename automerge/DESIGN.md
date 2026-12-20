@@ -24,7 +24,7 @@ Every input below comes from the decision model's closed snapshot. The model ret
 | Step | Its id from the file path. The issue comes from the reviewed `step-issues.json` at M, never from a title. |
 | Head and files | Head sha H, which must be the last commit listed. The added file's blob comes from Git trees at M and at the tested merge [M, H]. |
 | Verified base | The captured main M. The evidence's base must equal M, and its merge parents must be exactly [M, H]. |
-| Checker run | `.github/workflows/check.yml` at main's blob, with run id and attempt. The expected jobs come from that file's own final gate, for the route an outside author's contribution takes: `merge group`, `route`, `pull request` and `check` succeed; `research record` and both `attack-tests` legs are skipped (they belong to other routes). Every job of the attempt must be listed, in that attempt, with exactly that conclusion. A job the file does not define, or a leg that ran when it should not, fails. |
+| Checker run | `.github/workflows/check.yml` at main's blob, with run id and attempt. The expected jobs come from that file's own final gate, for the route an outside author's contribution takes. `route`, `pull request` and `check` must succeed in that attempt. Jobs of other routes (`research record`, every `attack-tests` leg) are not required: they may be absent or skipped, but never anything else. `merge group` does nothing on a pull request, and `route` needs it, so it may be absent there; if listed, it must have succeeded. A job the file does not define fails. |
 | ACCEPTED artifact | A `contribution-verdict` artifact from that run, judged from its downloaded bytes: the digest is a complete `sha256:` of 64 hex digits and equals the hash of the bytes; the archive holds exactly the verdict file; the verdict names `ACCEPTED`, the repository id, pull request, lifecycle generation, path, blob, H, M, run and attempt. **No producer exists today** (`check.yml` uploads only `statement-preview`), so this input is always missing. Adding the producer is a separate checker change. |
 | Reviews and holds | All reviews, read twice. Changes requested, or a `disputed` / `needs-maintainer` label, means manual. |
 | Claims | The full replay (`triage.compute`), with a watermark, observation time and expiry. The step is unheld, or held by the author. |
@@ -61,7 +61,7 @@ A ruleset that excludes main, or one that targets tags, gives no guarantee.
 If any requirement is missing, there is no send. Being enqueued is not a merge. The receipt is:
 - the observed merge commit;
 - its parents [B, H] and its tree;
-- the successful `merge_group` run of `check.yml` on that commit, in one attempt, with the same job set as above, and `merge group` itself among the successful jobs (it is the job that checks the group's base and parents).
+- the successful `merge_group` run of `check.yml` on that commit, in one attempt, under the same rule as above, except that `merge group` is required and must have succeeded (it is the job that checks the group's base and parents).
 
 ## d. Permissions and where code runs
 

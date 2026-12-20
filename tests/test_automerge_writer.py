@@ -239,14 +239,14 @@ class Store:
         return self.version, copy.deepcopy(self.L)
 
     def cas(self, version, L):
-        if self.mode == "lose-next":            # applied, but the reply is lost
+        if self.mode == "lose-next":            # not applied, and the reply is lost
+            self.mode = "ok"
+            return "unknown"
+        if self.mode == "apply-lose-next":      # applied, but the reply is lost
             self.mode = "ok"
             if version == self.version:
                 self.version += 1
                 self.L = copy.deepcopy(L)
-            return "unknown"
-        if self.mode == "drop-next":            # not applied, and the reply is lost
-            self.mode = "ok"
             return "unknown"
         if version != self.version:
             return "conflict"
@@ -425,6 +425,12 @@ w.snapshot = snap_latch
 log = run(w, st)
 check("3. the out-of-queue stop latch set during the run: nothing sent (the owner cannot even record not-sent)",
       not w.enqueued and ops(st)[0]["state"] == "reserved", (log, ops(st)))
+log = run(w, st)
+check("3. that reserved operation then holds every run for a manual assessment", "manual assessment" in reasons(log)
+      and ops(st)[0]["state"] == "reserved", log)
+st.L["operations"][0]["assessment"] = assessment(ops(st)[0])
+run(w, st)
+check("3. a bound assessment of the reserved operation makes it terminal", ops(st)[0]["state"] == "assessed", ops(st))
 
 # ---------------------------------------------------------------- 4
 print("4. steps and files")
@@ -462,19 +468,32 @@ blocked(lambda w, s: s["evidence"].update(workflow_blob=OTHER), "a check run by 
 blocked(lambda w, s: s["evidence"]["jobs"]["pull request"].update(attempt=2), "a wrong-attempt job (mixed rerun)")
 blocked(lambda w, s: s["evidence"].update(synthetic=True), "synthetic evidence")
 blocked(lambda w, s: s["evidence"].update(pr_number=PR + 1), "evidence for another pull request number")
-blocked(lambda w, s: s["evidence"]["jobs"].pop("merge group"), "the merge group job missing from the run")
+blocked(lambda w, s: s["evidence"]["jobs"]["merge group"].update(conclusion="failure"), "the merge group job failed")
+blocked(lambda w, s: s["evidence"]["jobs"].pop("route"), "the route job missing from the run")
+blocked(lambda w, s: s["evidence"]["jobs"]["pull request"].update(conclusion="skipped"), "pull request skipped")
 blocked(lambda w, s: s["evidence"]["jobs"]["attack-tests (as-is)"].update(conclusion="success"),
         "attack-tests ran (not the contribution route)")
 blocked(lambda w, s: s["evidence"]["jobs"]["research record"].update(conclusion="success"), "the research route ran")
 blocked(lambda w, s: s["evidence"]["jobs"].update({"extra": {"attempt": 1, "conclusion": "success"}}),
         "a job the workflow does not define")
-blocked(lambda w, s: [s["evidence"]["jobs"].pop(k) for k in list(s["evidence"]["jobs"]) if k.startswith("attack-tests")],
-        "the attack-tests skip is not visible")
+blocked(lambda w, s: s["evidence"]["jobs"].update({"attack-tests": {"attempt": 1, "conclusion": "failure"}}),
+        "an unexpanded attack-tests job that failed")
+for name, mut in (("the attack-tests legs absent", lambda j: [j.pop(k) for k in list(j) if k.startswith("attack-tests")]),
+                  ("research absent", lambda j: j.pop("research record")),
+                  ("merge group absent on pull-request evidence (route, which needs it, succeeded)", lambda j: j.pop("merge group")),
+                  ("one unexpanded skipped attack-tests job", lambda j: ([j.pop(k) for k in list(j) if k.startswith("attack-tests")],
+                                                                         j.update({"attack-tests": {"attempt": 1, "conclusion": "skipped"}})))):
+    w, st = World(), Store()
+    mut(w.snaps[PR]["evidence"]["jobs"])
+    run(w, st)
+    check(f"5. inapplicable jobs are not required: {name}: enqueued", len(w.enqueued) == 1, ops(st))
 want = W.expected_jobs(CHECK_YML, "pull_request")
-check("5. the job set is derived from check.yml's own route table (contribution: research skipped, "
-      "pull request success, attack-tests skipped)",
-      want and want["fixed"]["research record"] == "skipped" and want["fixed"]["pull request"] == "success"
-      and want["attack"] == "skipped", want)
+check("5. the job set is derived from check.yml's own route table (contribution: route, pull request and "
+      "check required; research and attack-tests inapplicable)",
+      want and want["required"] == {"route": "success", "check": "success", "pull request": "success"}
+      and want["inapplicable"] == ["research record"] and "merge group" in want["optional"], want)
+check("5. on merge_group the merge group job is required",
+      W.expected_jobs(CHECK_YML, "merge_group")["required"].get("merge group") == "success")
 check("5. a check.yml without that route table gives no job set (never a guess)",
       W.expected_jobs(b"name: check\n", "pull_request") is None)
 
@@ -542,12 +561,12 @@ log_b = run(w, st, worker="B")
 check("7. two workers: one enqueue; the other loses the compare-and-swap, never rebases, stops",
       len(w.enqueued) == 1 and "conflict" in reasons(log_b) and "never rebased" in reasons(log_b), log_b)
 w, st = World(), Store()
-st.mode = "drop-next"
+st.mode = "lose-next"
 log = run(w, st)
 check("7. a reservation write lost and not applied: read back, not there, stop before any send",
       not w.enqueued and not ops(st), log)
 w, st = World(), Store()
-st.mode = "lose-next"
+st.mode = "apply-lose-next"
 log = run(w, st)
 check("7. a reservation write applied but its reply lost: read back finds the transition, the run continues",
       w.enqueued == [(PR, H)] and ops(st)[0]["state"] == "enqueued", log)
@@ -852,8 +871,15 @@ check("12. a live reservation is not reconciled before its send (the ledger neve
       ops(st)[0]["state"] == "enqueued" and all(e["what"] == "stop" for e in nested), nested)
 w, st = World(), Store()
 to_merged(w, st)
-st.mode = "lose-next"
+real_cas, kc = st.cas, [0]
+
+
+def lose_second(version, L):
+    kc[0] += 1
+    return "unknown" if kc[0] == 2 else real_cas(version, L)   # the save after the dispatch
+st.cas = lose_second
 run(w, st)
+st.cas = real_cas
 run(w, st)
 check("12. a lost save after a dispatch: verify-main is dispatched once", [d[0] for d in w.dispatched].count("verify-main") == 1, w.dispatched)
 w, st = World(), Store()
@@ -885,8 +911,12 @@ w.arts[PR]["digest"] = "sha256:"
 run(w, st)
 check("12. an empty digest alone: no enqueue", len(w.enqueued) == 0)
 w, st = World(), Store()
+jobs = w.snaps[PR]["evidence"]["jobs"]
+for k in ("merge group", "research record"):
+    jobs.pop(k)
 run(w, st)
-check("12. the actual outside-author job shape (both attack-tests legs skipped): enqueued", len(w.enqueued) == 1)
+check("12. the probe's literal outside-author shape (route, pull request, check; both attack-tests legs skipped): enqueued",
+      len(w.enqueued) == 1, ops(st))
 
 print()
 print(f"passed: {len(FAILS)} failure(s)" if not FAILS else f"FAILED: {len(FAILS)} failure(s)")
