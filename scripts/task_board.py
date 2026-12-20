@@ -308,7 +308,9 @@ def _tree(v):
 FULL_CARD = (("revision", "Revision"), ("scopeChange", "Scope change"), ("target", "Target (volume, kind, number, PDF page)"),
              ("relatedTargets", "Other statements named"), ("claim", "Claim"), ("subclaims", "Subclaims"),
              ("hypotheses", "Standing hypotheses"), ("definitions", "Definitions"), ("question", "Question"),
-             ("computation", "Computation"), ("proof", "Proof and dependency locations"), ("reuse", "Reuse"),
+             ("computation", "Computation"), ("proof", "Proof and dependency locations"),
+             ("excludedContext", "Excluded source context (not part of the work)"),
+             ("outOfScopeProvenance", "Out-of-scope provenance (not checked)"), ("reuse", "Reuse"),
              ("boundedScopeNote", "Bounded scope"), ("confirmation", "Confirmation provenance"),
              ("correctionsScreen", "Correction search"), ("candidateReason", "Why candidate"), ("stop", "Stop"))
 
@@ -329,7 +331,8 @@ def _question(c):
         subs = c.get("subclaims") or []
         if subs:
             q += " — subclaims: " + "; ".join(
-                f"({s['id']}) " + (f"“{s['quote']}”" if s.get("quote") else f"{s.get('paraphrase', '')} (paraphrase)") for s in subs)
+                f"({s['id']}) " + (f"[{s['role']}] " if s.get("role") else "")
+                + (f"“{s['quote']}”" if s.get("quote") else f"{s.get('paraphrase', '')} (paraphrase)") for s in subs)
         nl = _unresolved(c)
         if nl:
             q += " — definitions not located in this reading: " + "; ".join(nl)

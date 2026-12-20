@@ -1302,7 +1302,7 @@
  "cards": [
   {
    "id": "C-XXII-01",
-   "revision": 2,
+   "revision": 3,
    "lane": "C",
    "state": "ready",
    "title": "A fixed square binary map cannot strictly amplify normalized Hamming weight for every nonzero vector (subclaim a)",
@@ -1324,7 +1324,7 @@
     "quotePdfPage": 67,
     "scope": "subclaim (a) only, with its printed two-case argument (singular C; invertible C with x = C^{-1}e_j). The Hamiltonian realization, the rectangular sampler and later bounds on PDF 67 are out of scope.",
     "formulaTranscription": {
-     "text": "Transcription from the page image: x = C^{-1} e_j has wt(Cx) = 1 <= wt(x); A_i = (I - (-1)^{x_i} Z_i)/2, B_i = (I - Z_i)/2.",
+     "text": "Transcription from the page image: x = C^{-1} e_j has wt(Cx) = 1 <= wt(x).",
      "kind": "transcription from the rendered page, not a quote"
     }
    },
@@ -1387,10 +1387,23 @@
    "target": null,
    "relatedTargets": [],
    "scopeChange": {
-    "fromRevision": 1,
+    "fromRevision": 2,
     "date": "2026-12-20",
-    "change": "subclaim (b), the Hamiltonian realization, was removed from the scope: its mass and parity conventions ('declared mass 2M', 'separately transformed parities') were not located in this reading. No hypothesis was added."
-   }
+    "change": "cleanup, no change of task: the Hamiltonian realization (A_i, B_i) left the formula transcription; it is kept as excluded source context.",
+    "history": [
+     {
+      "fromRevision": 1,
+      "date": "2026-12-20",
+      "change": "subclaim (b), the Hamiltonian realization, was removed from the scope: its mass and parity conventions ('declared mass 2M', 'separately transformed parities') were not located in this reading. No hypothesis was added."
+     }
+    ]
+   },
+   "excludedContext": [
+    {
+     "text": "A_i = (I − (−1)^{x_i} Z_i)/2, B_i = (I − Z_i)/2 (the Hamiltonian realization)",
+     "why": "subclaim (b), out of scope since revision 2"
+    }
+   ]
   },
   {
    "id": "C-XXVII-01",
@@ -1748,7 +1761,7 @@
   },
   {
    "id": "C-XXXII-01",
-   "revision": 2,
+   "revision": 3,
    "lane": "C",
    "state": "ready",
    "title": "The concave ratio inequality for ϕt(e) = 1 − (1 − e)^t (scalar subclaim b)",
@@ -1770,7 +1783,7 @@
     "quotePdfPage": 192,
     "scope": "subclaim (b) only: the scalar function ϕt(e) = 1 − (1 − e)^t is concave on [0, 1] with ϕt(0) = 0, hence ϕt(a)/ϕt(b) ≥ a/b for 0 < a < b ≤ 1. The operator subclaim (a), the consequence for C370's densities and κ_t are out of scope.",
     "formulaTranscription": {
-     "text": "Transcription from the page image: J_t = I - (I - J)^{⊗t} has minimum φ_t(e) = 1 - (1 - e)^t.",
+     "text": "Transcription from the page image: φ_t(e) = 1 − (1 − e)^t.",
      "kind": "transcription from the rendered page, not a quote"
     }
    },
@@ -1809,9 +1822,7 @@
     "pdfPages": [
      192
     ],
-    "dependencies": [
-     "multiplicativity of the norm of the tensor acceptance (I - J)^{⊗t}"
-    ]
+    "dependencies": []
    },
    "reuse": "Restated in XXXIII PDF 4 and PDF 164; the lane-B pack lists the XX Theorem 8.1 setting.",
    "expectedOutput": "A lane-C report (tasks/templates/c-report.json): each step of the scope marked support, gap, error or unable-to-assess, with the reason; what was left out; and, if a counterexample is offered, each hypothesis tested against it.",
@@ -1840,14 +1851,31 @@
    "target": null,
    "relatedTargets": [],
    "scopeChange": {
-    "fromRevision": 1,
+    "fromRevision": 2,
     "date": "2026-12-20",
-    "change": "narrowed to the scalar subclaim (b). The operator subclaim (a) was removed: its mass-one convention was a reader's gloss, not located in this reading. The scalar domain (integer t ≥ 1, 0 < a < b ≤ 1) is stated explicitly as the board's scope, not as a printed hypothesis."
-   }
+    "change": "cleanup, no change of task: the operator fact (J_t = I − (I − J)^{⊗t} and the norm multiplicativity of the tensor acceptance) left the proof dependencies and the formula transcription; it is kept as excluded source context.",
+    "history": [
+     {
+      "fromRevision": 1,
+      "date": "2026-12-20",
+      "change": "narrowed to the scalar subclaim (b). The operator subclaim (a) was removed: its mass-one convention was a reader's gloss, not located in this reading. The scalar domain (integer t ≥ 1, 0 < a < b ≤ 1) is stated explicitly as the board's scope, not as a printed hypothesis."
+     }
+    ]
+   },
+   "excludedContext": [
+    {
+     "text": "J_t = I − (I − J)^{⊗t} has minimum φ_t(e) = 1 − (1 − e)^t (the operator subclaim (a)).",
+     "why": "out of scope since revision 2; shown only as the source's surrounding statement"
+    },
+    {
+     "text": "multiplicativity of the norm of the tensor acceptance (I − J)^{⊗t}",
+     "why": "used only by the excluded operator subclaim; not a dependency of the scalar task"
+    }
+   ]
   },
   {
    "id": "C-XXXVI-01",
-   "revision": 2,
+   "revision": 3,
    "lane": "C",
    "state": "ready",
    "title": "16-by-16 Walsh sign matrix: maximum bilinear correlation 64 over sign vectors (classical subtask)",
@@ -1865,7 +1893,7 @@
    },
    "laneBRank": 20,
    "claim": {
-    "quote": "Its minimum rejection fraction is exactly 3/8. Indeed the Walsh matrix M has MM⊤= 16I, so any two sign vectors give correlation at most 64 over the 256 edges.",
+    "quote": "Indeed the Walsh matrix M has MM⊤= 16I, so any two sign vectors give correlation at most 64 over the 256 edges.",
     "quotePdfPage": 10,
     "scope": "the classical signed-matrix statement only: for the 16-by-16 matrix M with entries (−1)^{x·y}, x, y ∈ F_2^4, every pair of sign vectors u, v ∈ {±1}^16 has u^T M v ≤ 64 (from MM^T = 16I), and v_y = (−1)^{y1y2+y3y4} with the matching u attains 64. The conversion to a 'rejection fraction' of 3/8, the quantum-space claim and the price calibration are out of scope.",
     "formulaTranscription": {
@@ -1940,10 +1968,23 @@
    },
    "relatedTargets": [],
    "scopeChange": {
-    "fromRevision": 1,
+    "fromRevision": 2,
     "date": "2026-12-20",
-    "change": "narrowed to the classical signed-matrix correlation bound and its attainment. The rejection-fraction conversion and the quantum-space subclaim were removed: neither the X-sign test nor the convention turning a correlation into a rejection fraction was located in this reading."
-   }
+    "change": "cleanup, no change of task: the rejection-fraction sentence left the claim quote; the quote now starts at the correlation bound, and the sentence is kept as excluded source context.",
+    "history": [
+     {
+      "fromRevision": 1,
+      "date": "2026-12-20",
+      "change": "narrowed to the classical signed-matrix correlation bound and its attainment. The rejection-fraction conversion and the quantum-space subclaim were removed: neither the X-sign test nor the convention turning a correlation into a rejection fraction was located in this reading."
+     }
+    ]
+   },
+   "excludedContext": [
+    {
+     "text": "“Its minimum rejection fraction is exactly 3/8.”",
+     "why": "the conversion from correlation to a rejection fraction is out of scope since revision 2 (its convention was not located in this reading)"
+    }
+   ]
   },
   {
    "id": "C-XXXIX-01",
@@ -3382,7 +3423,7 @@
   },
   {
    "id": "C-XLIII-REC-01",
-   "revision": 2,
+   "revision": 3,
    "lane": "C",
    "state": "ready",
    "title": "Block-matrix positivity gives the measured lower Z ⪰ R(R+(1+ηs)I)^{-1}",
@@ -3478,10 +3519,7 @@
      14
     ],
     "dependencies": [
-     "(5)",
-     "simultaneous moment estimate (inherited)",
-     "C728 v2",
-     "C729"
+     "(5)"
     ]
    },
    "reuse": "Same comparison re-derived in XLIII-R2 (qpcp_continuation_43.pdf) PDF 13 and XLIV PDF 4 and 43; XLI PDF 187 has the same argument with T in place of R.",
@@ -3511,10 +3549,23 @@
    "target": null,
    "relatedTargets": [],
    "scopeChange": {
-    "fromRevision": 1,
+    "fromRevision": 2,
     "date": "2026-12-20",
-    "change": "narrowed to the conditional block-matrix deduction. Subclaim (a), establishing W ⪯ R^2 + (1 + ηs)R from the inherited moment estimate, was removed; that bound is now an explicit premise (Premise 2), stated as given and not checked. The C728/C729 version question is left unresolved and unused."
-   }
+    "change": "cleanup, no change of task: the inherited simultaneous moment estimate and the C728/C729 citations left the proof dependencies; they are recorded as out-of-scope provenance of Premise 2.",
+    "history": [
+     {
+      "fromRevision": 1,
+      "date": "2026-12-20",
+      "change": "narrowed to the conditional block-matrix deduction. Subclaim (a), establishing W ⪯ R^2 + (1 + ηs)R from the inherited moment estimate, was removed; that bound is now an explicit premise (Premise 2), stated as given and not checked. The C728/C729 version question is left unresolved and unused."
+     }
+    ]
+   },
+   "outOfScopeProvenance": [
+    {
+     "text": "simultaneous moment estimate (inherited), cited as C728 v2, and C729",
+     "why": "the source of Premise 2 (W ⪯ R^2 + (1 + ηs)R), which this task takes as given and does not check; the version question between C728 and C729 is not resolved here"
+    }
+   ]
   },
   {
    "id": "C-XII-01",

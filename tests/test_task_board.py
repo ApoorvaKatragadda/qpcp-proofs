@@ -172,12 +172,36 @@ BY = {c["id"]: c for c in CARDS}
 HELD = ("C-XXII-01", "C-XXVIII-01", "C-XXIX-01", "C-XXXII-01", "C-XXXVI-01", "C-XXXI-01", "C-XLIII-REC-01", "C-XXXV-01")
 for cid in HELD:
     c = BY[cid]
-    narrowed = c["state"] == "ready" and c["revision"] == 2 and c["scopeChange"]["change"].startswith("narrowed") \
-        or c["state"] == "ready" and c["revision"] == 2 and "removed" in c["scopeChange"]["change"]
+    # The narrowing (revision 2) is stated in the scope change, or kept in its history after a later cleanup.
+    steps = [c.get("scopeChange") or {}] + list((c.get("scopeChange") or {}).get("history") or [])
+    narrowing = next((x for x in steps if x and x.get("fromRevision") == 1), {})
+    narrowed = c["state"] == "ready" and c["revision"] >= 2 and (
+        narrowing.get("change", "").startswith("narrowed") or "removed" in narrowing.get("change", ""))
     held = c["state"] == "candidate" and c["candidateReason"].startswith("held after review")
-    check(f"2. {cid} (held by review 191) is either a narrowed revision 2 with its scope change stated, or a candidate "
+    check(f"2. {cid} (held by review 191) is either a narrowed revision (2 or later) with its scope change stated, or a candidate "
           "with the reason", (narrowed or held) and not tb._unresolved(c) if c["state"] == "ready" else held,
           (c["state"], c["revision"], c.get("scopeChange")))
+# Review 192 cleanup: out-of-scope material is out of the working fields, kept only as labelled context.
+x = BY["C-XXXII-01"]
+check("2. C-XXXII-01: no operator or tensor fact in its proof dependencies or formula transcription",
+      x["proof"]["dependencies"] == [] and "⊗" not in x["claim"]["formulaTranscription"]["text"]
+      and any("⊗" in e["text"] for e in x["excludedContext"]))
+x = BY["C-XLIII-REC-01"]
+check("2. C-XLIII-REC-01: the inherited moment estimate and C728/C729 are provenance, not dependencies",
+      not any(("moment" in d or "C728" in d or "C729" in d) for d in x["proof"]["dependencies"])
+      and "C728" in x["outOfScopeProvenance"][0]["text"])
+x = BY["C-XXII-01"]
+check("2. C-XXII-01: the excluded realization is out of the formula transcription, kept as context",
+      "A_i" not in x["claim"]["formulaTranscription"]["text"] and "A_i" in x["excludedContext"][0]["text"])
+x = BY["C-XXXVI-01"]
+check("2. C-XXXVI-01: the rejection-fraction sentence is out of the claim quote, kept as context",
+      "rejection fraction" not in x["claim"]["quote"] and "rejection fraction" in x["excludedContext"][0]["text"])
+check("2. the cleaned cards are revision 3 and keep revision 2's scope change as history; confirmation dates unchanged",
+      all(BY[k]["revision"] == 3 and BY[k]["scopeChange"]["history"][0]["fromRevision"] == 1
+          for k in ("C-XXXII-01", "C-XLIII-REC-01", "C-XXII-01", "C-XXXVI-01")))
+check("4. the compact list shows a contextual subclaim's role (C-XXX-01 (b), (c); C-XVIII-01 (e))",
+      all(f"({sid}) [context (out of scope" in tb._question(BY[cid])
+          for cid, sid in (("C-XXX-01", "b"), ("C-XXX-01", "c"), ("C-XVIII-01", "e"))))
 check("2. C-XXX-01: the out-of-scope entries (b) and (c) are marked as context",
       [s.get("role", "work") for s in BY["C-XXX-01"]["subclaims"]] == ["work", "context (out of scope; not part of the work)",
                                                                        "context (out of scope; not part of the work)"])
