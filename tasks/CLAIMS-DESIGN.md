@@ -34,12 +34,15 @@ That is a proof-step claim service. Giving a task issue the `step` label would m
    - Step handling stays byte-for-byte unchanged.
    - Its tests prove that a task issue never reaches step logic and that a step issue never reaches task logic.
 6. **Global limits are checked before granting.** These are the policy's section 8 limits, counted from task issues only:
-   - one active or awaiting-publication assignment per account and per known operator;
+   - at most one assignment for each account and each known operator, counting one whose record still waits to be published;
    - ten concurrent reservations across the board.
 
    A known operator is matched from the declarations recorded with earlier claims and records. The match is declared, not verified.
 7. **Cross-checks are follow-on tasks.** A cross-check is a linked card, `<id>-X1`, with its own issue and its own single holder. Two holders are never placed on one issue.
-8. **A dispute does not hold the lease.** When a report is filed, or the time stop passes, the assignment is released. Any unresolved assessment stays recorded on the card.
+8. **Two holds, released at different times.**
+   - **The work lease** ends when the report is filed, or when the time stop passes.
+   - **The account's assignment hold** lasts until the report is published or a terminal disposition is recorded for it (rejected, withdrawn or lapsed). While it lasts, the account and its known operator cannot take another assignment, because the policy counts a record awaiting publication as an active assignment (§8).
+   - A mathematical disagreement may continue after both holds end. It stays recorded on the card, and it does not extend either hold.
 
 ## Until that extension is reviewed
 

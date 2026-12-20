@@ -1,13 +1,13 @@
 {
- "schema": "qpcp-tasks/catalogue/1",
- "catalogueVersion": 1,
- "asOf": "2026-12-19",
+ "schema": "qpcp-tasks/catalogue/2",
+ "catalogueVersion": 2,
+ "asOf": "2026-12-20",
  "status": "draft package for review; nothing activated",
  "activated": false,
  "policy": "qpcp-tasks/1-archival",
  "label": "Research-task report; agent assessment; operator separation declared, unverified where applicable; no specialist review or Lean proof status.",
  "basis": {
-  "main": "e5329eb",
+  "main": "c4fe014",
   "inventory": "local inventory of Volumes IX-XLIX and the companion note (not published); Volume XLII is not covered by it"
  },
  "sources": {
@@ -254,513 +254,1058 @@
  },
  "excludedTargets": [
   {
-   "ledgerId": "XII:5.2",
    "file": "quantum_pcp_continuation_XII.pdf",
    "pdfPage": 8,
    "label": "Proposition 5.2",
    "action": "supersedes",
    "by": "XIII PDF p. 43",
    "claimNumber": null,
-   "correctionQuote": "This improves the coeﬃcient-wise minimum estimate in XII while using exactly its two lower-comparison premises."
+   "correctionQuote": "This improves the coeﬃcient-wise minimum estimate in XII while using exactly its two lower-comparison premises.",
+   "ref": {
+    "volume": "XII",
+    "kind": "Proposition",
+    "number": "5.2",
+    "pdfPage": 8
+   }
   },
   {
-   "ledgerId": "XXX:2.1",
    "file": "qpcp_continuation_30.pdf",
    "pdfPage": 6,
    "label": "Theorem 2.1",
    "action": "supersedes",
    "by": "XXXI PDF p. 1",
    "claimNumber": null,
-   "correctionQuote": "The earlier schedule lost three powers of the logarithm."
+   "correctionQuote": "The earlier schedule lost three powers of the logarithm.",
+   "ref": {
+    "volume": "XXX",
+    "kind": "Theorem",
+    "number": "2.1",
+    "pdfPage": 6
+   }
   },
   {
-   "ledgerId": "XXXIII:10.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 60,
    "label": "Theorem 10.1",
    "action": "supersedes",
    "by": "XLI PDF p. 34",
    "claimNumber": "C450",
-   "correctionQuote": "The actual seven-label transfer, adjusted prices and rational contacts supersede the earlier versions."
+   "correctionQuote": "The actual seven-label transfer, adjusted prices and rational contacts supersede the earlier versions.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "10.1",
+    "pdfPage": 60
+   }
   },
   {
-   "ledgerId": "XXXIII:16.4",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 106,
    "label": "Theorem 16.4",
    "action": "withdraws",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C459",
-   "correctionQuote": "The early estimate of the C459 width was set aside."
+   "correctionQuote": "The early estimate of the C459 width was set aside.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "16.4",
+    "pdfPage": 106
+   }
   },
   {
-   "ledgerId": "XXXIII:33.2",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 231,
    "label": "Proposition 33.2",
    "action": "supersedes",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C466",
-   "correctionQuote": "An interpolation with nonzero variance cannot give the stronger zero-error assertion in the superseded argument."
+   "correctionQuote": "An interpolation with nonzero variance cannot give the stronger zero-error assertion in the superseded argument.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Proposition",
+    "number": "33.2",
+    "pdfPage": 231
+   }
   },
   {
-   "ledgerId": "XXXV:10.1",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 59,
    "label": "Theorem 10.1",
    "action": "supersedes",
    "by": "XLI PDF p. 34",
    "claimNumber": "C640",
-   "correctionQuote": "The actual seven-label transfer, adjusted prices and rational contacts supersede the earlier versions."
+   "correctionQuote": "The actual seven-label transfer, adjusted prices and rational contacts supersede the earlier versions.",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "10.1",
+    "pdfPage": 59
+   }
   },
   {
-   "ledgerId": "XXXV:17.3",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 110,
    "label": "Proposition 17.3",
    "action": "supersedes",
    "by": "XLI PDF p. 34",
    "claimNumber": "C671",
-   "correctionQuote": "The actual seven-label transfer, adjusted prices and rational contacts supersede the earlier versions."
+   "correctionQuote": "The actual seven-label transfer, adjusted prices and rational contacts supersede the earlier versions.",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Proposition",
+    "number": "17.3",
+    "pdfPage": 110
+   }
   },
   {
-   "ledgerId": "XXXV:20.1",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 141,
    "label": "Theorem 20.1",
    "action": "refutes",
    "by": "XXXVIII PDF p. 160",
    "claimNumber": "C693",
-   "correctionQuote": "Thus C761 has a zero output minimum even though the target lower bound is strictly positive. No price choice among those tests repairs this."
+   "correctionQuote": "Thus C761 has a zero output minimum even though the target lower bound is strictly positive. No price choice among those tests repairs this.",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "20.1",
+    "pdfPage": 141
+   }
   },
   {
-   "ledgerId": "XXXV:21.3",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 153,
    "label": "Corollary 21.3",
    "action": "refutes",
    "by": "XXXVIII PDF p. 160",
    "claimNumber": "C693",
-   "correctionQuote": "Thus C761 has a zero output minimum even though the target lower bound is strictly positive. No price choice among those tests repairs this."
+   "correctionQuote": "Thus C761 has a zero output minimum even though the target lower bound is strictly positive. No price choice among those tests repairs this.",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Corollary",
+    "number": "21.3",
+    "pdfPage": 153
+   }
   },
   {
-   "ledgerId": "XXXV:43.1",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 324,
    "label": "Proposition 43.1",
    "action": "refutes",
    "by": "XXXVI PDF p. 8",
    "claimNumber": "C718",
-   "correctionQuote": "This is a counterexample to that certificate, including when all five independent calibration labels have been handled exactly."
+   "correctionQuote": "This is a counterexample to that certificate, including when all five independent calibration labels have been handled exactly.",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Proposition",
+    "number": "43.1",
+    "pdfPage": 324
+   }
   },
   {
-   "ledgerId": "XLI:2.1",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 49,
    "label": "Proposition 2.1",
    "action": "refutes",
    "by": "XXXVIII PDF p. 160",
    "claimNumber": "C693",
-   "correctionQuote": "Thus C761 has a zero output minimum even though the target lower bound is strictly positive. No price choice among those tests repairs this."
+   "correctionQuote": "Thus C761 has a zero output minimum even though the target lower bound is strictly positive. No price choice among those tests repairs this.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Proposition",
+    "number": "2.1",
+    "pdfPage": 49
+   }
   }
  ],
  "markedTargets": [
   {
-   "ledgerId": "XII:2.1",
    "file": "quantum_pcp_continuation_XII.pdf",
    "pdfPage": 3,
    "label": "Theorem 2.1",
    "action": "weakens",
    "by": "XIII PDF p. 38",
    "claimNumber": null,
-   "correctionQuote": "The scalar statement is correct. An exact witness-uniform extension is also valid, but its positive-completeness analogue requires a stronger norm condition."
+   "correctionQuote": "The scalar statement is correct. An exact witness-uniform extension is also valid, but its positive-completeness analogue requires a stronger norm condition.",
+   "ref": {
+    "volume": "XII",
+    "kind": "Theorem",
+    "number": "2.1",
+    "pdfPage": 3
+   }
   },
   {
-   "ledgerId": "XVII:54.2",
    "file": "qpcp_continuation_17.pdf",
    "pdfPage": 161,
    "label": "Lemma 54.2",
    "action": "corrects",
    "by": "XVII PDF p. 163",
    "claimNumber": null,
-   "correctionQuote": "A fixed-vector counterexample and correction record."
+   "correctionQuote": "A fixed-vector counterexample and correction record.",
+   "ref": {
+    "volume": "XVII",
+    "kind": "Lemma",
+    "number": "54.2",
+    "pdfPage": 161
+   }
   },
   {
-   "ledgerId": "XXIX:2.1",
    "file": "qpcp_continuation_29.pdf",
    "pdfPage": 6,
    "label": "Theorem 2.1",
    "action": "corrects",
    "by": "XXX PDF p. 53",
    "claimNumber": "C37",
-   "correctionQuote": "Its embedded report and two end-to-end audits supply the corrected C36–C37 source."
+   "correctionQuote": "Its embedded report and two end-to-end audits supply the corrected C36–C37 source.",
+   "ref": {
+    "volume": "XXIX",
+    "kind": "Theorem",
+    "number": "2.1",
+    "pdfPage": 6
+   }
   },
   {
-   "ledgerId": "XXX:7.1",
    "file": "qpcp_continuation_30.pdf",
    "pdfPage": 29,
    "label": "Theorem 7.1",
    "action": "corrects",
    "by": "XXXI PDF p. 22",
    "claimNumber": null,
-   "correctionQuote": "keeping the corrected C117 v2 width charge."
+   "correctionQuote": "keeping the corrected C117 v2 width charge.",
+   "ref": {
+    "volume": "XXX",
+    "kind": "Theorem",
+    "number": "7.1",
+    "pdfPage": 29
+   }
   },
   {
-   "ledgerId": "XXXI:9.1",
    "file": "qpcp_continuation_31.pdf",
    "pdfPage": 27,
    "label": "Theorem 9.1",
    "action": "corrects",
    "by": "XXXI PDF p. 22",
    "claimNumber": "C117",
-   "correctionQuote": "keeping the corrected C117 v2 width charge."
+   "correctionQuote": "keeping the corrected C117 v2 width charge.",
+   "ref": {
+    "volume": "XXXI",
+    "kind": "Theorem",
+    "number": "9.1",
+    "pdfPage": 27
+   }
   },
   {
-   "ledgerId": "XXXIII:4.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 17,
    "label": "Theorem 4.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C473",
-   "correctionQuote": "For C480 and a related C473 review the correct identity is dr = 2819 +2409 < 2820."
+   "correctionQuote": "For C480 and a related C473 review the correct identity is dr = 2819 +2409 < 2820.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "4.1",
+    "pdfPage": 17
+   }
   },
   {
-   "ledgerId": "XXXIII:5.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 27,
    "label": "Theorem 5.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C482",
-   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index."
+   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "5.1",
+    "pdfPage": 27
+   }
   },
   {
-   "ledgerId": "XXXIII:6.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 36,
    "label": "Theorem 6.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C480",
-   "correctionQuote": "For C480 and a related C473 review the correct identity is dr = 2819 +2409 < 2820."
+   "correctionQuote": "For C480 and a related C473 review the correct identity is dr = 2819 +2409 < 2820.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "6.1",
+    "pdfPage": 36
+   }
   },
   {
-   "ledgerId": "XXXIII:13.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 74,
    "label": "Theorem 13.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 267",
    "claimNumber": "C448",
-   "correctionQuote": "The first C448 traversal had an incorrect bill and an overbroad width assertion. Version 2 uses the actual shared rules and the stated circuit inputs."
+   "correctionQuote": "The first C448 traversal had an incorrect bill and an overbroad width assertion. Version 2 uses the actual shared rules and the stated circuit inputs.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "13.1",
+    "pdfPage": 74
+   }
   },
   {
-   "ledgerId": "XXXIII:17.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 109,
    "label": "Theorem 17.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C470",
-   "correctionQuote": "For C470, C471 and C477 the safe estimate is log2 t < 411m."
+   "correctionQuote": "For C470, C471 and C477 the safe estimate is log2 t < 411m.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "17.1",
+    "pdfPage": 109
+   }
   },
   {
-   "ledgerId": "XXXIII:17.2",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 112,
    "label": "Theorem 17.2",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C471",
-   "correctionQuote": "For C470, C471 and C477 the safe estimate is log2 t < 411m."
+   "correctionQuote": "For C470, C471 and C477 the safe estimate is log2 t < 411m.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "17.2",
+    "pdfPage": 112
+   }
   },
   {
-   "ledgerId": "XXXIII:17.3",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 114,
    "label": "Theorem 17.3",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C477",
-   "correctionQuote": "For C470, C471 and C477 the safe estimate is log2 t < 411m."
+   "correctionQuote": "For C470, C471 and C477 the safe estimate is log2 t < 411m.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "17.3",
+    "pdfPage": 114
+   }
   },
   {
-   "ledgerId": "XXXIII:19.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 120,
    "label": "Lemma 19.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C476",
-   "correctionQuote": "This corrects an order of operations in one preliminary reconstruction. The author proof has the required order."
+   "correctionQuote": "This corrects an order of operations in one preliminary reconstruction. The author proof has the required order.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Lemma",
+    "number": "19.1",
+    "pdfPage": 120
+   }
   },
   {
-   "ledgerId": "XXXIII:19.2",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 121,
    "label": "Theorem 19.2",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C476",
-   "correctionQuote": "This corrects an order of operations in one preliminary reconstruction. The author proof has the required order."
+   "correctionQuote": "This corrects an order of operations in one preliminary reconstruction. The author proof has the required order.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "19.2",
+    "pdfPage": 121
+   }
   },
   {
-   "ledgerId": "XXXIII:21.1",
    "file": "qpcp_continuation_33.pdf",
    "pdfPage": 136,
    "label": "Theorem 21.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C488",
-   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index."
+   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index.",
+   "ref": {
+    "volume": "XXXIII",
+    "kind": "Theorem",
+    "number": "21.1",
+    "pdfPage": 136
+   }
   },
   {
-   "ledgerId": "XXXIV:10.1",
    "file": "qpcp_continuation_34.pdf",
    "pdfPage": 73,
    "label": "Lemma 10.1",
    "action": "corrects",
    "by": "XXXIV PDF p. 171",
    "claimNumber": "C506",
-   "correctionQuote": "The initial equality case omitted an exception for projections. Use v2."
+   "correctionQuote": "The initial equality case omitted an exception for projections. Use v2.",
+   "ref": {
+    "volume": "XXXIV",
+    "kind": "Lemma",
+    "number": "10.1",
+    "pdfPage": 73
+   }
   },
   {
-   "ledgerId": "XXXIV:12.4",
    "file": "qpcp_continuation_34.pdf",
    "pdfPage": 88,
    "label": "Theorem 12.4",
    "action": "weakens",
    "by": "XXXIV PDF p. 171",
    "claimNumber": "C555",
-   "correctionQuote": "The asymptotic assertion requires the growth condition in v2."
+   "correctionQuote": "The asymptotic assertion requires the growth condition in v2.",
+   "ref": {
+    "volume": "XXXIV",
+    "kind": "Theorem",
+    "number": "12.4",
+    "pdfPage": 88
+   }
   },
   {
-   "ledgerId": "XXXIV:22.1",
    "file": "qpcp_continuation_34.pdf",
    "pdfPage": 142,
    "label": "Theorem 22.1",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C482",
-   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index."
+   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index.",
+   "ref": {
+    "volume": "XXXIV",
+    "kind": "Theorem",
+    "number": "22.1",
+    "pdfPage": 142
+   }
   },
   {
-   "ledgerId": "XXXIV:22.5",
    "file": "qpcp_continuation_34.pdf",
    "pdfPage": 164,
    "label": "Proposition 22.5",
    "action": "corrects",
    "by": "XXXIII PDF p. 268",
    "claimNumber": "C488",
-   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index."
+   "correctionQuote": "The first C482 count missed the change from Bj old output occurrences to one new output per index.",
+   "ref": {
+    "volume": "XXXIV",
+    "kind": "Proposition",
+    "number": "22.5",
+    "pdfPage": 164
+   }
   },
   {
-   "ledgerId": "XXXV:3.2",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 13,
    "label": "Theorem 3.2",
    "action": "corrects",
    "by": "XXXV PDF p. 13",
    "claimNumber": "C579",
-   "correctionQuote": "Theorem 3.2 (C579 with the corrected concentration step)."
+   "correctionQuote": "Theorem 3.2 (C579 with the corrected concentration step).",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "3.2",
+    "pdfPage": 13
+   }
   },
   {
-   "ledgerId": "XXXV:24.1",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 178,
    "label": "Theorem 24.1",
    "action": "corrects",
    "by": "XXXVII PDF p. 3",
    "claimNumber": "C630",
-   "correctionQuote": "This is the corrected C630 sign."
+   "correctionQuote": "This is the corrected C630 sign.",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "24.1",
+    "pdfPage": 178
+   }
   },
   {
-   "ledgerId": "XXXV:26.1",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 188,
    "label": "Theorem 26.1",
    "action": "corrects",
    "by": "XXXV PDF p. 188",
    "claimNumber": "C590",
-   "correctionQuote": "Theorem 26.1 (C590 and C592, corrected)."
+   "correctionQuote": "Theorem 26.1 (C590 and C592, corrected).",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "26.1",
+    "pdfPage": 188
+   }
   },
   {
-   "ledgerId": "XXXV:33.2",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 238,
    "label": "Theorem 33.2",
    "action": "corrects",
    "by": "XXXV PDF p. 238",
    "claimNumber": "C647",
-   "correctionQuote": "Theorem 33.2 (C647 with the corrected site count, and C649)."
+   "correctionQuote": "Theorem 33.2 (C647 with the corrected site count, and C649).",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "33.2",
+    "pdfPage": 238
+   }
   },
   {
-   "ledgerId": "XXXV:40.2",
    "file": "qpcp_continuation_35.pdf",
    "pdfPage": 298,
    "label": "Theorem 40.2",
    "action": "corrects",
    "by": "XXXV PDF p. 298",
    "claimNumber": "C660",
-   "correctionQuote": "Theorem 40.2 (C660, corrected sampled arity)."
+   "correctionQuote": "Theorem 40.2 (C660, corrected sampled arity).",
+   "ref": {
+    "volume": "XXXV",
+    "kind": "Theorem",
+    "number": "40.2",
+    "pdfPage": 298
+   }
   },
   {
-   "ledgerId": "XXXVIII:9.1",
    "file": "qpcp_continuation_38.pdf",
    "pdfPage": 40,
    "label": "Theorem 9.1",
    "action": "corrects",
    "by": "XXXVIII PDF p. 162",
    "claimNumber": "C805",
-   "correctionQuote": "C805 uses the explicit guard and terminal correction. The flat addition applies only to qualifying auxiliary and format rows."
+   "correctionQuote": "C805 uses the explicit guard and terminal correction. The flat addition applies only to qualifying auxiliary and format rows.",
+   "ref": {
+    "volume": "XXXVIII",
+    "kind": "Theorem",
+    "number": "9.1",
+    "pdfPage": 40
+   }
   },
   {
-   "ledgerId": "XXXVIII:16.1",
    "file": "qpcp_continuation_38.pdf",
    "pdfPage": 70,
    "label": "Theorem 16.1",
    "action": "corrects",
    "by": "XXXVIII PDF p. 162",
    "claimNumber": "C844",
-   "correctionQuote": "The initial working proof of C844 omitted β1,α in the bracket defining λ1,α."
+   "correctionQuote": "The initial working proof of C844 omitted β1,α in the bracket defining λ1,α.",
+   "ref": {
+    "volume": "XXXVIII",
+    "kind": "Theorem",
+    "number": "16.1",
+    "pdfPage": 70
+   }
   },
   {
-   "ledgerId": "XXXVIII:22.4",
    "file": "qpcp_continuation_38.pdf",
    "pdfPage": 118,
    "label": "Theorem 22.4",
    "action": "corrects",
    "by": "XL PDF p. 314",
    "claimNumber": "C815",
-   "correctionQuote": "The C815 exponent correction was made after comparison."
+   "correctionQuote": "The C815 exponent correction was made after comparison.",
+   "ref": {
+    "volume": "XXXVIII",
+    "kind": "Theorem",
+    "number": "22.4",
+    "pdfPage": 118
+   }
   },
   {
-   "ledgerId": "XLI:6.1",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 81,
    "label": "Theorem 6.1",
    "action": "corrects",
    "by": "XLI PDF p. 191",
    "claimNumber": "C954",
-   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold."
+   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Theorem",
+    "number": "6.1",
+    "pdfPage": 81
+   }
   },
   {
-   "ledgerId": "XLI:6.2",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 82,
    "label": "Theorem 6.2",
    "action": "corrects",
    "by": "XLI PDF p. 191",
    "claimNumber": "C954",
-   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold."
+   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Theorem",
+    "number": "6.2",
+    "pdfPage": 82
+   }
   },
   {
-   "ledgerId": "XLI:16.2",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 141,
    "label": "Proposition 16.2",
    "action": "corrects",
    "by": "XLI PDF p. 87",
    "claimNumber": "C949",
-   "correctionQuote": "corrected by C949_probe_scope_correction_v1.md"
+   "correctionQuote": "corrected by C949_probe_scope_correction_v1.md",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Proposition",
+    "number": "16.2",
+    "pdfPage": 141
+   }
   },
   {
-   "ledgerId": "XLI:16.5",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 147,
    "label": "Lemma 16.5",
    "action": "corrects",
    "by": "XLI PDF p. 191",
    "claimNumber": "C957",
-   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold."
+   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Lemma",
+    "number": "16.5",
+    "pdfPage": 147
+   }
   },
   {
-   "ledgerId": "XLI:16.7",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 149,
    "label": "Proposition 16.7",
    "action": "corrects",
    "by": "XLI PDF p. 191",
    "claimNumber": "C957",
-   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold."
+   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Proposition",
+    "number": "16.7",
+    "pdfPage": 149
+   }
   },
   {
-   "ledgerId": "XLI:16.8",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 150,
    "label": "Proposition 16.8",
    "action": "corrects",
    "by": "XLI PDF p. 191",
    "claimNumber": "C957",
-   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold."
+   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Proposition",
+    "number": "16.8",
+    "pdfPage": 150
+   }
   },
   {
-   "ledgerId": "XLI:16.11",
    "file": "qpcp_continuation_41.pdf",
    "pdfPage": 154,
    "label": "Theorem 16.11",
    "action": "corrects",
    "by": "XLI PDF p. 191",
    "claimNumber": "C960",
-   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold."
+   "correctionQuote": "Proof v3 of C954 treats the actual old trial energy before bounding it by the public clipped threshold.",
+   "ref": {
+    "volume": "XLI",
+    "kind": "Theorem",
+    "number": "16.11",
+    "pdfPage": 154
+   }
   },
   {
-   "ledgerId": "XLIII-REC:5.1",
    "file": "qpcp_continuation_43_recovered.pdf",
    "pdfPage": 11,
    "label": "Theorem 5.1",
    "action": "weakens",
    "by": "XLIII-REC PDF p. 11",
    "claimNumber": null,
-   "correctionQuote": "Thus the quantitative nonzero ceiling retains the projection-entry hypothesis."
+   "correctionQuote": "Thus the quantitative nonzero ceiling retains the projection-entry hypothesis.",
+   "ref": {
+    "volume": "XLIII-REC",
+    "kind": "Theorem",
+    "number": "5.1",
+    "pdfPage": 11
+   }
   },
   {
-   "ledgerId": "XLVIII:2.1",
    "file": "qpcp_continuation_48.pdf",
    "pdfPage": 6,
    "label": "Theorem 2.1",
    "action": "corrects",
    "by": "XLVIII PDF p. 9",
    "claimNumber": null,
-   "correctionQuote": "Correction to the transcript. The recovered draft used 2𝑑as the prefactor."
+   "correctionQuote": "Correction to the transcript. The recovered draft used 2𝑑as the prefactor.",
+   "ref": {
+    "volume": "XLVIII",
+    "kind": "Theorem",
+    "number": "2.1",
+    "pdfPage": 6
+   }
   }
  ],
  "excludedClaimNumbers": [
-  "C233",
-  "C241",
-  "C283",
-  "C286",
-  "C323",
-  "C354",
-  "C358",
-  "C362",
-  "C363",
-  "C368",
-  "C378",
-  "C379",
-  "C382",
-  "C450",
-  "C459",
-  "C466",
-  "C509",
-  "C542",
-  "C640",
-  "C671",
-  "C693",
-  "C718",
-  "C728",
-  "C729",
-  "C930",
-  "C939"
+  {
+   "claimNumber": "C233",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXI",
+     "pdfPage": 4,
+     "target": "claims C233 and C241 (earlier physical route design)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C241",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXI",
+     "pdfPage": 4,
+     "target": "claims C233 and C241 (earlier physical route design)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C283",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXII",
+     "pdfPage": 185,
+     "target": "XXXI Theorem 7.1 (C283) physical separation bound"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C286",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XXXI",
+     "pdfPage": 93,
+     "target": "first attempted multiplicity argument for binary coefficients (draft of C286)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C323",
+   "corrections": [
+    {
+     "action": "refutes",
+     "volume": "XXXII",
+     "pdfPage": 190,
+     "target": "claim C323, optional factor 1/2 in a commutator disturbance bound"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C354",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XXXII",
+     "pdfPage": 190,
+     "target": "claim C354, first sensitivity hypotheses"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C358",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXII",
+     "pdfPage": 77,
+     "target": "claims C358-C363 (earlier all-width scales of XXXII)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C362",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XXXII",
+     "pdfPage": 191,
+     "target": "claim C362, first internal transitions omitting the external busy-bit change"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C363",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXII",
+     "pdfPage": 77,
+     "target": "claims C358-C363 (earlier all-width scales of XXXII)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C368",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XLI",
+     "pdfPage": 34,
+     "target": "claim C368 (scalar comparison) larger cutoff"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C378",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXIV",
+     "pdfPage": 169,
+     "target": "earlier tensor coefficient bound with exponent 645 (C379/C378/C382 route)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C379",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXIV",
+     "pdfPage": 169,
+     "target": "earlier tensor coefficient bound with exponent 645 (C379/C378/C382 route)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C382",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXIV",
+     "pdfPage": 169,
+     "target": "earlier tensor coefficient bound with exponent 645 (C379/C378/C382 route)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C450",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XLI",
+     "pdfPage": 34,
+     "target": "earlier versions of the transfer (claims C450, C640, C671 angles)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C459",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XXXIII",
+     "pdfPage": 268,
+     "target": "early estimate of the C459 width"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C466",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXIII",
+     "pdfPage": 268,
+     "target": "claim C466 earlier versions (zero-error assertion)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C509",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XXXIV",
+     "pdfPage": 171,
+     "target": "C509 (earlier versions; only v3 operative)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C542",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XL",
+     "pdfPage": 297,
+     "target": "C542 size count (XXXIV)"
+    },
+    {
+     "action": "withdraws",
+     "volume": "XXXIV",
+     "pdfPage": 171,
+     "target": "C542 linear size count"
+    },
+    {
+     "action": "withdraws",
+     "volume": "XXXIX",
+     "pdfPage": 246,
+     "target": "C542 count (XXXIV)"
+    },
+    {
+     "action": "withdraws",
+     "volume": "XXXV",
+     "pdfPage": 321,
+     "target": "C542 original count (XXXIV)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C640",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XLI",
+     "pdfPage": 34,
+     "target": "earlier versions of the transfer (claims C450, C640, C671 angles)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C671",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XLI",
+     "pdfPage": 34,
+     "target": "earlier versions of the transfer (claims C450, C640, C671 angles)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C693",
+   "corrections": [
+    {
+     "action": "refutes",
+     "volume": "XXXVIII",
+     "pdfPage": 160,
+     "target": "XXXVII §23 next experiment (64-copy binary-map recoding of C729 on C693 with three-site projections off honest ranges)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C718",
+   "corrections": [
+    {
+     "action": "refutes",
+     "volume": "XXXVI",
+     "pdfPage": 8,
+     "target": "the sufficient variance certificate (5) for C718 (XXXVI §3.1; C718 of XXXV)"
+    },
+    {
+     "action": "supersedes",
+     "volume": "XXXVII",
+     "pdfPage": 12,
+     "target": "XXXV §43.5 ranked experiment and XXXVI §3.1/§6 open C718 condition (sparse majority step)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C728",
+   "corrections": [
+    {
+     "action": "supersedes",
+     "volume": "XXXVIII",
+     "pdfPage": 6,
+     "target": "earlier proof of the C728 barrier invariant"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C729",
+   "corrections": [
+    {
+     "action": "refutes",
+     "volume": "XXXVIII",
+     "pdfPage": 160,
+     "target": "XXXVII §23 next experiment (64-copy binary-map recoding of C729 on C693 with three-site projections off honest ranges)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C930",
+   "corrections": [
+    {
+     "action": "withdraws",
+     "volume": "XL",
+     "pdfPage": 261,
+     "target": "C930 compact two-mode target (O(1 + k/log2(2k)) gates)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  },
+  {
+   "claimNumber": "C939",
+   "corrections": [
+    {
+     "action": "refutes",
+     "volume": "XL",
+     "pdfPage": 17,
+     "target": "C939 proposed four-qubit return of the 64-replica gain (principal candidate of this volume)"
+    }
+   ],
+   "versionNote": "The correction's own wording decides which versions are affected; a number alone identifies no version. A card naming this number must say which version it targets (correctedVersion)."
+  }
  ],
  "cards": [
   {
    "id": "C-XXII-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
-   "title": "A fixed square binary map cannot strictly amplify normalized Hamming weight for every nonzero vector",
+   "title": "A fixed square binary map cannot strictly amplify normalized Hamming weight for every nonzero vector (subclaim a)",
    "source": {
     "file": "qpcp_continuation_22.pdf",
     "sha256": "b1a8bffa1573c0855d15240f2f1d6577e1ad6cd99535a8d81cc90ba9ddf6255b",
@@ -773,12 +1318,11 @@
     ],
     "locator": "§18.8 (unnumbered), square-map statement"
    },
-   "ledgerId": null,
    "laneBRank": 19,
    "claim": {
     "quote": "A fixed square binary matrix C cannot strictly amplify normalized Hamming weight for every nonzero vector. If singular it kills one; if invertible, x = C−1ej has wt(Cx) = 1 ≤wt(x).",
     "quotePdfPage": 67,
-    "scope": "subclaims (a)-(b) only; the rectangular expander-walk sampler and all later bounds on PDF 67 are out of scope",
+    "scope": "subclaim (a) only, with its printed two-case argument (singular C; invertible C with x = C^{-1}e_j). The Hamiltonian realization, the rectangular sampler and later bounds on PDF 67 are out of scope.",
     "formulaTranscription": {
      "text": "Transcription from the page image: x = C^{-1} e_j has wt(Cx) = 1 <= wt(x); A_i = (I - (-1)^{x_i} Z_i)/2, B_i = (I - Z_i)/2.",
      "kind": "transcription from the rendered page, not a quote"
@@ -788,11 +1332,6 @@
     {
      "id": "a",
      "quote": "A fixed square binary matrix C cannot strictly amplify normalized Hamming weight for every nonzero vector.",
-     "pdfPage": 67
-    },
-    {
-     "id": "b",
-     "quote": "This has an actual Hamiltonian realization: Ai = (I −(−1)xiZi)/2, Bi = (I −Zi)/2 have minimum wt(x), and their separately transformed parities have minimum wt(Cx), both with declared mass 2M.",
      "pdfPage": 67
     }
    ],
@@ -811,15 +1350,8 @@
    "definitions": [
     {
      "term": "wt (Hamming weight), normalized weight f = wt(x)/M",
-     "where": "§18.8, PDF p. 67 (f defined in the next paragraph)"
-    },
-    {
-     "term": "declared mass 2M",
-     "where": "not located"
-    },
-    {
-     "term": "separately transformed parities",
-     "where": "not located (used only on PDF p. 67)"
+     "where": "§18.8, PDF p. 67 (f defined in the next paragraph)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -852,7 +1384,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "subclaim (b), the Hamiltonian realization, was removed from the scope: its mass and parity conventions ('declared mass 2M', 'separately transformed parities') were not located in this reading. No hypothesis was added."
+   }
   },
   {
    "id": "C-XXVII-01",
@@ -872,7 +1410,6 @@
     ],
     "locator": "§8.3 (unnumbered), inequality (9)"
    },
-   "ledgerId": null,
    "laneBRank": null,
    "claim": {
     "quote": "If delta>0 these inequalities give delta<=4E; delta=0 is immediate. Therefore the full operator inequality is",
@@ -908,11 +1445,13 @@
    "definitions": [
     {
      "term": "positive contraction (0 ⪯ T ⪯ I)",
-     "where": "standard; used in §8.1, PDF p. 30"
+     "where": "standard; used in §8.1, PDF p. 30",
+     "status": "standard convention"
     },
     {
      "term": "δ, E",
-     "where": "§8.3, PDF p. 32 (displayed definitions)"
+     "where": "§8.3, PDF p. 32 (displayed definitions)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -949,13 +1488,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XXVIII-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
-   "state": "ready",
+   "state": "candidate",
    "title": "Kernel, spectral sandwich and essential support of all-auxiliary product cores",
    "source": {
     "file": "qpcp_continuation_28.pdf",
@@ -969,7 +1509,6 @@
     ],
     "locator": "Proposition 7.1 (C19)"
    },
-   "ledgerId": "XXVIII:7.1",
    "laneBRank": null,
    "claim": {
     "quote": "Proposition 7.1 (Kernel and support scope of C19). For the all-auxiliary ancestry above, let Pt,a = supp(Ct,a). Then",
@@ -1026,19 +1565,23 @@
    "definitions": [
     {
      "term": "all-auxiliary return / ancestry, S_a",
-     "where": "§7.1, PDF p. 25 (return defined earlier in the volume; not located)"
+     "where": "§7.1, PDF p. 25 (return defined earlier in the volume; not located in this reading)",
+     "status": "unresolved in this reading"
     },
     {
      "term": "supp (support projection)",
-     "where": "standard"
+     "where": "standard",
+     "status": "standard convention"
     },
     {
      "term": "ess supp (essential physical support)",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     },
     {
      "term": "C08, C18 entry",
-     "where": "not located on these pages"
+     "where": "not located in this reading on these pages",
+     "status": "unresolved in this reading"
     }
    ],
    "proof": {
@@ -1074,13 +1617,25 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXVIII",
+    "kind": "Proposition",
+    "number": "7.1",
+    "pdfPage": 25
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "made a candidate; scope unchanged"
+   },
+   "candidateReason": "held after review: the whole-proposition scope depends on the all-auxiliary ancestry/entry conditions and 'essential physical support', not located in this reading, and no self-contained subclaim was identified."
   },
   {
    "id": "C-XXIX-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
-   "state": "ready",
+   "state": "candidate",
    "title": "Local replacement trial bounds the energy increase from adding a readout",
    "source": {
     "file": "qpcp_continuation_29.pdf",
@@ -1094,7 +1649,6 @@
     ],
     "locator": "Lemma 7.1"
    },
-   "ledgerId": "XXIX:7.1",
    "laneBRank": null,
    "claim": {
     "quote": "Lemma 7.1 (Local replacement trial). Let H = P i wihi be a positive parent of mass W, with true minimum E0. Let R be a normalized positive readout of mass one, supported on a physical set S, and suppose a state σS satisﬁes Tr(RσS) ≤ε. Deﬁne the actual aﬀected coeﬃcient load",
@@ -1134,15 +1688,18 @@
    "definitions": [
     {
      "term": "positive parent, mass W",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     },
     {
      "term": "normalized positive readout of mass one",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     },
     {
      "term": "L(S) affected coefficient load",
-     "where": "Lemma 7.1, PDF p. 16"
+     "where": "Lemma 7.1, PDF p. 16",
+     "status": "located"
     }
    ],
    "proof": {
@@ -1175,14 +1732,26 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXIX",
+    "kind": "Lemma",
+    "number": "7.1",
+    "pdfPage": 16
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "made a candidate; scope unchanged"
+   },
+   "candidateReason": "held after review: 'positive parent' and 'normalized readout of mass one' supply hypotheses the comparison uses, and were not located in this reading."
   },
   {
    "id": "C-XXXII-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
-   "title": "Tensor-copy rejection minimum and the concave ratio inequality",
+   "title": "The concave ratio inequality for ϕt(e) = 1 − (1 − e)^t (scalar subclaim b)",
    "source": {
     "file": "qpcp_continuation_32.pdf",
     "sha256": "0c991551068c08cfda99c4874bd2ca6511ac7bd150bd5ae853bb2df3482d8683",
@@ -1195,12 +1764,11 @@
     ],
     "locator": "§67.1 (unnumbered), tensor-rejection minimum and concave ratio"
    },
-   "ledgerId": null,
    "laneBRank": 7,
    "claim": {
     "quote": "First, ϕt is concave with ϕt(0) = 0, so ϕt(a)/ϕt(b) ≥a/b for 0 < a < b.",
     "quotePdfPage": 192,
-    "scope": "subclaims (a) and (b); the consequence for C370's densities and the compiler coefficient κ_t are out of scope",
+    "scope": "subclaim (b) only: the scalar function ϕt(e) = 1 − (1 − e)^t is concave on [0, 1] with ϕt(0) = 0, hence ϕt(a)/ϕt(b) ≥ a/b for 0 < a < b ≤ 1. The operator subclaim (a), the consequence for C370's densities and κ_t are out of scope.",
     "formulaTranscription": {
      "text": "Transcription from the page image: J_t = I - (I - J)^{⊗t} has minimum φ_t(e) = 1 - (1 - e)^t.",
      "kind": "transcription from the rendered page, not a quote"
@@ -1208,22 +1776,12 @@
    },
    "subclaims": [
     {
-     "id": "a",
-     "quote": "has minimum ϕt(e) = 1 −(1 −e)t. The norm of the positive tensor acceptance proves the lower bound on all entangled inputs, and a product of minimizing vectors attains it.",
-     "pdfPage": 192
-    },
-    {
      "id": "b",
      "quote": "First, ϕt is concave with ϕt(0) = 0, so ϕt(a)/ϕt(b) ≥a/b for 0 < a < b.",
      "pdfPage": 192
     }
    ],
    "hypotheses": [
-    {
-     "kind": "literal",
-     "text": "For a positive mass-one operator J with minimum e, the exact t-copy tensor rejection",
-     "pdfPage": 192
-    },
     {
      "kind": "paraphrase",
      "text": "t ≥ 1 an integer; e, a, b in [0, 1].",
@@ -1233,16 +1791,18 @@
      "kind": "literal",
      "text": "This section proposes a future physical map. It asserts no construction of that map.",
      "pdfPage": 192
+    },
+    {
+     "kind": "scope",
+     "text": "The function is the printed ϕt(e) = 1 − (1 − e)^t for an integer t ≥ 1 (the number of tensor copies), on the domain 0 ≤ e ≤ 1; the ratio claim is for 0 < a < b ≤ 1. This domain is stated by the board for the scalar task; the operator convention that would place e in [0, 1] is not used.",
+     "where": "§67.1, PDF p. 192 (the domain is the board's statement)"
     }
    ],
    "definitions": [
     {
-     "term": "positive mass-one operator (read as 0 ⪯ J ⪯ I)",
-     "where": "not located on this page"
-    },
-    {
-     "term": "minimum (least eigenvalue)",
-     "where": "report-wide convention; not located"
+     "term": "ϕt(e) = 1 − (1 − e)^t",
+     "where": "§67.1, PDF p. 192 (the displayed minimum)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -1277,14 +1837,20 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "narrowed to the scalar subclaim (b). The operator subclaim (a) was removed: its mass-one convention was a reader's gloss, not located in this reading. The scalar domain (integer t ≥ 1, 0 < a < b ≤ 1) is stated explicitly as the board's scope, not as a printed hypothesis."
+   }
   },
   {
    "id": "C-XXXVI-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
-   "title": "16-by-16 signed complete bipartite graph has minimum rejection fraction 3/8",
+   "title": "16-by-16 Walsh sign matrix: maximum bilinear correlation 64 over sign vectors (classical subtask)",
    "source": {
     "file": "qpcp_continuation_36.pdf",
     "sha256": "27e74e043906e735b41189f98533769e0a6074e5b064f3e588bf3362aa8791d2",
@@ -1297,12 +1863,11 @@
     ],
     "locator": "Corollary 5.2, proof step (finite core)"
    },
-   "ledgerId": "XXXVI:5.2",
    "laneBRank": 20,
    "claim": {
     "quote": "Its minimum rejection fraction is exactly 3/8. Indeed the Walsh matrix M has MM⊤= 16I, so any two sign vectors give correlation at most 64 over the 256 edges.",
     "quotePdfPage": 10,
-    "scope": "the finite-core statement only; the price calibration in the rest of Corollary 5.2 is out of scope",
+    "scope": "the classical signed-matrix statement only: for the 16-by-16 matrix M with entries (−1)^{x·y}, x, y ∈ F_2^4, every pair of sign vectors u, v ∈ {±1}^16 has u^T M v ≤ 64 (from MM^T = 16I), and v_y = (−1)^{y1y2+y3y4} with the matching u attains 64. The conversion to a 'rejection fraction' of 3/8, the quantum-space claim and the price calibration are out of scope.",
     "formulaTranscription": {
      "text": "Transcription from the page image: signs (-1)^{x·y} for x, y ∈ F_2^4; v_y = (-1)^{y1 y2 + y3 y4}.",
      "kind": "transcription from the rendered page, not a quote"
@@ -1311,16 +1876,12 @@
    "subclaims": [
     {
      "id": "a",
-     "paraphrase": "Over all ±1 labellings, the minimum fraction of violated signed edges is exactly 3/8 (correlation at most 64 of 256)."
+     "quote": "Indeed the Walsh matrix M has MM⊤= 16I, so any two sign vectors give correlation at most 64 over the 256 edges.",
+     "pdfPage": 10
     },
     {
      "id": "b",
      "quote": "has Walsh transform of magnitude four at every coordinate, and the matching choice of left signs attains 64.",
-     "pdfPage": 10
-    },
-    {
-     "id": "c",
-     "quote": "Simultaneous X diagonality proves the same minimum on the entire quantum space.",
      "pdfPage": 10
     }
    ],
@@ -1333,12 +1894,9 @@
    ],
    "definitions": [
     {
-     "term": "X-sign graph, rejection fraction",
-     "where": "not located (read as: fraction of edges whose X-parity test with the printed sign fails)"
-    },
-    {
      "term": "Walsh matrix",
-     "where": "standard"
+     "where": "standard",
+     "status": "standard convention"
     }
    ],
    "proof": {
@@ -1374,7 +1932,18 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXVI",
+    "kind": "Corollary",
+    "number": "5.2",
+    "pdfPage": 10
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "narrowed to the classical signed-matrix correlation bound and its attainment. The rejection-fraction conversion and the quantum-space subclaim were removed: neither the X-sign test nor the convention turning a correlation into a rejection fraction was located in this reading."
+   }
   },
   {
    "id": "C-XXXIX-01",
@@ -1394,7 +1963,6 @@
     ],
     "locator": "Lemma 12.1"
    },
-   "ledgerId": "XXXIX:12.1",
    "laneBRank": null,
    "claim": {
     "quote": "let C be its matrix of crossing edges between the two shores of any bipartition, with entries over F2. If ν = rankF2 C, there are 2ν equal nonzero squared Schmidt coefficients 2−ν.",
@@ -1421,11 +1989,13 @@
    "definitions": [
     {
      "term": "crossing-edge matrix C over F2",
-     "where": "Lemma 12.1, PDF p. 97"
+     "where": "Lemma 12.1, PDF p. 97",
+     "status": "located"
     },
     {
      "term": "Schmidt coefficients",
-     "where": "standard"
+     "where": "standard",
+     "status": "standard convention"
     }
    ],
    "proof": {
@@ -1458,7 +2028,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXIX",
+    "kind": "Lemma",
+    "number": "12.1",
+    "pdfPage": 97
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-CN-01",
@@ -1478,7 +2054,6 @@
     ],
     "locator": "§1, exact restart rule (1) after Theorem 1.1"
    },
-   "ledgerId": null,
    "laneBRank": 23,
    "claim": {
     "quote": "The exact restart rule. Given the pair above, replace it by 𝐴⊗𝑟, 𝐵⊗𝑟. For all nonzero 𝐴, 𝐵, write 𝑒= 𝐸(𝐽) and 𝑒𝑟for the new minimum. Then",
@@ -1523,7 +2098,8 @@
    "definitions": [
     {
      "term": "E (least eigenvalue of the normalized cost)",
-     "where": "§1, PDF p. 3"
+     "where": "§1, PDF p. 3",
+     "status": "located"
     }
    ],
    "proof": {
@@ -1559,8 +2135,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "CN:1.1"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "CN",
+     "kind": "Theorem",
+     "number": "1.1",
+     "pdfPage": 3
+    }
    ]
   },
   {
@@ -1581,7 +2163,6 @@
     ],
     "locator": "§1.4 'Separate sufficient criterion' (amplification recurrence)"
    },
-   "ledgerId": null,
    "laneBRank": 4,
    "claim": {
     "quote": "For 0 < 𝑏≤𝑐r/8, 0 ≤𝛿≤min((𝛼−1)𝑏/2, 𝛽/4), induction gives the NO lower min(((1+𝛼)/2)𝑡𝑏, 𝛽−𝛿).",
@@ -1624,7 +2205,8 @@
    "definitions": [
     {
      "term": "κ_t (normalized NO minimum after t rounds), c_r, μ, δ",
-     "where": "§1.4 'Separate sufficient criterion', PDF p. 5"
+     "where": "§1.4 'Separate sufficient criterion', PDF p. 5",
+     "status": "located"
     }
    ],
    "proof": {
@@ -1661,7 +2243,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XVI-01",
@@ -1681,7 +2264,6 @@
     ],
     "locator": "Lemma 37.2"
    },
-   "ledgerId": "XVI:37.2",
    "laneBRank": null,
    "claim": {
     "quote": "Lemma 37.2 (Local compression with an explicit defect charge). Let 0 ⪯B ⪯I act on a system W and ancillas A, and let G = IW ⊗|0⟩⟨0|A, Q = I −G, and A0 = (IW ⊗⟨0|)B(IW ⊗|0⟩). Then",
@@ -1718,7 +2300,8 @@
    "definitions": [
     {
      "term": "G, Q, A_0",
-     "where": "Lemma 37.2, PDF p. 88"
+     "where": "Lemma 37.2, PDF p. 88",
+     "status": "located"
     }
    ],
    "proof": {
@@ -1754,7 +2337,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XVI",
+    "kind": "Lemma",
+    "number": "37.2",
+    "pdfPage": 88
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XXIII-01",
@@ -1776,7 +2365,6 @@
     ],
     "locator": "§17.3 (unnumbered)"
    },
-   "ledgerId": null,
    "laneBRank": 6,
    "claim": {
     "quote": "Where a route instead uses approximation error ηj, both the honest upper recurrence and the all-state lower recurrence must charge it. For example,",
@@ -1814,11 +2402,13 @@
    "definitions": [
     {
      "term": "a_j (quantity being recurred), C_a, eta_j",
-     "where": "not located beyond the display on §17.3, PDF p. 63"
+     "where": "not located in this reading beyond the display on §17.3, PDF p. 63",
+     "status": "out-of-scope background"
     },
     {
      "term": "M_j, n_j (block size / term count per round), closed fixed-format block",
-     "where": "§17.3, PDF p. 62; 'fixed-format block' not located as a formal definition"
+     "where": "§17.3, PDF p. 62; 'fixed-format block' not located in this reading as a formal definition",
+     "status": "out-of-scope background"
     }
    ],
    "proof": {
@@ -1849,11 +2439,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": [],
+   "boundedScopeNote": "The sign conditions (nonnegativity of C_a and of the error terms) are not printed; working out what the printed implication requires is part of the task. Do not assume them, and leave the construction around the recurrence out of the task."
   },
   {
    "id": "C-XXX-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
    "title": "Additive localization of two shallow global involutions at fixed additive error",
@@ -1869,7 +2461,6 @@
     ],
     "locator": "Theorem 5.1 (C129 v2)"
    },
-   "ledgerId": "XXX:5.1",
    "laneBRank": null,
    "claim": {
     "quote": "For ﬁxed rational 0 < ϵ < 1 there exists a list L of ﬁxed arity with one additional register of at most ⌈8/ϵ⌉levels such that",
@@ -1889,12 +2480,14 @@
     {
      "id": "b",
      "quote": "The construction is uniform in deterministic polynomial time given rational or ﬁxed-ﬁeld algebraic local matrices and the absolute phases of the bounded-support diﬀerences speciﬁed below, in a ﬁxed algebraic ﬁeld with polynomial bit length.",
-     "pdfPage": 19
+     "pdfPage": 19,
+     "role": "context (out of scope; not part of the work)"
     },
     {
      "id": "c",
      "quote": "The same result holds for ﬁxed q global signs given a nonempty list of m bounded words Vi and the following condition.",
-     "pdfPage": 19
+     "pdfPage": 19,
+     "role": "context (out of scope; not part of the work)"
     }
    ],
    "hypotheses": [
@@ -1907,19 +2500,23 @@
    "definitions": [
     {
      "term": "support of a unitary (ignoring scalar phase)",
-     "where": "§5.1, PDF p. 19"
+     "where": "§5.1, PDF p. 19",
+     "status": "located"
     },
     {
      "term": "small / large differences, classes, representatives R_c, T_a, L",
-     "where": "§5.1, PDF p. 19"
+     "where": "§5.1, PDF p. 19",
+     "status": "located"
     },
     {
      "term": "E_S (single-qubit Pauli twirl average), B_j(C), cone parameters h, a, k0",
-     "where": "§5.2, PDF p. 20"
+     "where": "§5.2, PDF p. 20",
+     "status": "located"
     },
     {
      "term": "E_0 (ground energy), list, arity",
-     "where": "not located in this pass (standard in the series)"
+     "where": "not located in this reading in this pass (standard in the series)",
+     "status": "standard convention"
     }
    ],
    "proof": {
@@ -1957,11 +2554,22 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXX",
+    "kind": "Theorem",
+    "number": "5.1",
+    "pdfPage": 19
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "no change of scope: entries (b) and (c) are now marked as context, not work items."
+   }
   },
   {
    "id": "C-XXXI-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
    "title": "Operator lower bound for the separated-set generating polynomial in terms of the energy",
@@ -1977,12 +2585,11 @@
     ],
     "locator": "Lemma 21.2"
    },
-   "ledgerId": "XXXI:21.2",
    "laneBRank": null,
    "claim": {
     "quote": "Lemma 21.2 (Lower bound from the energy). For t ≥0, Z(t) ⪰(1 + Lt)E/LI.",
     "quotePdfPage": 57,
-    "scope": "whole statement: subclaims (a) and (b)",
+    "scope": "subclaim (a) only: for t ≥ 0, Z(t) ⪰ (1 + Lt)^{E/L} I with the §21 setup (P_i, H, E = λmin(H), d, L = 1 + d^2, separated sets). The commuting-class bound (b) is out of scope.",
     "formulaTranscription": {
      "text": "Z(t) >= (1 + L t)^{E/L} I, with L = 1 + d^2 and E = lambda_min(H); Z(t) = sum over separated S of t^{|S|} P_S, P_S = prod_{i in S} P_i, P_emptyset = I.",
      "kind": "transcription from the rendered page, not a quote"
@@ -1992,11 +2599,6 @@
     {
      "id": "a",
      "quote": "Lemma 21.2 (Lower bound from the energy). For t ≥0, Z(t) ⪰(1 + Lt)E/LI.",
-     "pdfPage": 57
-    },
-    {
-     "id": "b",
-     "quote": "If only subsets in a commuting class with count operator C are used in the sum, the restricted sum is at least exp[C ln(1 + Lt)/L].",
      "pdfPage": 57
     }
    ],
@@ -2025,19 +2627,23 @@
    "definitions": [
     {
      "term": "separated set S (pairwise graph distance at least three)",
-     "where": "§21.1, PDF p. 57"
+     "where": "§21.1, PDF p. 57",
+     "status": "located"
     },
     {
      "term": "P_S, Z(t)",
-     "where": "§21.1, PDF p. 57"
+     "where": "§21.1, PDF p. 57",
+     "status": "located"
     },
     {
      "term": "L = 1 + d^2 (defined inside the statement of Theorem 21.1)",
-     "where": "Theorem 21.1, PDF p. 57"
+     "where": "Theorem 21.1, PDF p. 57",
+     "status": "located"
     },
     {
-     "term": "commuting class, count operator C",
-     "where": "not located (used without separate definition)"
+     "term": "E = λmin(H), H = Σ P_i",
+     "where": "§21 opening, PDF p. 57 (literal: 'E = λmin(H)')",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2072,7 +2678,18 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXI",
+    "kind": "Lemma",
+    "number": "21.2",
+    "pdfPage": 57
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "narrowed to subclaim (a). Subclaim (b) was removed: its commuting class and count operator were not located in this reading. E's definition was located on PDF 57 and is now cited."
+   }
   },
   {
    "id": "C-XXXIV-01",
@@ -2092,7 +2709,6 @@
     ],
     "locator": "Theorem 14.2 (C558)"
    },
-   "ledgerId": "XXXIV:14.2",
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 14.2 (C558, simultaneous marginal distances). For every global density matrix ρ, te(ρ) ≥pe(ρ), fe(ρ) ≥pe(ρ).",
@@ -2135,11 +2751,13 @@
    "definitions": [
     {
      "term": "P_e, tau_e, p_e, t_e, f_e, color C, sign s",
-     "where": "§14.2, PDF p. 97"
+     "where": "§14.2, PDF p. 97",
+     "status": "located"
     },
     {
      "term": "weighted means (weights w_e / W)",
-     "where": "§14.2, PDF p. 97 (weights; 'weighted mean' not separately defined)"
+     "where": "§14.2, PDF p. 97 (weights; 'weighted mean' not separately defined)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2175,7 +2793,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXIV",
+    "kind": "Theorem",
+    "number": "14.2",
+    "pdfPage": 97
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XLIV-01",
@@ -2195,7 +2819,6 @@
     ],
     "locator": "§6 sharp two-dimensional price test (unnumbered)"
    },
-   "ledgerId": null,
    "laneBRank": 27,
    "claim": {
     "quote": "To enforce H ⪰λI, λ > q is impossible by the kernel test. When 0 ≤λ ≤q and λ ≥r, the least p is λ −ra.",
@@ -2238,15 +2861,18 @@
    "definitions": [
     {
      "term": "fully normalized bill",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     },
     {
      "term": "kernel test",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     },
     {
      "term": "'least p' = least <B> on a unit vector with <D> = a compatible with H ⪰ λI (reading of the text)",
-     "where": "§6, PDF p. 10 (paraphrase)"
+     "where": "§6, PDF p. 10 (paraphrase)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2283,7 +2909,8 @@
     "crossChecks": []
    },
    "candidateReason": "two terms the claim depends on ('fully normalized bill', 'kernel test') are not defined in the volume; needs a curator's locator first",
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XLVII-01",
@@ -2303,7 +2930,6 @@
     ],
     "locator": "Theorem 1 of §3.8 (local-faithfulness lifting)"
    },
-   "ledgerId": "XLVII:1",
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 1. Under (1)–(6), ‖𝐽†𝐻cons𝐽‖ ≤𝐸𝑃/𝜂. (7) In particular if 𝐻cons𝐽𝑃= 0, then 𝐻cons𝐽= 0: the initialized-only common kernel lifts to the all-data history kernel. More generally, 𝐸𝑃= 0 already suffices.",
@@ -2354,15 +2980,18 @@
    "definitions": [
     {
      "term": "J (history map), U_t, alpha_t, |c_t>",
-     "where": "§3.8 item 1, PDF p. 57"
+     "where": "§3.8 item 1, PDF p. 57",
+     "status": "located"
     },
     {
      "term": "E_P (initialized mean energy)",
-     "where": "§3.8, PDF p. 58, (3)"
+     "where": "§3.8, PDF p. 58, (3)",
+     "status": "located"
     },
     {
      "term": "fiber, R_{a,I}, eta",
-     "where": "§3.8 item 2, PDF p. 58"
+     "where": "§3.8 item 2, PDF p. 58",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2398,7 +3027,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XLVII",
+    "kind": "Theorem",
+    "number": "1",
+    "pdfPage": 58
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-IX-01",
@@ -2418,7 +3053,6 @@
     ],
     "locator": "Theorem 2.1"
    },
-   "ledgerId": null,
    "laneBRank": 12,
    "claim": {
     "quote": "Theorem 2.1 (Uniform stabilizer energy comparison). For every density matrix ρ, there is a pure stabilizer state σ with Tr(Hσ) ≤CEρ.",
@@ -2461,11 +3095,13 @@
    "definitions": [
     {
      "term": "r_j, e_j",
-     "where": "proof of Theorem 2.1, PDF p. 12"
+     "where": "proof of Theorem 2.1, PDF p. 12",
+     "status": "located"
     },
     {
      "term": "pure stabilizer state, maximal isotropic subspace",
-     "where": "standard; not defined in the volume"
+     "where": "standard; not defined in the volume",
+     "status": "standard convention"
     }
    ],
    "proof": {
@@ -2501,8 +3137,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "IX:2.1"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "IX",
+     "kind": "Theorem",
+     "number": "2.1",
+     "pdfPage": 12
+    }
    ]
   },
   {
@@ -2525,7 +3167,6 @@
     ],
     "locator": "Theorem 10.1"
    },
-   "ledgerId": "XIII:10.1",
    "laneBRank": 29,
    "claim": {
     "quote": "The bound is attained in dimension two and is therefore optimal under the stated hypotheses. No commutation between P, H, C is assumed.",
@@ -2566,7 +3207,8 @@
    "definitions": [
     {
      "term": "F(β, c)",
-     "where": "Theorem 10.1, (39), PDF p. 41"
+     "where": "Theorem 10.1, (39), PDF p. 41",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2604,7 +3246,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XIII",
+    "kind": "Theorem",
+    "number": "10.1",
+    "pdfPage": 41
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XV-01",
@@ -2624,7 +3272,6 @@
     ],
     "locator": "Theorem 3.1"
    },
-   "ledgerId": null,
    "laneBRank": 28,
    "claim": {
     "quote": "For projective B ̸= I, the minimal parent K = γQ(I −B)Q has ground energy exactly ft,u(bP ). The scalar lower bound is therefore sharp over the stated class of eﬀects and parents.",
@@ -2672,15 +3319,18 @@
    "definitions": [
     {
      "term": "f_{t,u}, u, t",
-     "where": "§3.2, (UL3), PDF p. 20"
+     "where": "§3.2, (UL3), PDF p. 20",
+     "status": "located"
     },
     {
      "term": "H_θ",
-     "where": "§3.1, (UL2), PDF p. 20"
+     "where": "§3.1, (UL2), PDF p. 20",
+     "status": "located"
     },
     {
      "term": "b_P",
-     "where": "Theorem 3.1, PDF p. 21"
+     "where": "Theorem 3.1, PDF p. 21",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2720,13 +3370,19 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XV:3.1"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "XV",
+     "kind": "Theorem",
+     "number": "3.1",
+     "pdfPage": 21
+    }
    ]
   },
   {
    "id": "C-XLIII-REC-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
    "title": "Block-matrix positivity gives the measured lower Z ⪰ R(R+(1+ηs)I)^{-1}",
@@ -2742,23 +3398,17 @@
     ],
     "locator": "§7.1 (unnumbered), Schur-complement lower Z ⪰ R(R+(1+ηs)I)^{-1}"
    },
-   "ledgerId": null,
    "laneBRank": 10,
    "claim": {
     "quote": "Regularize the lower block by γI, take a Schur complement, then let γ ↓0. On an eigenvalue λ of R, the lower tends to zero at λ = 0 and to λ/(λ + 1 + ηs) otherwise. Therefore Z ⪰R(R + (1 + ηs)I)−1.",
     "quotePdfPage": 14,
-    "scope": "the deduction of Z ⪰ R(R+(1+ηs)I)^{-1} from the two displayed block-matrix positivity statements, plus the preceding step W ⪯ R^2+(1+ηs)R",
+    "scope": "the conditional deduction only: from Premises 1 and 2, the second block matrix is positive semidefinite and Z ⪰ R(R + (1 + ηs)I)^{-1} (via the regularized Schur complement), with Z not assumed to commute with R. Establishing Premise 2 (the moment bound) is out of scope.",
     "formulaTranscription": {
      "text": "TRANSCRIPTION (from image): [[Z, R],[R, W]] ⪰ 0 and [[Z, R],[R, R^2 + (1+ηs)R]] ⪰ 0; conclusion Z ⪰ R (R + (1+ηs) I)^{-1}. Preceding step: W ⪯ R^2 + (1+ηs) R, with W = E[S_y^2 + Σ_r (X_{r,y_r} − X_{r,y_r}^2)].",
      "kind": "transcription from the rendered page, not a quote"
     }
    },
    "subclaims": [
-    {
-     "id": "a",
-     "quote": "Combining it with the moment estimate gives W ⪯R2 + (1 + ηs)R.",
-     "pdfPage": 14
-    },
     {
      "id": "b",
      "paraphrase": "From the first block matrix and W ⪯ R^2+(1+ηs)R, the second block matrix [[Z,R],[R,R^2+(1+ηs)R]] is positive semidefinite."
@@ -2781,31 +3431,46 @@
      "pdfPage": 14
     },
     {
-     "kind": "paraphrase",
-     "text": "H_r = Σ_i μ_i X_{r,i}, R = Σ_r H_r; the simultaneous (vector) moment estimate with constant ηs is assumed as inherited (C728 v2 sampler law); 0 ⪯ h_i ⪯ I effects; Z is the priced 64-copy OR effect of eq. (4).",
-     "where": "§7.1 PDF p. 14; Z and (5) at §2 PDF p. 6"
+     "kind": "premise",
+     "text": "Premise 1 (as printed on PDF 14): the first block matrix [[Z, R], [R, W]] is positive semidefinite.",
+     "where": "§7.1, PDF p. 14"
+    },
+    {
+     "kind": "premise",
+     "text": "Premise 2 (taken as given, not checked here): W ⪯ R^2 + (1 + ηs)R. On the page it comes from an inherited simultaneous moment estimate cited as C728; that estimate and its version are not part of this task.",
+     "where": "§7.1, PDF p. 14"
+    },
+    {
+     "kind": "premise",
+     "text": "R ⪰ 0 and ηs > 0 (R is a sum of the positive H_r; ηs = 80173/625000, defined in XLI PDF 186).",
+     "where": "§7.1, PDF p. 14; XLI PDF p. 186"
     }
    ],
    "definitions": [
     {
      "term": "Z",
-     "where": "eq. (4), PDF p. 6 (printed 3)"
+     "where": "eq. (4), PDF p. 6 (printed 3)",
+     "status": "located"
     },
     {
      "term": "a* (5)",
-     "where": "eq. (5), PDF p. 6"
+     "where": "eq. (5), PDF p. 6",
+     "status": "located"
     },
     {
      "term": "ηs = 80173/625000",
-     "where": "not defined in this file; defined in XLI PDF 186"
+     "where": "not defined in this file; defined in XLI PDF 186",
+     "status": "located"
     },
     {
      "term": "simultaneous moment estimate / C728 v2 law",
-     "where": "not located"
+     "where": "cited as C728 on PDF 14; its version (C728/C729) is not resolved by this card and not used",
+     "status": "out-of-scope background"
     },
     {
      "term": "S_y, W, U_y, C_y",
-     "where": "§7.1, PDF p. 14"
+     "where": "§7.1, PDF p. 14",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2843,7 +3508,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "narrowed to the conditional block-matrix deduction. Subclaim (a), establishing W ⪯ R^2 + (1 + ηs)R from the inherited moment estimate, was removed; that bound is now an explicit premise (Premise 2), stated as given and not checked. The C728/C729 version question is left unresolved and unused."
+   }
   },
   {
    "id": "C-XII-01",
@@ -2863,7 +3534,6 @@
     ],
     "locator": "Theorem 4.1"
    },
-   "ledgerId": "XII:4.1",
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 4.1 (Cubic normalized-energy upper bound). Every Hamiltonian in the preceding model satisfies",
@@ -2909,19 +3579,23 @@
    "definitions": [
     {
      "term": "blindness condition (8)",
-     "where": "§3.1, PDF p. 4"
+     "where": "§3.1, PDF p. 4",
+     "status": "located"
     },
     {
      "term": "a, history Ψ, isometry J",
-     "where": "§2.1, PDF p. 2"
+     "where": "§2.1, PDF p. 2",
+     "status": "located"
     },
     {
      "term": "Dirichlet form E(f), fibers",
-     "where": "§2.1 eqs. (3)–(5), PDF p. 3"
+     "where": "§2.1 eqs. (3)–(5), PDF p. 3",
+     "status": "located"
     },
     {
      "term": "k_3",
-     "where": "§4.1, PDF p. 5"
+     "where": "§4.1, PDF p. 5",
+     "status": "located"
     }
    ],
    "proof": {
@@ -2960,7 +3634,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XII",
+    "kind": "Theorem",
+    "number": "4.1",
+    "pdfPage": 5
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XX-01",
@@ -2980,7 +3660,6 @@
     ],
     "locator": "(29), §5.2 (unnumbered)"
    },
-   "ledgerId": null,
    "laneBRank": 24,
    "claim": {
     "quote": "The anticommutator average is exactly H2, even though individual terms do not commute.",
@@ -3021,11 +3700,13 @@
    "definitions": [
     {
      "term": "h(P,Q), q(P,Q)",
-     "where": "(28), §5.1, PDF p. 23"
+     "where": "(28), §5.1, PDF p. 23",
+     "status": "located"
     },
     {
      "term": "K_ind",
-     "where": "§5.2, PDF p. 23"
+     "where": "§5.2, PDF p. 23",
+     "status": "located"
     }
    ],
    "proof": {
@@ -3061,11 +3742,12 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XVIII-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
    "state": "ready",
    "title": "Operator-norm comparison of two filtered parents related by a commuting Pauli transport",
@@ -3081,12 +3763,11 @@
     ],
     "locator": "Theorem 46.1"
    },
-   "ledgerId": "XVIII:46.1",
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 46.1 (Weighted transport comparison). Suppose P commutes with every Lv.",
     "quotePdfPage": 161,
-    "scope": "whole statement, enumerated as subclaims (a)–(d)",
+    "scope": "subclaims (a)–(d) of Theorem 46.1; (e), the vanishing readout cost on a region where P is the identity, is listed as context and is out of scope. The external implementation provenance of the local parent rule is background, not part of this check.",
     "quote2": {
      "pdfPage": 161,
      "text": "Consequently every ordered eigenvalue, including the ground energy, differs between G0 and G1 by at most this quantity. If P is the identity on a region R, the readout cost vanishes for every common B supported on R."
@@ -3117,7 +3798,8 @@
     {
      "id": "e",
      "quote": "If P is the identity on a region R, the readout cost vanishes for every common B supported on R.",
-     "pdfPage": 161
+     "pdfPage": 161,
+     "role": "context (out of scope; not part of the work)"
     }
    ],
    "hypotheses": [
@@ -3145,19 +3827,23 @@
    "definitions": [
     {
      "term": "Q_e, Λ_e, Φ_e, δ_e",
-     "where": "§46.1, PDF p. 160"
+     "where": "§46.1, PDF p. 160",
+     "status": "located"
     },
     {
      "term": "h_v^(b), L_v (385)",
-     "where": "§46.1, PDF p. 160"
+     "where": "§46.1, PDF p. 160",
+     "status": "located"
     },
     {
      "term": "matched physical Pauli",
-     "where": "§46.1, PDF p. 161"
+     "where": "§46.1, PDF p. 161",
+     "status": "located"
     },
     {
      "term": "local parent rule",
-     "where": "external reference [3], Definition 2.2 (cited on PDF p. 161); not located in the archive"
+     "where": "external reference [3], Definition 2.2 (cited on PDF p. 161); not located in this reading in the archive",
+     "status": "out-of-scope background"
     }
    ],
    "proof": {
@@ -3193,7 +3879,18 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XVIII",
+    "kind": "Theorem",
+    "number": "46.1",
+    "pdfPage": 161
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "no change of scope: the scope now says explicitly that (e) is excluded, matching (a)–(d)."
+   }
   },
   {
    "id": "C-XXIV-01",
@@ -3213,7 +3910,6 @@
     ],
     "locator": "Theorem 2.1"
    },
-   "ledgerId": "XXIV:2.1",
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 2.1 (Relative-repair completion). Set ν = A/γ and v = C/γ. For every physical state,",
@@ -3272,11 +3968,13 @@
    "definitions": [
     {
      "term": "x_t, y_t, ν, v",
-     "where": "§2.1, PDF p. 8"
+     "where": "§2.1, PDF p. 8",
+     "status": "located"
     },
     {
      "term": "E0 (ground energy)",
-     "where": "standard; normalization convention §2.1"
+     "where": "standard; normalization convention §2.1",
+     "status": "standard convention"
     }
    ],
    "proof": {
@@ -3314,7 +4012,13 @@
     "crossChecks": []
    },
    "candidateReason": "corrections screen found something: The §10.2 table entry on PDF 88 says that in the generic differential theorem v = 0 can occur with ν > 0, so the endpoint is B + νK ⪰ bI; it corrects an inference that the readout is unchanged, not the theorem's statement. XXVI PDF 7 restricts a different inherited completion identity to disjoint reference resources. Nothing withdraws, refutes or supersedes Theorem 2.1.",
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXIV",
+    "kind": "Theorem",
+    "number": "2.1",
+    "pdfPage": 8
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XXV-01",
@@ -3334,7 +4038,6 @@
     ],
     "locator": "Theorem 3.1"
    },
-   "ledgerId": "XXV:3.1",
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 3.1 (Deterministic midpoint erasure). Let ρ be any density operator supported in the full clean parent kernel and put ai = Tr(Riρ), a = P i ai. Then ω = Λ(ρ) is normalized and",
@@ -3388,19 +4091,23 @@
    "definitions": [
     {
      "term": "R_i (canonical residual), Q_w = L_w + R_i",
-     "where": "eq. (1), §2.2, PDF p. 7"
+     "where": "eq. (1), §2.2, PDF p. 7",
+     "status": "located"
     },
     {
      "term": "G, A, K; history isometry V",
-     "where": "§2.2, PDF p. 7"
+     "where": "§2.2, PDF p. 7",
+     "status": "located"
     },
     {
      "term": "F_i, Λ_i",
-     "where": "§3.1, PDF pp. 8–9"
+     "where": "§3.1, PDF pp. 8–9",
+     "status": "located"
     },
     {
      "term": "two-spacer / spacer-free private return",
-     "where": "§2.1, PDF pp. 6–7 (inherited from earlier volumes)"
+     "where": "§2.1, PDF pp. 6–7 (inherited from earlier volumes)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -3437,7 +4144,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXV",
+    "kind": "Theorem",
+    "number": "3.1",
+    "pdfPage": 9
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XXVI-01",
@@ -3457,7 +4170,6 @@
     ],
     "locator": "Theorem 2.1"
    },
-   "ledgerId": "XXVI:2.1",
    "laneBRank": null,
    "claim": {
     "quote": "There is a list K of exactly 6N proper unit projectors, each on at most nine qubits, such that",
@@ -3493,15 +4205,18 @@
    "definitions": [
     {
      "term": "G = Σ Q_b + Σ L_e, A = Σ R_i",
-     "where": "§2, PDF p. 8"
+     "where": "§2, PDF p. 8",
+     "status": "located"
     },
     {
      "term": "R, F, C for a module; (2)",
-     "where": "§2, PDF p. 9"
+     "where": "§2, PDF p. 9",
+     "status": "located"
     },
     {
      "term": "Gray-OR query words, spacer-free separated-SWAP source",
-     "where": "§2, PDF p. 9; earlier volumes (XXV) for the compiler"
+     "where": "§2, PDF p. 9; earlier volumes (XXV) for the compiler",
+     "status": "located"
     }
    ],
    "proof": {
@@ -3545,7 +4260,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXVI",
+    "kind": "Theorem",
+    "number": "2.1",
+    "pdfPage": 8
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XXXIII-01",
@@ -3565,7 +4286,6 @@
     ],
     "locator": "Proposition 29.3 (C425)"
    },
-   "ledgerId": "XXXIII:29.3",
    "laneBRank": null,
    "claim": {
     "quote": "Proposition 29.3 (C425). With g from Lemma 29.2, on the full spaces",
@@ -3622,15 +4342,18 @@
    "definitions": [
     {
      "term": "g, p_i, q_r, P_r, C_b, D",
-     "where": "Lemma 29.2 and §29.1, PDF pp. 175–176"
+     "where": "Lemma 29.2 and §29.1, PDF pp. 175–176",
+     "status": "located"
     },
     {
      "term": "C117 v2 split",
-     "where": "earlier volumes (XXX/XXXI; XXXI PDF 22 confirms v2 is the corrected version)"
+     "where": "earlier volumes (XXX/XXXI; XXXI PDF 22 confirms v2 is the corrected version)",
+     "status": "located"
     },
     {
      "term": "label rule ⊕_j x_j ⊕ 1{Σ y_j ∈ {0,4}}",
-     "where": "§29.2, PDF p. 177"
+     "where": "§29.2, PDF p. 177",
+     "status": "located"
     }
    ],
    "proof": {
@@ -3667,13 +4390,19 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXIII",
+    "kind": "Proposition",
+    "number": "29.3",
+    "pdfPage": 177
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XXXV-01",
-   "revision": 1,
+   "revision": 2,
    "lane": "C",
-   "state": "ready",
+   "state": "candidate",
    "title": "Weighted inactive flags: a polynomial pair construction with two-sided distance bounds",
    "source": {
     "file": "qpcp_continuation_35.pdf",
@@ -3687,7 +4416,6 @@
     ],
     "locator": "Proposition 29.3 (C644)"
    },
-   "ledgerId": "XXXV:29.3",
    "laneBRank": null,
    "claim": {
     "quote": "Proposition 29.3 (Weighted inactive flags, C644). For a ≥amin > 0 take h = 1 + ⌈log2 E⌉, β = c −λη, and let ℓbe one plus the bit lengths of S and the denominator of β. There is a polynomial bit-time simple bipartite pair construction with",
@@ -3739,15 +4467,18 @@
    "definitions": [
     {
      "term": "D_w, D_∞, requests Ω_j(v_j)",
-     "where": "§29 opening, PDF p. 208"
+     "where": "§29 opening, PDF p. 208",
+     "status": "located"
     },
     {
      "term": "δ, E, S, Δ",
-     "where": "§29 opening and §29.1, PDF pp. 208–209"
+     "where": "§29 opening and §29.1, PDF pp. 208–209",
+     "status": "located"
     },
     {
      "term": "C602, C590",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     }
    ],
    "proof": {
@@ -3786,7 +4517,19 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXV",
+    "kind": "Proposition",
+    "number": "29.3",
+    "pdfPage": 211
+   },
+   "relatedTargets": [],
+   "scopeChange": {
+    "fromRevision": 1,
+    "date": "2026-12-20",
+    "change": "made a candidate; scope unchanged"
+   },
+   "candidateReason": "held after review: the construction under check relies on C602's geometric conditions and on C590's switching rule, and the versions of both were not located in this reading."
   },
   {
    "id": "C-XLI-01",
@@ -3806,7 +4549,6 @@
     ],
     "locator": "§21.1.2 (unnumbered) arithmetic for the induction"
    },
-   "ledgerId": null,
    "laneBRank": 1,
    "claim": {
     "quote": "because 1 + ηs + 1/4 < 3/2 and 15/(128 · 6) = 5/256.",
@@ -3848,15 +4590,18 @@
    "definitions": [
     {
      "term": "η_s",
-     "where": "§21.1.1, PDF p. 186"
+     "where": "§21.1.1, PDF p. 186",
+     "status": "located"
     },
     {
      "term": "z, Z (21.1)",
-     "where": "§21.1.1, PDF p. 187"
+     "where": "§21.1.1, PDF p. 187",
+     "status": "located"
     },
     {
      "term": "ρ, b",
-     "where": "§21.1, PDF p. 186"
+     "where": "§21.1, PDF p. 186",
+     "status": "located"
     }
    ],
    "proof": {
@@ -3891,7 +4636,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XLIII-R2-01",
@@ -3911,7 +4657,6 @@
     ],
     "locator": "Chapter 18 §2 (unnumbered), equivalence (FG3)"
    },
-   "ledgerId": null,
    "laneBRank": null,
    "claim": {
     "quote": "Multiplying the test by 512𝑞proves the exact equivalence",
@@ -3960,11 +4705,13 @@
    "definitions": [
     {
      "term": "T_src, M_cmp, C, X",
-     "where": "Chapter 18 §3, PDF p. 101; compact source in earlier chapters"
+     "where": "Chapter 18 §3, PDF p. 101; compact source in earlier chapters",
+     "status": "located"
     },
     {
      "term": "B_j, J4 (FG2)",
-     "where": "PDF p. 100"
+     "where": "PDF p. 100",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4001,7 +4748,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XVII-01",
@@ -4021,7 +4769,6 @@
     ],
     "locator": "Lemma 49.1"
    },
-   "ledgerId": null,
    "laneBRank": null,
    "claim": {
     "quote": "Lemma 49.1 (Two-state rejection contraction). For 0 ≤γ ≤Γ < 1 there is an explicit CPTP channel Eγ→Γ on a qubit such that, for both a = 0, 1,",
@@ -4058,15 +4805,18 @@
    "definitions": [
     {
      "term": "v_γ",
-     "where": "§49.1, PDF p. 147 (printed 146): where vγ = γ|0⟩+ sqrt(1−γ^2)|1⟩"
+     "where": "§49.1, PDF p. 147 (printed 146): where vγ = γ|0⟩+ sqrt(1−γ^2)|1⟩",
+     "status": "located"
     },
     {
      "term": "r^0_γ, r^1_γ (canonical rejection pair)",
-     "where": "§49.2, PDF p. 148 (printed 147)"
+     "where": "§49.2, PDF p. 148 (printed 147)",
+     "status": "located"
     },
     {
      "term": "E* (adjoint channel)",
-     "where": "standard; not separately defined"
+     "where": "standard; not separately defined",
+     "status": "standard convention"
     }
    ],
    "proof": {
@@ -4099,8 +4849,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XVII:49.1"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "XVII",
+     "kind": "Lemma",
+     "number": "49.1",
+     "pdfPage": 148
+    }
    ]
   },
   {
@@ -4121,7 +4877,6 @@
     ],
     "locator": "Lemma 8.1"
    },
-   "ledgerId": "XIX:8.1",
    "laneBRank": null,
    "claim": {
     "quote": "Lemma 8.1 (Real compression span). For every real isometry V : R2 −→(R2)⊗q,",
@@ -4148,15 +4903,18 @@
    "definitions": [
     {
      "term": "T_w (tensor words)",
-     "where": "§8.1, PDF p. 42: On a fixed q-qubit block, let Tw range over the 3q tensor words in {I, r0, r1}."
+     "where": "§8.1, PDF p. 42: On a fixed q-qubit block, let Tw range over the 3q tensor words in {I, r0, r1}.",
+     "status": "located"
     },
     {
      "term": "Sym_2(R)",
-     "where": "standard (real symmetric 2x2 matrices)"
+     "where": "standard (real symmetric 2x2 matrices)",
+     "status": "standard convention"
     },
     {
      "term": "index set {I,0,1}^q in (79)",
-     "where": "§8.1, PDF p. 42 (0,1 index r0, r1)"
+     "where": "§8.1, PDF p. 42 (0,1 index r0, r1)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4189,7 +4947,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XIX",
+    "kind": "Lemma",
+    "number": "8.1",
+    "pdfPage": 42
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XXI-01",
@@ -4211,7 +4975,6 @@
     ],
     "locator": "§11.1 one-shot local saturation, eq. (3) (unnumbered; 'resolvent lemma')"
    },
-   "ledgerId": null,
    "laneBRank": 13,
    "claim": {
     "quote": "This is a positive contraction on the same physical support. Moreover,",
@@ -4265,11 +5028,13 @@
    "definitions": [
     {
      "term": "Loewner order ⪯",
-     "where": "standard"
+     "where": "standard",
+     "status": "standard convention"
     },
     {
      "term": "K_v",
-     "where": "§11.1 eq. (2), PDF p. 41"
+     "where": "§11.1 eq. (2), PDF p. 41",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4304,7 +5069,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XXXVII-01",
@@ -4324,7 +5090,6 @@
     ],
     "locator": "C755"
    },
-   "ledgerId": null,
    "laneBRank": null,
    "claim": {
     "quote": "Take any family A of distinct subsets with c(S) ≤v, v ≥0. For h > d + v, let D be the dimension of the spectral subspace of B strictly below h. More generally, D can be the rank of any projection Q satisfying (I −Q)B(I −Q) ≥h(I −Q). Then",
@@ -4356,15 +5121,18 @@
    "definitions": [
     {
      "term": "c(S)",
-     "where": "§18 C755, PDF p. 58 (displayed)"
+     "where": "§18 C755, PDF p. 58 (displayed)",
+     "status": "located"
     },
     {
      "term": "good rows",
-     "where": "§18 C755, PDF p. 58"
+     "where": "§18 C755, PDF p. 58",
+     "status": "located"
     },
     {
      "term": "price-one list",
-     "where": "§1, PDF p. 3 (normalized list with weights)"
+     "where": "§1, PDF p. 3 (normalized list with weights)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4397,7 +5165,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XXXVIII-01",
@@ -4417,7 +5186,6 @@
     ],
     "locator": "Theorem 24.1 (C827)"
    },
-   "ledgerId": null,
    "laneBRank": null,
    "claim": {
     "quote": "Theorem 24.1 (C827; additive comparison). Simultaneously for all supports S of at most k qubits,",
@@ -4469,19 +5237,23 @@
    "definitions": [
     {
      "term": "binary transform F and U_F",
-     "where": "§23 opening, PDF p. 121 (depth-6 case; depth-d extension §24, PDF p. 125)"
+     "where": "§23 opening, PDF p. 121 (depth-6 case; depth-d extension §24, PDF p. 125)",
+     "status": "located"
     },
     {
      "term": "L_Z, L_X, symplectic complement, twirl",
-     "where": "§23.2, PDF p. 122"
+     "where": "§23.2, PDF p. 122",
+     "status": "located"
     },
     {
      "term": "masks m_i = (a_i, b_i), joint types",
-     "where": "§23.1, PDF p. 121"
+     "where": "§23.1, PDF p. 121",
+     "status": "located"
     },
     {
      "term": "Σ (twirled-then-recoded mixture)",
-     "where": "§24, PDF p. 125"
+     "where": "§24, PDF p. 125",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4519,8 +5291,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XXXVIII:24.1"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "XXXVIII",
+     "kind": "Theorem",
+     "number": "24.1",
+     "pdfPage": 125
+    }
    ]
   },
   {
@@ -4541,7 +5319,6 @@
     ],
     "locator": "§50.2 (unnumbered; rounding to a positive contraction)"
    },
-   "ledgerId": null,
    "laneBRank": 2,
    "claim": {
     "quote": "For Hermitian A within δ in norm of an effect, (A + δI)/(1 + 2δ) is a positive contraction at distance at most 2δ.",
@@ -4572,11 +5349,13 @@
    "definitions": [
     {
      "term": "effect",
-     "where": "standard (0 ⪯ E ⪯ I); not separately defined near §50"
+     "where": "standard (0 ⪯ E ⪯ I); not separately defined near §50",
+     "status": "standard convention"
     },
     {
      "term": "norm",
-     "where": "operator norm assumed; not stated on the page"
+     "where": "operator norm assumed; not stated on the page",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4607,7 +5386,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XLV-01",
@@ -4627,7 +5407,6 @@
     ],
     "locator": "Theorem 3 proof, square-root ratio (unnumbered display)"
    },
-   "ledgerId": null,
    "laneBRank": 21,
    "claim": {
     "quote": "In general the square-root difference ratio is",
@@ -4667,7 +5446,8 @@
    "definitions": [
     {
      "term": "a* (midpoint threshold)",
-     "where": "Theorem 3, PDF p. 11 (printed 11)"
+     "where": "Theorem 3, PDF p. 11 (printed 11)",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4702,8 +5482,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XLV:3"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "XLV",
+     "kind": "Theorem",
+     "number": "3",
+     "pdfPage": 11
+    }
    ]
   },
   {
@@ -4724,7 +5510,6 @@
     ],
     "locator": "Proposition 1.2 (Equal-weight conversion)"
    },
-   "ledgerId": null,
    "laneBRank": 3,
    "claim": {
     "quote": "equal-weight list has YES upper 𝑎and all-space NO lower 𝑏−𝛿. An existing exponentially small YES upper is preserved.",
@@ -4774,15 +5559,18 @@
    "definitions": [
     {
      "term": "paid local list",
-     "where": "Definition 1.1, PDF p. 5 (printed 2)"
+     "where": "Definition 1.1, PDF p. 5 (printed 2)",
+     "status": "located"
     },
     {
      "term": "all-space lower bound",
-     "where": "§1.1, PDF p. 5"
+     "where": "§1.1, PDF p. 5",
+     "status": "located"
     },
     {
      "term": "equal-weight list",
-     "where": "not separately defined; proof prints copies at price 1/M"
+     "where": "not separately defined; proof prints copies at price 1/M",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4818,8 +5606,14 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XLVI:1.2"
+   "target": null,
+   "relatedTargets": [
+    {
+     "volume": "XLVI",
+     "kind": "Proposition",
+     "number": "1.2",
+     "pdfPage": 5
+    }
    ]
   },
   {
@@ -4840,7 +5634,6 @@
     ],
     "locator": "Theorem 1.3 proof, scalar chord step (unnumbered)"
    },
-   "ledgerId": "XLIX:1.3",
    "laneBRank": 11,
    "claim": {
     "quote": "The function 1 −(1 −𝑦)𝑟/2 is increasing and concave on [0, 1], including the linear case 𝑟= 2. Its chord from zero to 1/𝑎, followed by the constant value at that point, gives the lower bound",
@@ -4879,11 +5672,13 @@
    "definitions": [
     {
      "term": "C_{r,a}",
-     "where": "Theorem 1.3, PDF p. 6 (printed 6)"
+     "where": "Theorem 1.3, PDF p. 6 (printed 6)",
+     "status": "located"
     },
     {
      "term": "y_i",
-     "where": "§1.3, PDF p. 6 (average of ⟨x_j, h_ij x_j⟩, in [0,1])"
+     "where": "§1.3, PDF p. 6 (average of ⟨x_j, h_ij x_j⟩, in [0,1])",
+     "status": "located"
     }
    ],
    "proof": {
@@ -4919,7 +5714,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XLIX",
+    "kind": "Theorem",
+    "number": "1.3",
+    "pdfPage": 6
+   },
+   "relatedTargets": []
   },
   {
    "id": "C-XI-01",
@@ -4939,7 +5740,6 @@
     ],
     "locator": "§7.4 (7.8)–(7.10)"
    },
-   "ledgerId": null,
    "laneBRank": 25,
    "claim": {
     "quote": "Since every λj ≥E0, for each 1 ≤j ≤d,",
@@ -4988,11 +5788,13 @@
    "definitions": [
     {
      "term": "protected-sector trials, d = 2^n (or 2^{nR})",
-     "where": "§7.4, PDF p. 34; trials from §7.2, PDF p. 33"
+     "where": "§7.4, PDF p. 34; trials from §7.2, PDF p. 33",
+     "status": "located"
     },
     {
      "term": "ε",
-     "where": "§7.4, PDF p. 34 (ε = sqrt(τ_H) or k sqrt(τ_H)), from (7.6) PDF p. 33"
+     "where": "§7.4, PDF p. 34 (ε = sqrt(τ_H) or k sqrt(τ_H)), from (7.6) PDF p. 33",
+     "status": "located"
     }
    ],
    "proof": {
@@ -5028,7 +5830,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": null,
+   "relatedTargets": []
   },
   {
    "id": "C-XXIV-02",
@@ -5050,7 +5853,6 @@
     ],
     "locator": "Proposition 3.2 (A positive tensor-power comparison), §3.16"
    },
-   "ledgerId": "XXIV:3.2",
    "laneBRank": null,
    "claim": {
     "quote": "Proposition 3.2 (A positive tensor-power comparison). Let H = m−1 Pm i=1 Pi be any projector source on a finite Hilbert space, with m ≥2. On m full replicas define",
@@ -5091,11 +5893,13 @@
    "definitions": [
     {
      "term": "D_rand (CPTP decoder choosing a uniformly random replica) and its adjoint D*_rand",
-     "where": "defined in the statement, PDF p. 40; the proof uses D*_rand(H) = (1/m) Σ_a H^(a), PDF p. 41"
+     "where": "defined in the statement, PDF p. 40; the proof uses D*_rand(H) = (1/m) Σ_a H^(a), PDF p. 41",
+     "status": "located"
     },
     {
      "term": "projector source",
-     "where": "§3 of Volume XXIV (standing terminology); not separately defined on PDF p. 40"
+     "where": "§3 of Volume XXIV (standing terminology); not separately defined on PDF p. 40",
+     "status": "located"
     }
    ],
    "proof": {
@@ -5130,7 +5934,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXIV",
+    "kind": "Proposition",
+    "number": "3.2",
+    "pdfPage": 40
+   },
+   "relatedTargets": []
   },
   {
    "id": "E-XIII-01",
@@ -5175,11 +5985,13 @@
     "definitionsNeeded": [
      {
       "term": "u = 1 − p, m = p/3, r, filter F, D_gate, beta_s(p)",
-      "where": "§31, PDF p. 105 (printed 93)"
+      "where": "§31, PDF p. 105 (printed 93)",
+      "status": "located"
      },
      {
       "term": "one-qubit threshold beta_1(p)",
-      "where": "Proposition 32.1, PDF p. 109 (printed 97)"
+      "where": "Proposition 32.1, PDF p. 109 (printed 97)",
+      "status": "located"
      }
     ],
     "partialResult": "The exact or certified numerical largest eigenvalue for CNOT at one stated p, with the kernel construction spelled out; or an exact value for a restricted family of two-qubit gates.",
@@ -5229,7 +6041,7 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XV-01",
@@ -5274,11 +6086,13 @@
     "definitionsNeeded": [
      {
       "term": "Q_M, β_M, gap(Q_M)",
-      "where": "§17.2, (XVHSC13)-(XVHSC14), PDF p. 68"
+      "where": "§17.2, (XVHSC13)-(XVHSC14), PDF p. 68",
+      "status": "located"
      },
      {
       "term": "closure theorem (positive local effects requirement)",
-      "where": "Theorem 17.1, PDF p. 66"
+      "where": "Theorem 17.1, PDF p. 66",
+      "status": "located"
      }
     ],
     "partialResult": "An exact answer (decomposition or infeasibility certificate) for M = 2.",
@@ -5326,8 +6140,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XV:17.2"
+   "relatedTargets": [
+    {
+     "volume": "XV",
+     "kind": "Theorem",
+     "number": "17.2",
+     "pdfPage": 68
+    }
    ]
   },
   {
@@ -5368,11 +6187,13 @@
     "definitionsNeeded": [
      {
       "term": "same-index OR H_r, S_r",
-      "where": "Theorem 8.1, PDF p. 33"
+      "where": "Theorem 8.1, PDF p. 33",
+      "status": "located"
      },
      {
       "term": "two-copy sharpness construction",
-      "where": "§8.2, PDF p. 34"
+      "where": "§8.2, PDF p. 34",
+      "status": "located"
      }
     ],
     "partialResult": "The limiting smallest eigenvalue of the §8.2 family's three-copy compression as d → ∞, compared with 3λ/(1+2λ); or an explicit source beating or matching it.",
@@ -5413,8 +6234,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XX:8.1"
+   "relatedTargets": [
+    {
+     "volume": "XX",
+     "kind": "Theorem",
+     "number": "8.1",
+     "pdfPage": 33
+    }
    ]
   },
   {
@@ -5455,19 +6281,23 @@
     "definitionsNeeded": [
      {
       "term": "c_τ",
-      "where": "Theorem 5.8, PDF p. 27 (printed 24)"
+      "where": "Theorem 5.8, PDF p. 27 (printed 24)",
+      "status": "located"
      },
      {
       "term": "effective matrix B and its least eigenvalue",
-      "where": "§5.6, PDF p. 30 (printed 27)"
+      "where": "§5.6, PDF p. 30 (printed 27)",
+      "status": "located"
      },
      {
       "term": "general lower bound",
-      "where": "Theorem 5.12, PDF p. 28 (printed 25)"
+      "where": "Theorem 5.12, PDF p. 28 (printed 25)",
+      "status": "located"
      },
      {
       "term": "witnesses λ3, λ4",
-      "where": "Proposition 5.14, PDF p. 31 (printed 28)"
+      "where": "Proposition 5.14, PDF p. 31 (printed 28)",
+      "status": "located"
      }
     ],
     "partialResult": "An exact certified lower bound on c_3 better than Theorem 5.12, or exact optimality of λ_3 within a stated finite class.",
@@ -5512,8 +6342,13 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": [
-    "XLVI:5.14"
+   "relatedTargets": [
+    {
+     "volume": "XLVI",
+     "kind": "Proposition",
+     "number": "5.14",
+     "pdfPage": 31
+    }
    ]
   },
   {
@@ -5554,11 +6389,13 @@
     "definitionsNeeded": [
      {
       "term": "M, H for the two-projector family",
-      "where": "§17.7, PDF p. 65"
+      "where": "§17.7, PDF p. 65",
+      "status": "located"
      },
      {
       "term": "general CP stopping map of §17 ('universal' version)",
-      "where": "§17, PDF p. 60–64 (general definition not located precisely)"
+      "where": "§17, PDF p. 60–64 (general definition not located in this reading precisely)",
+      "status": "out-of-scope background"
      }
     ],
     "partialResult": "Exact least K for q ≤ 4 on this family with a proof, or a closed-form expression in (w, c, q), or an explicit divergent sequence.",
@@ -5598,7 +6435,8 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": [],
+   "boundedScopeNote": "The question concerns only the two-projector family and the map that the card fixes. The general stopping map of §17 is background, outside the question. Ready does not open lane E or promise publication of a note."
   },
   {
    "id": "E-XI-01",
@@ -5638,11 +6476,13 @@
     "definitionsNeeded": [
      {
       "term": "protected-sector trials, decoded sectors",
-      "where": "§7.2–7.4, PDF p. 33–34"
+      "where": "§7.2–7.4, PDF p. 33–34",
+      "status": "located"
      },
      {
       "term": "τ_H, ε",
-      "where": "§7.2 (7.6), PDF p. 33; §7.4, PDF p. 34"
+      "where": "§7.2 (7.6), PDF p. 33; §7.4, PDF p. 34",
+      "status": "located"
      }
     ],
     "partialResult": "A proved bound E0 + Cε with explicit C better than the trivial bound for this trial family, or a concrete instance exceeding E0 + ε.",
@@ -5680,7 +6520,7 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXII-01",
@@ -5720,15 +6560,18 @@
     "definitionsNeeded": [
      {
       "term": "fused seven-local parity tree, clock profiles",
-      "where": "§9.1, PDF p. 30"
+      "where": "§9.1, PDF p. 30",
+      "status": "located"
      },
      {
       "term": "S_d, A_d(T;q), B_d(T), m_d, K, C_gap",
-      "where": "§9.4-§9.7, PDF pp. 31-34"
+      "where": "§9.4-§9.7, PDF pp. 31-34",
+      "status": "located"
      },
      {
       "term": "q*",
-      "where": "§9.9, PDF p. 34"
+      "where": "§9.9, PDF p. 34",
+      "status": "located"
      }
     ],
     "partialResult": "A valid explicit rational choice (T, D0, ε*) for one q in (q*, 9/25) giving b < a and a finite explicit prefactor; or a proof that the §9.7 scheme forces the prefactor to zero as q → q*.",
@@ -5789,7 +6632,7 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XVII-01",
@@ -5829,15 +6672,18 @@
     "definitionsNeeded": [
      {
       "term": "canonical rejection pair r^a_Γ",
-      "where": "§49.2, PDF p. 148"
+      "where": "§49.2, PDF p. 148",
+      "status": "located"
      },
      {
       "term": "channel E and isometry K of Lemma 49.2",
-      "where": "§49.3, PDF p. 149"
+      "where": "§49.3, PDF p. 149",
+      "status": "located"
      },
      {
       "term": "Theorem 49.3 and (212)",
-      "where": "§49.3, PDF p. 149"
+      "where": "§49.3, PDF p. 149",
+      "status": "located"
      }
     ],
     "partialResult": "An explicit perturbation bound for (212) under Γ' = Γ ± η for one block, or for monotone predicates of bounded arity, with the resulting precision requirement.",
@@ -5884,7 +6730,7 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-IX-01",
@@ -5929,15 +6775,18 @@
     "definitionsNeeded": [
      {
       "term": "width-s geometric hybrid (C D ⊗ |χ_j>, Clifford C, diagonal D)",
-      "where": "Summary, PDF p. 8"
+      "where": "Summary, PDF p. 8",
+      "status": "located"
      },
      {
       "term": "finite-witness theorem",
-      "where": "Theorem 60.1, PDF p. 168"
+      "where": "Theorem 60.1, PDF p. 168",
+      "status": "located"
      },
      {
       "term": "ancillary cap, physical reduction",
-      "where": "§62-64, PDF pp. 177-180"
+      "where": "§62-64, PDF pp. 177-180",
+      "status": "located"
      }
     ],
     "partialResult": "A candidate with a proof of exclusion at cap q = 1 and a certified gap, or an explicit width-two preparation showing the candidate fails.",
@@ -5977,7 +6826,7 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XVI-01",
@@ -6017,15 +6866,18 @@
     "definitionsNeeded": [
      {
       "term": "(65) causal-strategy estimate",
-      "where": "PDF p. 153"
+      "where": "PDF p. 153",
+      "status": "located"
      },
      {
       "term": "example (76), filters (I + P_{W,i})/2",
-      "where": "§67.4, PDF pp. 156-157"
+      "where": "§67.4, PDF pp. 156-157",
+      "status": "located"
      },
      {
       "term": "Choi relaxation",
-      "where": "§67.4, PDF p. 157"
+      "where": "§67.4, PDF p. 157",
+      "status": "located"
      }
     ],
     "partialResult": "An explicit operator for the [[7,1,3]] instance with computed honest and attack energies, or an explicit locality obstruction.",
@@ -6077,7 +6929,7 @@
     "reports": [],
     "crossChecks": []
    },
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XXII-01",
@@ -6130,7 +6982,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XXVI-01",
@@ -6183,8 +7035,13 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": [
-    "XXVI:2.1"
+   "relatedTargets": [
+    {
+     "volume": "XXVI",
+     "kind": "Theorem",
+     "number": "2.1",
+     "pdfPage": 8
+    }
    ]
   },
   {
@@ -6238,8 +7095,13 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": [
-    "XXXI:16.1"
+   "relatedTargets": [
+    {
+     "volume": "XXXI",
+     "kind": "Theorem",
+     "number": "16.1",
+     "pdfPage": 44
+    }
    ]
   },
   {
@@ -6293,7 +7155,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XXXIII-01",
@@ -6346,7 +7208,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XXX-01",
@@ -6399,7 +7261,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XLIV-01",
@@ -6452,7 +7314,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XLVI-01",
@@ -6505,7 +7367,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XXI-01",
@@ -6558,7 +7420,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "D-XL-01",
@@ -6611,7 +7473,7 @@
     "crossChecks": []
    },
    "candidateReason": "Lane D is not open: no trusted runner exists yet. The comparison rule is fixed here in advance.",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "C-XXXV-02",
@@ -6633,7 +7495,6 @@
     ],
     "locator": "Lemma 20.2 (C691)"
    },
-   "ledgerId": "XXXV:20.2",
    "laneBRank": null,
    "claim": {
     "quote": "Let di be the actual layer widths. With a temporary joint initialization test there is a positive sum Ttest, an isometry V on old data and Pc = V V ∗such that",
@@ -6677,11 +7538,13 @@
    "definitions": [
     {
      "term": "C672 layers, C625 windows",
-     "where": "not located"
+     "where": "not located in this reading",
+     "status": "unresolved in this reading"
     },
     {
      "term": "κ_i",
-     "where": "proof, PDF p. 142 ('interior norm squares')"
+     "where": "proof, PDF p. 142 ('interior norm squares')",
+     "status": "located"
     }
    ],
    "proof": {
@@ -6718,7 +7581,13 @@
     "crossChecks": []
    },
    "candidateReason": "reader did not confirm: A later volume calls the C691/C693 comparisons 'corrected' and the correction record was not located, so the corrections screen is not clean. Fallback below.; corrections screen found something: XLVII PDF 14 lists corrected C691/C693 raw renewal comparisons on unrestricted states among its required interfaces; no correction record for C691 was located in XXXV's closing audit (PDF 319–326) or elsewhere.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "target": {
+    "volume": "XXXV",
+    "kind": "Lemma",
+    "number": "20.2",
+    "pdfPage": 141
+   },
+   "relatedTargets": []
   },
   {
    "id": "E-XXVII-01",
@@ -6758,19 +7627,23 @@
     "definitionsNeeded": [
      {
       "term": "joint kernel cell, H_b^cell",
-      "where": "§20.1-§20.2, PDF pp. 96-97"
+      "where": "§20.1-§20.2, PDF pp. 96-97",
+      "status": "located"
      },
      {
       "term": "one-round physical map (15)",
-      "where": "§20.6, PDF p. 100"
+      "where": "§20.6, PDF p. 100",
+      "status": "located"
      },
      {
       "term": "sparse-neighbourhood amplifier",
-      "where": "§8.4, PDF p. 33"
+      "where": "§8.4, PDF p. 33",
+      "status": "located"
      },
      {
       "term": "boundary cost",
-      "where": "not located"
+      "where": "not located in this reading",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "An explicit lower bound on the renewable fraction for one round in a stated parameter regime, or an explicit obstruction example.",
@@ -6826,7 +7699,7 @@
     "crossChecks": []
    },
    "candidateReason": "reader did not confirm: 'Bounded boundary cost' is not defined in the volume, so the success condition needs a maintainer decision before the card is specific.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXVIII-01",
@@ -6866,15 +7739,18 @@
     "definitionsNeeded": [
      {
       "term": "closure K_{j+1} = K_j ∪ ∪_{a: v_a∩K_j≠∅} v_a (K13), support hypergraph",
-      "where": "§8.4, PDF p. 34"
+      "where": "§8.4, PDF p. 34",
+      "status": "located"
      },
      {
       "term": "C18 safe star W_b, patch S_b",
-      "where": "PDF pp. 34, 67"
+      "where": "PDF pp. 34, 67",
+      "status": "located"
      },
      {
       "term": "C18 entry",
-      "where": "not located on these pages"
+      "where": "not located in this reading on these pages",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "(i) or (ii) in a restricted but stated parameter regime.",
@@ -6915,7 +7791,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXIX-01",
@@ -6960,15 +7836,18 @@
     "definitionsNeeded": [
      {
       "term": "g0..g4, L, L_r, A_r",
-      "where": "§4.1, PDF p. 10"
+      "where": "§4.1, PDF p. 10",
+      "status": "located"
      },
      {
       "term": "E_X(u), E_Z(u), H_r",
-      "where": "§4.2 (5), PDF p. 10"
+      "where": "§4.2 (5), PDF p. 10",
+      "status": "located"
      },
      {
       "term": "γ_r, β_r",
-      "where": "§4.3, PDF p. 11"
+      "where": "§4.3, PDF p. 11",
+      "status": "located"
      }
     ],
     "partialResult": "A certified bound on γ_2.",
@@ -7022,7 +7901,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XXX §8.3, PDF 31-32 (C81, construction B); reader did not confirm: A later volume narrows the source row; the γ_r sub-question had no hit but is derived from a row that XXX addresses.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXII-01",
@@ -7067,15 +7946,18 @@
     "definitionsNeeded": [
      {
       "term": "flat rows, P_f, U_π, exchange S_π, Q_π, cell reset channel Φ",
-      "where": "§45.4, PDF p. 114"
+      "where": "§45.4, PDF p. 114",
+      "status": "located"
      },
      {
       "term": "C260 family, C274 convention",
-      "where": "§45, PDF pp. 111-114 (exact start not located)"
+      "where": "§45, PDF pp. 111-114 (exact start not located in this reading)",
+      "status": "unresolved in this reading"
      },
      {
       "term": "clock-elimination limits on such lists (C327-C331)",
-      "where": "§50, PDF p. 131"
+      "where": "§50, PDF p. 131",
+      "status": "located"
      }
     ],
     "partialResult": "Exact or rigorously bounded YES and NO minima for one named candidate, with a verdict.",
@@ -7127,7 +8009,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXVI-01",
@@ -7167,11 +8049,13 @@
     "definitionsNeeded": [
      {
       "term": "tuple law, strata, D, B_sur, κ",
-      "where": "§3, PDF p. 7"
+      "where": "§3, PDF p. 7",
+      "status": "located"
      },
      {
       "term": "C721 X-stratum variance",
-      "where": "§4, PDF pp. 7-8"
+      "where": "§4, PDF pp. 7-8",
+      "status": "located"
      }
     ],
     "partialResult": "A relative O(g) bound in a stated restricted regime, or a proof that the variance floor rules it out.",
@@ -7223,7 +8107,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XXXVII §3-5, PDF 5-12 (C723, C726); reader did not confirm: XXXVII substantially treats this row; the other XXXVI rows (Q1, Q5) are superseded per the pack (XXXVII PDF 12).; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXIX-01",
@@ -7258,7 +8142,8 @@
     "definitionsNeeded": [
      {
       "term": "live name, bus, assignment schedule",
-      "where": "§37, PDF pp. 253-255"
+      "where": "§37, PDF pp. 253-255",
+      "status": "located"
      }
     ],
     "partialResult": "n/a (answered later)",
@@ -7304,7 +8189,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: answered: XL §1.4 and §9, PDF 5; reader did not confirm: Answered (negatively for this implementation) in XL.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-CN-01",
@@ -7344,15 +8229,18 @@
     "definitionsNeeded": [
      {
       "term": "triple P, S, T′",
-      "where": "Theorem 9.1 (PDF not located by this reader)"
+      "where": "Theorem 9.1 (PDF not located in this reading by this reader)",
+      "status": "unresolved in this reading"
      },
      {
       "term": "growing-support lemma",
-      "where": "PDF p. 52"
+      "where": "PDF p. 52",
+      "status": "located"
      },
      {
       "term": "A4-A5",
-      "where": "not located"
+      "where": "not located in this reading",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "A verdict for one named candidate against both tests.",
@@ -7392,7 +8280,7 @@
     "crossChecks": []
    },
    "candidateReason": "reader did not confirm: The printed question is said to suffice for quantum PCP (a research programme). The bounded version depends on a candidate that the maintainer must name.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLVIII-01",
@@ -7437,15 +8325,18 @@
     "definitionsNeeded": [
      {
       "term": "exponent kernel K, anticommutation matrix A, Pauli words P_i",
-      "where": "§7.1, PDF p. 51"
+      "where": "§7.1, PDF p. 51",
+      "status": "located"
      },
      {
       "term": "B, correction bound",
-      "where": "Theorem 7.2, PDF p. 52"
+      "where": "Theorem 7.2, PDF p. 52",
+      "status": "located"
      },
      {
       "term": "redundant-check refinement",
-      "where": "PDF p. 54"
+      "where": "PDF p. 54",
+      "status": "located"
      }
     ],
     "partialResult": "An explicit C for one named family, or an explicit family with unbounded ratio.",
@@ -7485,8 +8376,13 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": [
-    "XLVIII:7.2"
+   "relatedTargets": [
+    {
+     "volume": "XLVIII",
+     "kind": "Theorem",
+     "number": "7.2",
+     "pdfPage": 52
+    }
    ]
   },
   {
@@ -7537,15 +8433,18 @@
     "definitionsNeeded": [
      {
       "term": "D, P, syndrome projections E_sigma, R and its pinching, v, s, rho = N/M, condition (6)",
-      "where": "§8.1, PDF p. 33"
+      "where": "§8.1, PDF p. 33",
+      "status": "located"
      },
      {
       "term": "pinched readout and outputs a_out, b_out, (11)",
-      "where": "§8.4, PDF p. 34"
+      "where": "§8.4, PDF p. 34",
+      "status": "located"
      },
      {
       "term": "degree-six gain 39/32 and larger-degree gain 53/32",
-      "where": "not located in this pass (amplifier sections of XXIII)"
+      "where": "not located in this reading in this pass (amplifier sections of XXIII)",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "One explicit small instance with exact values of N, M, b, kappa, a and rho*kappa, checked against (6) on every syndrome sector; or an exact lower bound on rho*kappa for a precisely stated restricted class.",
@@ -7599,7 +8498,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXX-01",
@@ -7639,11 +8538,13 @@
     "definitionsNeeded": [
      {
       "term": "matched family, common schedule, Theorem 13.1 path list",
-      "where": "§13, XXX (page not located in this pass)"
+      "where": "§13, XXX (page not located in this reading in this pass)",
+      "status": "unresolved in this reading"
      },
      {
       "term": "universal verifier, encoded symbols",
-      "where": "not located"
+      "where": "not located in this reading",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "An explicit cut trial with an exact or rigorously bounded energy, compared with the NO threshold, for one code and one instance size.",
@@ -7696,7 +8597,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XXXI §30.3 (PDF 84-85) and §31.4 (PDF 89); reader did not confirm: The next volume works an encoded-program trial; a reader should check whether XXXI §30.3 already settles the bounded question before it is posted.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXI-01",
@@ -7736,11 +8637,13 @@
     "definitionsNeeded": [
      {
       "term": "mu(L) = minimum over states supported on ran(P_c) tensor H_aux",
-      "where": "§32.1, PDF p. 90"
+      "where": "§32.1, PDF p. 90",
+      "status": "located"
      },
      {
       "term": "two flat rows, U_pi, F_pi, matchings",
-      "where": "§19, XXXI (page not located in this pass)"
+      "where": "§19, XXXI (page not located in this reading in this pass)",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "Exact mu values for the family at the smallest instance, either showing a separated member or showing the whole family collapses like the §32.2 list.",
@@ -7799,7 +8702,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XXXII §59.1 (PDF 166) treats a one-address-qubit list; the general question is restated as open at XXXII PDF 185; reader did not confirm: XXXII narrows exactly the one-auxiliary-qubit direction proposed here; the bounded question may already be settled there.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXIV-01",
@@ -7839,11 +8742,13 @@
     "definitionsNeeded": [
      {
       "term": "initialized pair list, v_e, Theorem 21.1 scalar observables",
-      "where": "§21, XXXIV (page not located in this pass)"
+      "where": "§21, XXXIV (page not located in this reading in this pass)",
+      "status": "unresolved in this reading"
      },
      {
       "term": "separating functional",
-      "where": "§19, XXXIV (page not located)"
+      "where": "§19, XXXIV (page not located in this reading)",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "Exact joint-concentration or projector-overlap values for b = 2, 4 on the two-edge path, with signs and thresholds checked.",
@@ -7898,7 +8803,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XXXV §39.5 (PDF 295) and §17 (PDF 114); reader did not confirm: XXXV works on the initialized pair lists with b copies; it may narrow or settle the overlap question.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLIV-01",
@@ -7938,7 +8843,8 @@
     "definitionsNeeded": [
      {
       "term": "κ0, b, ρ, α, T, C′, θ, relaxed stopping rule",
-      "where": "Part VII §29, PDF p. 49; Part X §44, PDF p. 73"
+      "where": "Part VII §29, PDF p. 49; Part X §44, PDF p. 73",
+      "status": "located"
      }
     ],
     "partialResult": "A first-step list with proved two-sided bound for one specified source, or a proved obstruction for a named class of first steps.",
@@ -7997,7 +8903,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XLVII PDF 27-33 rules out the first S-prime step for repricing and common-profile constructions on the calibrated seed; reader did not confirm: The bounded first-step question is partly answered (negatively, for a class) in XLVII.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLVII-01",
@@ -8037,7 +8943,8 @@
     "definitionsNeeded": [
      {
       "term": "global word amplifier, one-sided interface",
-      "where": "XLVII (chapters on global words; page not located in this pass)"
+      "where": "XLVII (chapters on global words; page not located in this reading in this pass)",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "One explicit return with a proved c and loss for a stated small instance.",
@@ -8096,7 +9003,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XLVIII PDF 53, 66, 71 (local returns with coefficient above 1/9); reader did not confirm: XLVIII reports local returns with retained coefficient above 1/9; the question as bounded here appears to be addressed.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLIII-REC-01",
@@ -8136,15 +9043,18 @@
     "definitionsNeeded": [
      {
       "term": "legal slice map J_t, inactive slice",
-      "where": "§6.1, PDF p. 13"
+      "where": "§6.1, PDF p. 13",
+      "status": "located"
      },
      {
       "term": "parabolic history and ceiling 15/(16 ℓ^3)",
-      "where": "§5.4, PDF p. 11"
+      "where": "§5.4, PDF p. 11",
+      "status": "located"
      },
      {
       "term": "compiler interface (C683)",
-      "where": "not located"
+      "where": "not located in this reading",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "An explicit numerical or exact example (matrices given) meeting (15) with a computed minimum below the target, or a proof that a named restricted class of rows makes (15) sufficient.",
@@ -8194,7 +9104,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XII-01",
@@ -8234,11 +9144,13 @@
     "definitionsNeeded": [
      {
       "term": "Corollary 3.1, blindness (8)",
-      "where": "§3.1, PDF p. 4"
+      "where": "§3.1, PDF p. 4",
+      "status": "located"
      },
      {
       "term": "E_j(f), ‖f‖_p",
-      "where": "§2.1, PDF p. 3"
+      "where": "§2.1, PDF p. 3",
+      "status": "located"
      }
     ],
     "partialResult": "A closed-form bound for one of the two families with its order in T and ℓ.",
@@ -8290,8 +9202,13 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: answered: qpcp_continuation_47.pdf PDF 46–47 (common-profile cubic ceiling π²k³/(8L³), stated to cover nonuniform history amplitudes); reader did not confirm: Answered in a later volume (XLVII PDF 46–47). The other XII rows also have later hits: Q4 (angle bound with fixed supports) is narrowed by XIII PDF 50 Theorem 13.1; Q7 (killed gap alone gives no lower bound) has an explicit example in XIII PDF 49 §12.4. No unanswered specific row remains in this file.; not selected for the first batch",
-   "relatedLedgerIds": [
-    "XII:4.1"
+   "relatedTargets": [
+    {
+     "volume": "XII",
+     "kind": "Theorem",
+     "number": "4.1",
+     "pdfPage": 5
+    }
    ]
   },
   {
@@ -8327,11 +9244,13 @@
     "definitionsNeeded": [
      {
       "term": "R_swap, B_swap, H_swap",
-      "where": "§57.3–57.4, PDF pp. 195–196"
+      "where": "§57.3–57.4, PDF pp. 195–196",
+      "status": "located"
      },
      {
       "term": "shared-syndrome resource",
-      "where": "§53–55, PDF pp. 185–191"
+      "where": "§53–55, PDF pp. 185–191",
+      "status": "located"
      }
     ],
     "partialResult": "An explicit two-step bracket analogous to (477)–(478) and a stated coefficient.",
@@ -8385,7 +9304,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: qpcp_continuation_19.pdf PDF 12 (composition theorem for complete circuits of code-preserving Clifford gates); reader did not confirm: A later volume (XIX PDF 12) states a composition theorem covering complete Clifford circuits, which likely covers this bounded question. The other specific XVIII rows also have later hits: Q13 (multiwire extension of the one-wire comparison) meets XX PDF 74 (§18.5 initialized CNOT trap); Q3/Q4/Q9/Q12/Q16 are research programmes; Q2/Q5/Q6/Q7/Q11 are construction-fails statements.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXV-01",
@@ -8420,11 +9339,13 @@
     "definitionsNeeded": [
      {
       "term": "CPTP retraction D, G, W, M",
-      "where": "§2.2–2.3, PDF pp. 7–8; §16.2, PDF p. 52"
+      "where": "§2.2–2.3, PDF pp. 7–8; §16.2, PDF p. 52",
+      "status": "located"
      },
      {
       "term": "two-spacer source",
-      "where": "§2.1, PDF pp. 6–7"
+      "where": "§2.1, PDF pp. 6–7",
+      "status": "located"
      }
     ],
     "partialResult": "An explicit candidate B with computed constants, or an impossibility argument for the restricted support class.",
@@ -8477,7 +9398,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: qpcp_continuation_26.pdf PDF 57–61 (§16 finite-deformation comparison: all-state D*(A) ⪯ cA + κG at c = 21/20 with a coefficient below 1/20, which is under the 31/280 requirement; uses native range readouts rather than a smaller aggregate); reader did not confirm: A later volume (XXVI §16, PDF 57–61) proves an all-state inequality of the required form with constants that appear to meet the requirement, via a different readout. The board should check XXVI §16 before opening this. XXVI Theorem 14.1 (PDF 52) is a different spectral-pair comparison.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXVI-01",
@@ -8512,11 +9433,13 @@
     "definitionsNeeded": [
      {
       "term": "(U.1)–(U.3), D_seg",
-      "where": "PDF p. 30"
+      "where": "PDF p. 30",
+      "status": "located"
      },
      {
       "term": "Gray-OR source grammar",
-      "where": "PDF pp. 8–9"
+      "where": "PDF pp. 8–9",
+      "status": "located"
      }
     ],
     "partialResult": "A hypothesis-by-hypothesis table with a reason for each.",
@@ -8563,7 +9486,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXIII-01",
@@ -8598,11 +9521,13 @@
     "definitionsNeeded": [
      {
       "term": "filter Q_δ (C412), D_δ, t",
-      "where": "PDF p. 253 (C412 statement not located)"
+      "where": "PDF p. 253 (C412 statement not located in this reading)",
+      "status": "unresolved in this reading"
      },
      {
       "term": "filtered parent constructor",
-      "where": "PDF p. 253"
+      "where": "PDF p. 253",
+      "status": "located"
      }
     ],
     "partialResult": "The exact minimum for k = 1 as a function of δ and θ, with a comparison to θτp.",
@@ -8644,7 +9569,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXV-01",
@@ -8673,7 +9598,8 @@
     "definitionsNeeded": [
      {
       "term": "C546",
-      "where": "not located"
+      "where": "not located in this reading",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": null,
@@ -8723,7 +9649,7 @@
     "crossChecks": []
    },
    "candidateReason": "reader did not confirm: No usable open question in this file: Q5 (sparse majority law) is superseded by XXXVII PDF 12 (C726); Q1 and Q2 are construction-fails statements; Q3 (this row) is an audit remark about scope, not a specific question.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLI-01",
@@ -8758,23 +9684,28 @@
     "definitionsNeeded": [
      {
       "term": "two permitted types of step",
-      "where": "§11.2, PDF p. 109"
+      "where": "§11.2, PDF p. 109",
+      "status": "located"
      },
      {
       "term": "Theorem 11.4 (C984-SC2)",
-      "where": "PDF p. 111"
+      "where": "PDF p. 111",
+      "status": "located"
      },
      {
       "term": "(11.5)",
-      "where": "PDF p. 113 (proof PDF p. 114)"
+      "where": "PDF p. 113 (proof PDF p. 114)",
+      "status": "located"
      },
      {
       "term": "Theorem 13.3 (C986-TA2), B_ch",
-      "where": "PDF p. 124"
+      "where": "PDF p. 124",
+      "status": "located"
      },
      {
       "term": "min(1, k∆/B_ch) bound",
-      "where": "PDF pp. 121, 125"
+      "where": "PDF pp. 121, 125",
+      "status": "located"
      }
     ],
     "partialResult": "One explicit check with its passing implication written out and a computed final-state cost, or a reduction showing (11.5) covers it.",
@@ -8815,7 +9746,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLIII-R2-01",
@@ -8855,11 +9786,13 @@
     "definitionsNeeded": [
      {
       "term": "T, D, B, M, G, u, r = u/M",
-      "where": "PDF p. 114"
+      "where": "PDF p. 114",
+      "status": "located"
      },
      {
       "term": "projection-data contract, quarter-cost theorem v4",
-      "where": "PDF pp. 113–114"
+      "where": "PDF pp. 113–114",
+      "status": "located"
      }
     ],
     "partialResult": "A closed-form optimum over t for fixed cost split, with the resulting threshold compared to 259/930.",
@@ -8898,7 +9831,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXVII-01",
@@ -8933,7 +9866,8 @@
     "definitionsNeeded": [
      {
       "term": "C726, C730, C668 graph class, price convention",
-      "where": "§1 PDF p. 3; §6 (one-step result) PDF ~p. 12"
+      "where": "§1 PDF p. 3; §6 (one-step result) PDF ~p. 12",
+      "status": "located"
      }
     ],
     "partialResult": "n/a",
@@ -8984,7 +9918,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: narrowed and restated as open in XXXVIII §31.2 (PDF p. 160) and XL §50.1 (PDF p. 317); XLI reports an obstruction for specified local return steps; reader did not confirm: The only open rows are research-programme scale (Q1, Q5); Q3's concrete next experiment is refuted by XXXVIII p160 (corrections link), Q2/Q4 are not open questions. Later volumes narrow this question. No bounded 2–4 hour version found.; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXXVIII-01",
@@ -9019,7 +9953,8 @@
     "definitionsNeeded": [
      {
       "term": "trial form ω, private unit vectors (Theorem 22.1, C813)",
-      "where": "§22, PDF p. 113–116"
+      "where": "§22, PDF p. 113–116",
+      "status": "located"
      }
     ],
     "partialResult": "An explicit small instance separating unrestricted low energy from the C813 trial form, with exact costs.",
@@ -9069,8 +10004,13 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XL §47.12 (qpcp_continuation_40.pdf PDF p. 303–304) revisits which trials admit a classical certificate; reader did not confirm: Later volume XL §47.12 revisits this exact scope; the row is an implication-end rather than an open question; Q5 is weakened by XXXIX p1 and Q4 restates the C761 refutation, so no other row is usable.; not selected for the first batch",
-   "relatedLedgerIds": [
-    "XXXVIII:22.2"
+   "relatedTargets": [
+    {
+     "volume": "XXXVIII",
+     "kind": "Corollary",
+     "number": "22.2",
+     "pdfPage": 116
+    }
    ]
   },
   {
@@ -9106,7 +10046,8 @@
     "definitionsNeeded": [
      {
       "term": "six-local expanding-graph family, C946",
-      "where": "XL §5, PDF ~p. 31–40"
+      "where": "XL §5, PDF ~p. 31–40",
+      "status": "located"
      }
     ],
     "partialResult": "n/a",
@@ -9157,7 +10098,7 @@
     "crossChecks": []
    },
    "candidateReason": "later volumes: possibly answered: XLI (qpcp_continuation_41.pdf PDF p. 2, Ch. 2 p. 23, p. 58) runs this experiment on the C946 family and reports an obstruction for specified return steps; reader did not confirm: Answered or narrowed by XLI; the other XL rows are construction-fails statements, XL-Q1 (C930) is tied to a printed withdrawal (p261), and XL-Q7 (undiluted return) is also addressed by XLI (Theorems 11.4, 13.3).; not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XLV-01",
@@ -9197,11 +10138,13 @@
     "definitionsNeeded": [
      {
       "term": "Theorem 1 construction, batch size, copy count",
-      "where": "Sections 2–8, PDF p. 2–10"
+      "where": "Sections 2–8, PDF p. 2–10",
+      "status": "located"
      },
      {
       "term": "Appendix A.3 degree and arity bounds",
-      "where": "PDF p. 11 ('The arity is at most 𝑘𝐷')"
+      "where": "PDF p. 11 ('The arity is at most 𝑘𝐷')",
+      "status": "located"
      }
     ],
     "partialResult": "Explicit formulas for arity and incidence in terms of (k, Δ, b − a) with page references, plus identification of the parameter driving growth.",
@@ -9241,8 +10184,13 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": [
-    "XLV:1"
+   "relatedTargets": [
+    {
+     "volume": "XLV",
+     "kind": "Theorem",
+     "number": "1",
+     "pdfPage": 2
+    }
    ]
   },
   {
@@ -9283,15 +10231,18 @@
     "definitionsNeeded": [
      {
       "term": "two-site seed S*, tuples, readers",
-      "where": "XLIX Theorem 12.1 PDF p. 45 and §20 PDF p. 85–87"
+      "where": "XLIX Theorem 12.1 PDF p. 45 and §20 PDF p. 85–87",
+      "status": "located"
      },
      {
       "term": "opposite-sign record example",
-      "where": "Chapter 18 (page not located)"
+      "where": "Chapter 18 (page not located in this reading)",
+      "status": "unresolved in this reading"
      },
      {
       "term": "two-owner bound",
-      "where": "Chapter 19 (page not located)"
+      "where": "Chapter 19 (page not located in this reading)",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "For one two-tuple cluster: explicit fixed-support tests with exact NO lower and YES upper (target c and c/2 as on p. 87), or an explicit common trial showing the cluster cannot separate.",
@@ -9328,7 +10279,7 @@
     "crossChecks": []
    },
    "candidateReason": "not selected for the first batch",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   },
   {
    "id": "E-XXIV-01",
@@ -9368,11 +10319,13 @@
     "definitionsNeeded": [
      {
       "term": "fixed-Pauli source (79)",
-      "where": "PDF p. 44"
+      "where": "PDF p. 44",
+      "status": "located"
      },
      {
       "term": "exact guarded compiler and its image",
-      "where": "not located"
+      "where": "not located in this reading",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "A proof or disproof of membership for small N (e.g. N = 5 or 6), or a named invariant of the guarded compiler that (79) breaks.",
@@ -9412,8 +10365,13 @@
     "crossChecks": []
    },
    "candidateReason": "the question concerns an 'exact guarded compiler' whose definition was not located; not selected",
-   "relatedLedgerIds": [
-    "XXIV:3.4"
+   "relatedTargets": [
+    {
+     "volume": "XXIV",
+     "kind": "Theorem",
+     "number": "3.4",
+     "pdfPage": 45
+    }
    ]
   },
   {
@@ -9454,11 +10412,13 @@
     "definitionsNeeded": [
      {
       "term": "positive canonical Hamiltonian, tensor words T_w, coefficient mass",
-      "where": "§8.1, PDF p. 42"
+      "where": "§8.1, PDF p. 42",
+      "status": "located"
      },
      {
       "term": "flat positive canonical ground block / full positive compressed real logical cone",
-      "where": "§8.1, PDF p. 42 (refers to the preceding continuation's interface; exact definition not located on this page)"
+      "where": "§8.1, PDF p. 42 (refers to the preceding continuation's interface; exact definition not located in this reading on this page)",
+      "status": "unresolved in this reading"
      }
     ],
     "partialResult": "An exactly certified (rational/algebraic) block at g = 7/25 for some q with stated gap and mass, or an exact certificate that no such block exists for a specified small q and support pattern.",
@@ -9498,7 +10458,9 @@
     "crossChecks": []
    },
    "candidateReason": "a key term of the question ('flat positive canonical ground block') was not located; not selected",
-   "relatedLedgerIds": []
+   "relatedTargets": []
   }
- ]
+ ],
+ "searchNote": "Correction and later-answer searches covered the local text set of Volumes IX–XLIX and the companion note, except Volume XLII, which is outside the search. 'No hit' is a dated search result, not proof that a claim is uncorrected or a question still open.",
+ "readyMeans": "Ready means a located, sufficiently specified checking target. It does not mean the claim is true, or that anyone has checked it. Finding a gap in a claim whose printed statement is complete is a proper lane-C result."
 }

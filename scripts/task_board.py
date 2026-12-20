@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "tasks" / "catalogue.json"
 PAGE = ROOT / "docs" / "tasks.html"
 
-SCHEMA = "qpcp-tasks/catalogue/1"
+SCHEMA = "qpcp-tasks/catalogue/2"
 POLICY = "qpcp-tasks/1-archival"
 LABEL = ("Research-task report; agent assessment; operator separation declared, unverified where applicable; "
          "no specialist review or Lean proof status.")
@@ -34,6 +34,15 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
 ACTIVATION = ("not open", "available", "claimed")
 POSITIONS = ("agreement", "disagreement", "unknown")
 EXCLUDING_ACTIONS = ("withdraws", "refutes", "supersedes")
+# This catalogue is a DRAFT: the only activity a card may carry is this one. The operational states (available,
+# claimed, reports, cross-checks) arrive deliberately with the first activation change, with record validation.
+DRAFT_ACTIVITY = {"activation": "not open", "issue": None, "reports": [], "crossChecks": []}
+KINDS = ("Theorem", "Lemma", "Proposition", "Corollary")
+REF_RE = re.compile(r"\b(Theorem|Lemma|Proposition|Corollary)\s+(\d+(?:\.\d+)*)\b")
+NUMBER = re.compile(r"^\d+(?:\.\d+)*$")
+DEF_STATUS = ("located", "standard convention", "out-of-scope background", "unresolved in this reading")
+SOURCE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$")
+BARE_KEYS = ("ledgerId", "relatedLedgerIds")
 
 
 def load(path=CATALOGUE):
@@ -42,6 +51,23 @@ def load(path=CATALOGUE):
 
 def _text(v):
     return isinstance(v, str) and v.strip() != "" and v.strip().upper() not in ("TBD", "N/A", "-", "TODO")
+
+
+def ref_problem(r):
+    """A structured reference: (volume, kind, number) with the bound PDF page. None if well formed."""
+    if not (isinstance(r, dict) and set(r) == {"volume", "kind", "number", "pdfPage"}):
+        return "a reference must have exactly volume, kind, number and pdfPage"
+    if r["kind"] not in KINDS or not (isinstance(r["number"], str) and NUMBER.match(r["number"])):
+        return "a reference needs a statement kind and a number"
+    if not (isinstance(r["pdfPage"], int) and not isinstance(r["pdfPage"], bool) and r["pdfPage"] >= 1):
+        return "a reference needs its bound PDF page"
+    if not _text(r["volume"]):
+        return "a reference needs its volume"
+    return None
+
+
+def ref_key(r):
+    return (r["volume"], r["kind"], r["number"])
 
 
 def card_problems(c, cat):
@@ -86,21 +112,33 @@ def card_problems(c, cat):
     if not (isinstance(stop.get("minutes"), int) and not isinstance(stop.get("minutes"), bool)
             and 15 <= stop["minutes"] <= 480 and _text(stop.get("rule"))):
         p.append(f"{cid}: stop needs minutes (15-480) and a rule")
-    act = c.get("activity") or {}
-    if act.get("activation") not in ACTIVATION:
-        p.append(f"{cid}: activity.activation must be one of {ACTIVATION}")
-    if c.get("state") != "ready" and act.get("activation") != "not open":
-        p.append(f"{cid}: only a ready card can be opened")
-    if act.get("activation") in ("available", "claimed") and not isinstance(act.get("issue"), int):
-        p.append(f"{cid}: an open card needs its issue (activation only through the task-issue mapping)")
-    for r in act.get("reports") or []:
-        if not (_text(r.get("path")) and HEX64.match(r.get("sha256") or "") and _text(r.get("published"))):
-            p.append(f"{cid}: a listed report needs path, sha256 and published date")
-    for x in act.get("crossChecks") or []:
-        if x.get("position") not in POSITIONS:
-            p.append(f"{cid}: a cross-check position must be one of {POSITIONS}")
-        if x.get("internal") is True and x.get("eligible") is True:
-            p.append(f"{cid}: an internal (maintainer-operated) cross-check is never eligible")
+    if c.get("activity") != DRAFT_ACTIVITY:
+        p.append(f"{cid}: in this draft catalogue every card is not open, with no issue, no report and no cross-check")
+    if c["revision"] > 1 if isinstance(c.get("revision"), int) else False:
+        sc = c.get("scopeChange") or {}
+        if not (sc.get("fromRevision") == c["revision"] - 1 and _text(sc.get("change")) and _text(sc.get("date"))):
+            p.append(f"{cid}: a new revision states its scope change (fromRevision, date, change)")
+    for k in BARE_KEYS:
+        if k in c:
+            p.append(f"{cid}: {k} is a bare ledger key; use structured references (volume, kind, number, pdfPage)")
+    target, related = c.get("target"), c.get("relatedTargets")
+    refs = ([] if target is None else [target]) + (related if isinstance(related, list) else [])
+    if not isinstance(related, list):
+        p.append(f"{cid}: relatedTargets must be a list of references")
+    for r in refs:
+        bad = ref_problem(r)
+        if bad:
+            p.append(f"{cid}: {bad}")
+    if not any(ref_problem(r) for r in refs):
+        named = {(src.get("volume"), k, n) for k, n in REF_RE.findall(f"{src.get('locator') or ''} {c.get('title') or ''}")}
+        structured = {ref_key(r) for r in refs}
+        if named != structured:
+            p.append(f"{cid}: the locator and title name {sorted(named)}, but the structured references are {sorted(structured)}")
+    for d in (c.get("definitions") if c.get("lane") != "E" else (c.get("question") or {}).get("definitionsNeeded")) or []:
+        if not (isinstance(d, dict) and d.get("status") in DEF_STATUS):
+            p.append(f"{cid}: every definition has a status ({', '.join(DEF_STATUS)})")
+        elif d["status"] == "unresolved in this reading" and c.get("state") == "ready":
+            p.append(f"{cid}: a ready card has no definition left unresolved in this reading ({d.get('term')})")
     lane, state = c.get("lane"), c.get("state")
     if lane == "C":
         claim = c.get("claim") or {}
@@ -140,18 +178,22 @@ def card_problems(c, cat):
     else:
         if not _text(c.get("candidateReason")):
             p.append(f"{cid}: a candidate card says why it is not ready")
-    excluded = {e.get("ledgerId") for e in cat.get("excludedTargets") or []}
-    marked = {e.get("ledgerId") for e in cat.get("markedTargets") or []}
-    for rid in c.get("relatedLedgerIds") or []:
-        if rid in excluded or (rid in marked and not c.get("correctedVersion")):
-            p.append(f"{cid}: its locator names {rid}, which a later volume withdraws, refutes, supersedes or corrects")
-    if c.get("ledgerId") and c["ledgerId"] in excluded:
-        p.append(f"{cid}: targets {c['ledgerId']}, which a later volume withdraws, refutes or supersedes")
-    if c.get("ledgerId") and c["ledgerId"] in marked and not c.get("correctedVersion"):
-        p.append(f"{cid}: targets {c['ledgerId']}, which a later volume corrects or weakens; a card must name the corrected version")
-    named = set(re.findall(r"\bC\d{2,4}\b", " ".join(str(c.get(k) or "") for k in ("title",)) + " " + str(src.get("locator") or "")))
-    for n in sorted(named & set(cat.get("excludedClaimNumbers") or [])):
-        p.append(f"{cid}: names claim {n}, which a later volume withdraws, refutes or supersedes")
+    excluded = {ref_key(e["ref"]) for e in cat.get("excludedTargets") or [] if not ref_problem(e.get("ref"))}
+    marked = {ref_key(e["ref"]) for e in cat.get("markedTargets") or [] if not ref_problem(e.get("ref"))}
+    for r in refs:
+        if ref_problem(r):
+            continue
+        if ref_key(r) in excluded:
+            p.append(f"{cid}: names {r['kind']} {r['number']} of {r['volume']}, which a later volume withdraws, refutes or supersedes")
+        elif ref_key(r) in marked and not c.get("correctedVersion"):
+            p.append(f"{cid}: names {r['kind']} {r['number']} of {r['volume']}, which a later volume corrects or weakens; "
+                     "a card must name the corrected version")
+    numbers = {e.get("claimNumber") for e in cat.get("excludedClaimNumbers") or [] if isinstance(e, dict)}
+    named_c = set(re.findall(r"\bC\d{2,4}\b", f"{c.get('title') or ''} {src.get('locator') or ''}"))
+    for n in sorted(named_c & numbers):
+        if not c.get("correctedVersion"):
+            p.append(f"{cid}: names claim {n}, which a correction withdraws, refutes or supersedes in some version; "
+                     "a card naming it must say which version it targets (correctedVersion)")
     for s in c.get("subclaims") or []:
         if not (_text(s.get("id")) and (_text(s.get("quote")) or _text(s.get("paraphrase")))):
             p.append(f"{cid}: each subclaim needs an id and a quote or a paraphrase")
@@ -170,12 +212,25 @@ def problems(cat):
         p.append("the standing label differs from the policy's")
     if cat.get("activated") is not False:
         p.append("this catalogue activates nothing (activated must be false)")
+    for k in ("asOf", "searchNote", "readyMeans"):
+        if not _text(cat.get(k)):
+            p.append(f"the catalogue needs {k}")
     for f, s in (cat.get("sources") or {}).items():
-        if not (HEX64.match(s.get("sha256") or "") and _text(s.get("volume")) and _text(s.get("path"))):
-            p.append(f"source {f}: needs sha256, volume and path")
-    for e in cat.get("excludedTargets") or []:
-        if e.get("action") not in EXCLUDING_ACTIONS or not _text(e.get("ledgerId")) or not _text(e.get("correctionQuote")):
-            p.append(f"excluded target {e.get('ledgerId')!r}: needs ledgerId, an excluding action and the correction quote")
+        if not (HEX64.match(s.get("sha256") or "") and _text(s.get("volume"))):
+            p.append(f"source {f}: needs sha256 and volume")
+        if not (isinstance(f, str) and SOURCE_NAME.match(f) and s.get("path") == f"docs/volumes/{f}"):
+            p.append(f"source {f!r}: the path must be the relative PDF path docs/volumes/<the source filename> "
+                     "(no scheme, no traversal)")
+    for key, actions in (("excludedTargets", EXCLUDING_ACTIONS), ("markedTargets", None)):
+        for e in cat.get(key) or []:
+            if "ledgerId" in e or ref_problem(e.get("ref")) or not _text(e.get("correctionQuote")) \
+                    or (actions and e.get("action") not in actions):
+                p.append(f"{key}: each entry needs a structured ref, the correction quote"
+                         + (" and an excluding action" if actions else "") + " (no bare ledger key)")
+    for e in cat.get("excludedClaimNumbers") or []:
+        if not (isinstance(e, dict) and re.match(r"^C\d{2,4}$", e.get("claimNumber") or "") and e.get("corrections")
+                and _text(e.get("versionNote"))):
+            p.append("excludedClaimNumbers: each entry needs the claim number, its corrections and a version note")
     seen = set()
     for c in cat.get("cards") or []:
         key = c.get("id")
@@ -184,6 +239,19 @@ def problems(cat):
         seen.add(key)
         p += card_problems(c, cat)
     return p
+
+
+CATALOGUE_URL = "https://github.com/qpcpconjecture/qpcp-proofs/blob/main/tasks/catalogue.json"
+
+
+def serialize(cat):
+    return json.dumps(cat, ensure_ascii=False, indent=1) + "\n"
+
+
+def catalogue_digest(cat):
+    """The sha256 of the catalogue's bytes as written (the page names the exact catalogue it was made from)."""
+    import hashlib
+    return hashlib.sha256(serialize(cat).encode("utf-8")).hexdigest()
 
 
 def counts(cat):
@@ -219,15 +287,35 @@ def _pages(src):
     return "; ".join(out)
 
 
-def _not_located(c):
+def _unresolved(c):
+    """Definitions this reading did not locate (by their recorded status, never by matching words)."""
     defs = c.get("definitions") or (c.get("question") or {}).get("definitionsNeeded") or []
-    out = []
-    for d in defs:
-        term = d.get("term") if isinstance(d, dict) else str(d)
-        where = d.get("where", "") if isinstance(d, dict) else str(d)
-        if "not located" in str(where).lower() or "not located" in str(term).lower():
-            out.append(term)
-    return out
+    return [d.get("term") for d in defs if isinstance(d, dict) and d.get("status") == "unresolved in this reading"]
+
+
+_not_located = _unresolved
+
+
+def _tree(v):
+    """Any card field as inert nested HTML (escaped text; no links)."""
+    if isinstance(v, dict):
+        return "<ul>" + "".join(f"<li><b>{_e(k)}</b>: {_tree(x)}</li>" for k, x in v.items()) + "</ul>"
+    if isinstance(v, list):
+        return "<ul>" + "".join(f"<li>{_tree(x)}</li>" for x in v) + "</ul>" if v else "none"
+    return _e(v)
+
+
+FULL_CARD = (("revision", "Revision"), ("scopeChange", "Scope change"), ("target", "Target (volume, kind, number, PDF page)"),
+             ("relatedTargets", "Other statements named"), ("claim", "Claim"), ("subclaims", "Subclaims"),
+             ("hypotheses", "Standing hypotheses"), ("definitions", "Definitions"), ("question", "Question"),
+             ("computation", "Computation"), ("proof", "Proof and dependency locations"), ("reuse", "Reuse"),
+             ("boundedScopeNote", "Bounded scope"), ("confirmation", "Confirmation provenance"),
+             ("correctionsScreen", "Correction search"), ("candidateReason", "Why candidate"), ("stop", "Stop"))
+
+
+def _full_card(c):
+    items = "".join(f"<dt>{_e(label)}</dt><dd>{_tree(c[k])}</dd>" for k, label in FULL_CARD if k in c and c[k] is not None)
+    return f'<details id="{_e(c["id"])}"><summary>full card</summary><dl>{items}</dl></details>'
 
 
 def _question(c):
@@ -242,16 +330,16 @@ def _question(c):
         if subs:
             q += " — subclaims: " + "; ".join(
                 f"({s['id']}) " + (f"“{s['quote']}”" if s.get("quote") else f"{s.get('paraphrase', '')} (paraphrase)") for s in subs)
-        nl = _not_located(c)
+        nl = _unresolved(c)
         if nl:
-            q += " — definitions not located in the volume: " + "; ".join(nl)
+            q += " — definitions not located in this reading: " + "; ".join(nl)
         return q
     if c["lane"] == "E":
         q = c.get("question") or {}
         out = f"{q.get('question', '')} (paraphrase of: “{q.get('sourceWording', '')}”)"
-        nl = _not_located(c)
+        nl = _unresolved(c)
         if nl:
-            out += " — definitions not located in the volume: " + "; ".join(nl)
+            out += " — definitions not located in this reading: " + "; ".join(nl)
         return out
     comp = c.get("computation") or {}
     return f"“{comp.get('printedQuote', '')}” — {comp.get('formula', '')}"
@@ -291,9 +379,9 @@ def render(cat):
                     f"<td>{_e(c['lane'])}</td>"
                     f"<td class=\"mono\">{_e(c['id'])} r{_e(c['revision'])}<br><span class=\"muted\">{_e(c['title'])}</span></td>"
                     f"<td>{_e(src['volume'])}, {_e(src['locator'])}<br>{_e(_pages(src))}<br>"
-                    f"<a href=\"{_e(srcs[src['file']]['path'].replace('docs/', '', 1))}#page={_e(src['pdfPages'][0])}\">{_e(src['file'])}</a>"
+                    f"<a href=\"volumes/{_e(src['file']) if SOURCE_NAME.match(src['file']) else ''}#page={_e(src['pdfPages'][0])}\">{_e(src['file'])}</a>"
                     f"<br><span class=\"mono muted\">sha256 {_e(src['sha256'][:16])}…</span></td>"
-                    f"<td>{_e(_question(c))}</td>"
+                    f"<td>{_e(_question(c))}{_full_card(c)}</td>"
                     f"<td>{_e(c['expectedOutput'])}<br><span class=\"muted\">stop: {_e(c['stop']['minutes'])} min; {_e(c['stop']['rule'])}</span></td>"
                     f"<td>{state_cell}</td>"
                     "</tr>")
@@ -317,11 +405,16 @@ def render(cat):
         f'  <p class="small sans" id="task-totals">Catalogue version {_e(cat["catalogueVersion"])}, policy <span class="mono">{_e(cat["policy"])}</span> (draft, not in force). '
         f"{total} cards: {_e(totals)}. {excluded} archive statements are excluded because a later volume withdraws, refutes or supersedes them. "
         "These are inventory and workload totals, not results.</p>",
+        f'  <p class="small sans" id="task-catalogue">As of {_e(cat["asOf"])}. The full data: '
+        f'<a href="{_e(CATALOGUE_URL)}">tasks/catalogue.json</a> (schema <span class="mono">{_e(cat["schema"])}</span>, '
+        f'catalogue version {_e(cat["catalogueVersion"])}, sha256 <span class="mono">{_e(catalogue_digest(cat))}</span>). '
+        f'Each card\'s <i>full card</i> view shows every field. {_e(cat["searchNote"])}</p>',
         '  <section id="task-standing" class="note">',
         f'    <p id="task-label"><b>{_e(cat["label"])}</b></p>',
         "    <ul>",
         "      <li>Nothing on this page is open yet: no card is activated, no task issue exists and <span class=\"mono\">/claim</span> does not apply to these cards.</li>",
         "      <li>A card is <b>ready</b> only when its locator and printed text were confirmed on the page; every other card is a <b>candidate</b> and is not offered.</li>",
+        f'      <li id="ready-means">{_e(cat["readyMeans"])}</li>',
         "      <li>Lane D is not open: there is no runner yet, so its cards are candidates only.</li>",
         "      <li>Lane E notes stay within the existing idea-note allowance; a ready E card is not a promise that its note can be published.</li>",
         "      <li>Task records are outside formal admission, the proved and refuted step counts and proof-contribution credit. The board shows only mechanical facts: not open, available, claimed, reports published, cross-checks received, and reported agreement, disagreement or unknown.</li>",
