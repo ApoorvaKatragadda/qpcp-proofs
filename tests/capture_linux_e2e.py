@@ -198,8 +198,8 @@ rec["witness"].update(blob=cap["witness"]["blob"], sha256=cap["witness"]["sha256
                       resultSha256=sha(wres))
 rec["review"].update(bodySha256=sha(body), receiptSha256=sha(appr))
 rec["reread"]["at"], rec["decided"] = fmt(at + timedelta(minutes=1)), fmt(at + timedelta(minutes=2))
-program = next((ln.split(":", 1)[1].strip() for ln in src.splitlines() if ln.strip().startswith("PROGRAM:")), "")
-plain = next((ln.split(":", 1)[1].strip() for ln in src.splitlines() if ln.strip().startswith("PLAIN:")), "")
+program = next((row.split(":", 1)[1].strip() for row in src.splitlines() if row.strip().startswith("PROGRAM:")), "")
+plain = next((row.split(":", 1)[1].strip() for row in src.splitlines() if row.strip().startswith("PLAIN:")), "")
 actual = {"blob": ar.blob_id(lemma), "program": program, "plain": plain, "inputs": inputs}
 evidence = {"capture.json": raw, "witness.json": wres, "approval.json": appr}
 for p in sorted((out / "staged").iterdir()) + sorted((out / "steps").iterdir()):
