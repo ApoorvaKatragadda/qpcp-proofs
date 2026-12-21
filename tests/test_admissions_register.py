@@ -103,7 +103,13 @@ HEADERS = {
     "Corrections": ["Entry", "Date (UTC)", "Corrects entry", "Correction", "Reason"],
 }
 
-ENTRY_KINDS = {"scan", "opening", "transition", "hold", "inventory", "correction", "note"}
+# `policy`: a register entry recording a posted policy treatment (for example the pilot amendment's one-time
+# historical rule) that resolves a hold by treatment rather than by evidence; it may be cited by a resolved hold.
+# It must cite the adopted amendment (register section 2, "Entry kinds"): its comment id, its author's numeric id,
+# the SHA-256 of the captured text, and its effective instant.
+ENTRY_KINDS = {"scan", "opening", "transition", "hold", "inventory", "correction", "note", "policy"}
+POLICY_CITES = (re.compile(r"\bcomment \d{6,}\b"), re.compile(r"\bauthor id [1-9]\d*\b"), re.compile(r"\b[0-9a-f]{64}\b"),
+                re.compile(r"\beffective \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z"))
 STATE_PLAIN = {"opened", "statement-pr-open", "awaiting-decision", "rehearsal (archival)",
                "admitted", "withdrawn", "stale-closed", "over-cap"}
 STATE_REASON = re.compile(r"(held|declined|refused) \([^()]+\)")
@@ -267,6 +273,8 @@ def validate(text):
         if r[0] in entries:
             errs.append("entry-duplicate")
         entries[r[0]] = r[2].strip("`")
+        if entries[r[0]] == "policy" and not all(p.search(r[3]) for p in POLICY_CITES):
+            errs.append("policy-entry")
     if not entries:
         errs.append("entries-empty")
     # Attempts.
@@ -614,6 +622,18 @@ def suite(state):
             f"hold-open-with-entry:{h}")
         neg(f"{h} open with nothing said about what resolves it", sub(base, line, f"| {h} | x | `open` | — |  |"),
             f"hold-open-unexplained:{h}")
+    # A `policy` entry: it must cite the adopted amendment; a hold it resolves cites it like any other entry.
+    pol = ("| E20 | 2026-12-07T01:00:00Z | `policy` | synthetic amendment, comment 1234567890 on #160, author id 9000001, "
+           "text SHA-256 " + "ab" * 32 + ", effective 2026-12-07T00:30:00Z |")
+    with_pol = sub(base, "| E19 | 2026-12-07T00:00:00Z | `correction` | synthetic correction |",
+                   "| E19 | 2026-12-07T00:00:00Z | `correction` | synthetic correction |\n" + pol)
+    pos("a policy entry citing the adopted amendment (comment id, author id, text SHA-256, effective instant)", with_pol)
+    for part, gone in (("comment id", "comment 1234567890"), ("author id", "author id 9000001"),
+                       ("text SHA-256", "ab" * 32), ("effective instant", "effective 2026-12-07T00:30:00Z")):
+        neg(f"a policy entry without its {part}", sub(with_pol, gone, "x"), "policy-entry")
+    if state == "resolved":
+        pos("H3 resolved by a policy entry", sub(with_pol, hold_row("H3", state), "| H3 | " + HOLD_TEXT["H3"]
+                                                + " | `resolved` | E20 | resolved by treatment (E20); uncertainty kept |"))
     neg("a hold row H5", sub(base, "\n| H1 |", "\n| H5 | x | `open` | — | x |\n| H1 |"), "hold-row")
     neg("duplicate hold row", sub(base, "\n| H1 |", "\n| H1 | x | `open` | — | x |\n| H1 |"), "hold-duplicate")
     # The count, in this lifecycle state.

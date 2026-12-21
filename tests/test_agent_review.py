@@ -43,6 +43,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -56,6 +57,9 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("agent_review", ROOT / "scripts" / "agent_review.py")
 ar = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ar)
+_cspec = importlib.util.spec_from_file_location("check", ROOT / "scripts" / "check.py")
+check_mod = importlib.util.module_from_spec(_cspec)
+_cspec.loader.exec_module(check_mod)
 fails = 0
 
 
@@ -806,7 +810,7 @@ check("10. rendering completeness: a preview with no completeness field (the old
 mo = mutate(mutate(GOOD, ("proposer",), {"githubId": 9000102, "login": "example-proposer-9000102"}),
             ("reviewer",), {"githubId": 9000001, "login": "example-reviewer-9000001"})
 st, pb = assess(mo, EV, ACT)
-check("10. a maintainer-origin proposal is held until a trusted capture route exists, and says so",
+check("10. a maintainer-origin proposal without a manual capture is held, and says so",
       st == "held" and pb == [ar.MAINTAINER_ORIGIN_HELD], (st, pb))
 good_view = ar.review_of("L900901", GOOD, REG, actual=ACT, ev=EV.get, git=FakeGit(), now=NOW)
 site_js = (ROOT / "docs" / "assets" / "site.js").read_text()
@@ -815,6 +819,425 @@ check("10. the display says what a valid review rests on (captured evidence and 
       good_view["reviewBasis"] == ar.BASIS and m is not None and m.group(1) == ar.BASIS and "REVIEW_BASIS" in site_js.split("function reviewClassLine")[1][:600])
 check("10. the site no longer offers a kernel-checked substantive line",
       '"kernel-checked":' not in site_js.split("var REVIEW_SUBSTANTIVE")[1][:400])
+
+# 11. maintainer-origin manual capture (prepared; not enabled until the dated enabling decision) --------------
+mcspec = importlib.util.spec_from_file_location("maintainer_capture", ROOT / "scripts" / "maintainer_capture.py")
+mc = importlib.util.module_from_spec(mcspec)
+mcspec.loader.exec_module(mc)
+check("11. the runner and the assessor agree on the capture schema and repository",
+      mc.CAPTURE_SCHEMA == ar.CAPTURE_SCHEMA and mc.REPOSITORY == ar.REPOSITORY)
+REG_MC = copy.deepcopy(REG)
+REG_MC["proposers"].append(pr_(9000107, pdecl("operator-a-twin", maint=True)))   # maintainer-origin, shares an op below
+REG_MC["reviewers"].append(rv(9000010, rper("operator-a-twin")))                 # same declared operator as 9000107
+REG_MC_BYTES = json.dumps(REG_MC).encode()
+MC_COMMIT = "f" * 40
+
+
+MC_LEMMA = (ROOT / "tests" / "witness" / "L900901.lemma.lean").read_bytes()      # its blob is BLOB
+MC_WITNESS = (ROOT / "tests" / "witness" / "L900901.honest.lean").read_bytes()
+
+
+def mc_steps(text_ok=True):
+    """The two steps of a coherent capture and their retained outputs {name: bytes}."""
+    out, steps = {}, []
+    for n in ("statement", "witness"):
+        so = f"work directory: (fixture)\nACCEPTED: {'statement' if n == 'statement' else 'witness'} L900901\n".encode()
+        se = b"fixture log\n"
+        out[f"steps/{n}.stdout"], out[f"steps/{n}.stderr"] = so, se
+        steps.append({"step": n, "argv": ar.capture_argv(n, "L900901"), "exit": 0, "verdict": so.decode().splitlines()[-1],
+                      "stdoutSha256": sha(so), "stderrSha256": sha(se)})
+    return steps, out
+
+
+def mc_world(over=None, retained=None):
+    """A maintainer-origin record bound to a manual capture, and its evidence; `over` changes capture fields;
+    `retained` changes retained evidence files ({name: bytes, or None to remove})."""
+    rec, ev, actual = world()
+    assert ar.blob_id(MC_LEMMA) == BLOB
+    text = json.loads(zipfile.ZipFile(io.BytesIO(ev["statement-preview.zip"])).read("preview.json"))["text"]
+    wres = json.loads(ev["witness.json"])
+    wres.update(witnessBlob=ar.blob_id(MC_WITNESS), witnessSha256=sha(MC_WITNESS))
+    wraw = json.dumps(wres).encode()
+    rec = mutate(rec, ("witness",), dict(rec["witness"], blob=ar.blob_id(MC_WITNESS), sha256=sha(MC_WITNESS),
+                                        resultSha256=sha(wraw)))
+    steps, outs = mc_steps()
+    cap = {"schema": ar.CAPTURE_SCHEMA, "kind": "manual-capture", "id": "MC-L900901-1", "operator": "operator-maintainer",
+           "at": T(20, "03:00:00"), "repository": ar.REPOSITORY, "pr": 4242, "head": HEAD, "base": BASE,
+           "trusted": {"revision": BASE, "checkerTree": SCRIPTS, "toolchain": TOOLCHAIN, "mathlib": MATHLIB},
+           "interpreter": "3.12.3",
+           "staged": [{"path": "QPCP/Lemmas/L900901.lean", "mode": "100644", "blob": BLOB, "sha256": sha(MC_LEMMA)}],
+           "witness": {"blob": ar.blob_id(MC_WITNESS), "sha256": sha(MC_WITNESS)},
+           "steps": steps,
+           "rendering": {"ident": "L900901", "text": text, "complete": True, "characters": len(text), "limit": ar.PREVIEW_LIMIT},
+           "witnessResultSha256": rec["witness"]["resultSha256"], "ci": None}
+    for k, v in (over or {}).items():
+        cap = mutate(cap, k if isinstance(k, tuple) else (k,), v)
+    raw = json.dumps(cap).encode()
+    ev = {k: v for k, v in ev.items() if k != "statement-preview.zip"}
+    ev.update({"capture.json": raw, "witness.json": wraw, "staged/L900901.lean": MC_LEMMA,
+               "staged/L900901.witness.lean": MC_WITNESS, **outs})
+    for k, v in (retained or {}).items():
+        if v is None:
+            ev.pop(k, None)
+        else:
+            ev[k] = v
+    rec = mutate(rec, ("rendering",), {"textSha256": sha(text), "capture": {"kind": "manual-capture", "id": "MC-L900901-1",
+                                                                           "digest": sha(raw)}})
+    rec = mutate(rec, ("proposer",), {"githubId": 9000102, "login": "example-proposer-9000102"})
+    rec["registryVersion"], rec["registryCommit"] = ar.blob_id(REG_MC_BYTES), MC_COMMIT
+    return rec, ev, actual
+
+
+def mc_assess(rec, ev, actual=ACT, reg=REG_MC):
+    return assess(rec, ev, actual, reg=reg, git=FakeGit({MC_COMMIT: REG_MC_BYTES}))
+
+
+MREC, MEV, _ = mc_world()
+check("11. a manual-capture record is schema-valid", not ar.record_problems(MREC), ar.record_problems(MREC))
+st, pb = mc_assess(MREC, MEV)
+check("11. a maintainer-origin record bound to a coherent manual capture, reviewed by a non-maintainer operator: valid",
+      st == "valid", (st, pb))
+view = ar.review_of("L900901", MREC, REG_MC, actual=ACT, ev=MEV.get, git=FakeGit({MC_COMMIT: REG_MC_BYTES}), now=NOW)
+check("11. the display says the evidence was captured by hand, not taken from a CI artifact",
+      view["reviewClass"] == "agent-reviewed" and view["reviewBasis"] == ar.BASIS_MANUAL and "manual capture" in ar.BASIS_MANUAL)
+for desc, over, want, word in (
+        ("a mismatched head", {"head": "9" * 40}, "invalid", "head"),
+        ("a mismatched base", {"base": "9" * 40}, "invalid", "head or base"),
+        ("a mismatched statement blob", {("staged", 0, "blob"): "d" * 40}, "invalid", "stage exactly"),
+        ("an extra staged file", {"staged": [{"path": "QPCP/Lemmas/L900901.lean", "mode": "100644", "blob": BLOB,
+                                              "sha256": sha(MC_LEMMA)},
+                                             {"path": "scripts/check.py", "mode": "100644", "blob": "d" * 40, "sha256": "e" * 64}]},
+         "invalid", "stage exactly"),
+        ("a mismatched checker", {("trusted", "checkerTree"): "d" * 40}, "invalid", "checker"),
+        ("a trusted revision other than the base", {("trusted", "revision"): "d" * 40}, "invalid", "trusted revision"),
+        ("another toolchain", {("trusted", "toolchain"): "leanprover/lean4:v0.0.0"}, "invalid", "toolchain"),
+        ("an incomplete rendering", {("rendering", "complete"): False}, "held", "complete"),
+        ("a rendering whose character count is not its length", {("rendering", "characters"): 3}, "held", "complete"),
+        ("a substituted rendering", {("rendering", "text"): "def QPCP.Lemma.L900901 : Prop :=\n  True"}, "invalid", "substituted"),
+        ("a failed witness (exit status 1)", {("steps", 1, "exit"): 1}, "invalid", "exit status"),
+        ("a failed statement step", {("steps", 0, "exit"): 2}, "invalid", "exit status"),
+        ("a missing step", {"steps": mc_steps()[0][1:]}, "invalid", "exactly the statement and witness"),
+        ("another witness", {("witness", "sha256"): "0" * 64}, "invalid", "witness"),
+        ("another witness result", {"witnessResultSha256": "0" * 64}, "invalid", "witness result"),
+        ("another repository", {"repository": "example-org/other"}, "invalid", "repository"),
+        ("a capture after the final reread", {"at": T(20, "07:00:00")}, "invalid", "before the final reread"),
+        ("a capture claiming a CI run", {"ci": {"run": 1}}, "invalid", "CI")):
+    r_, e_, _ = mc_world(over)
+    st, pb = mc_assess(r_, e_)
+    check(f"11. probe: {desc} is {want}", st == want and word in " ".join(pb), (st, pb))
+st, pb = mc_assess(MREC, {k: v for k, v in MEV.items() if k != "capture.json"})
+check("11. a missing capture holds", st == "held" and "capture.json" in " ".join(pb), (st, pb))
+st, pb = mc_assess(MREC, dict(MEV, **{"capture.json": MEV["capture.json"] + b" "}))
+check("11. a capture that is not the bound one (digest) is invalid", st == "invalid" and "digest" in " ".join(pb), (st, pb))
+st, pb = assess(mutate(GOOD, ("proposer",), {"githubId": 9000102, "login": "example-proposer-9000102"}), EV, ACT)
+check("11. a maintainer-origin record with no manual capture (a CI-artifact record) still holds, and says so",
+      st == "held" and pb == [ar.MAINTAINER_ORIGIN_HELD], (st, pb))
+st, pb = assess(GOOD, EV, ACT)
+check("11. the ordinary outside route still works unchanged (a CI-artifact record is valid)", st == "valid", (st, pb))
+r_ = mutate(MREC, ("proposer",), {"githubId": 9000101, "login": "example-proposer-9000101"})
+st, pb = mc_assess(r_, MEV)
+check("11. an outside proposal bound to a manual capture is invalid (it uses the check run's artifact)",
+      st == "invalid" and pb == [ar.OUTSIDE_MANUAL], (st, pb))
+r_, e_ = with_reviewer(MREC, MEV, 9000002)
+st, pb = mc_assess(r_, e_)
+check("11. same-operator review still fails: a maintainer-operated reviewer of a manual capture is disqualified",
+      st == "invalid" and "not the maintainer" in " ".join(pb), (st, pb))
+r_, e_ = with_reviewer(mutate(MREC, ("proposer",), {"githubId": 9000107, "login": "example-proposer-9000107"}), MEV, 9000010)
+st, pb = mc_assess(r_, e_)
+check("11. same-operator review still fails: the proposer's own declared operator as reviewer is disqualified",
+      st == "invalid" and "same operator" in " ".join(pb), (st, pb))
+for bad in ({"kind": "manual-capture", "id": "MC-L900902-1", "digest": "a" * 64},
+            {"kind": "ci", "id": "MC-L900901-1", "digest": "a" * 64},
+            {"kind": "manual-capture", "id": "MC-L900901-1", "digest": "short"}):
+    check(f"11. schema: a malformed capture binding {bad['kind']}/{bad['id']}/{bad['digest'][:5]} is refused",
+          bool(ar.record_problems(mutate(MREC, ("rendering", "capture"), bad))))
+check("11. schema: a record cannot bind both a CI artifact and a manual capture",
+      bool(ar.record_problems(mutate(MREC, ("rendering", "artifact"), GOOD["rendering"]["artifact"]))))
+
+# The runner: the one-file boundary, the pinned checkout and a clean environment, on a real Git repository.
+# Work folders go under .lake/ of this checkout (ignored by Git), never under /tmp, which the sandbox replaces.
+SCRATCH = ROOT / ".lake"
+if str(SCRATCH.resolve()).startswith(("/tmp/", "/private/tmp/")):  # a checkout under /tmp: work outside it
+    SCRATCH = Path.home() / ".cache" / "qpcp-tests"
+SCRATCH.mkdir(parents=True, exist_ok=True)
+# The trusted checkout is made outside /tmp too, so that each refusal checked below is reached on its own
+# (on Linux the default temporary folder is /tmp, whose rule would otherwise be reported first).
+with tempfile.TemporaryDirectory(dir=str(SCRATCH), prefix="test-trusted-") as td, \
+        tempfile.TemporaryDirectory(dir=str(SCRATCH), prefix="test-capture-") as wd:
+    g = Path(td) / "trusted"
+    g.mkdir()
+    git = lambda *a: subprocess.run(["git", "-C", str(g), "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                                     "-c", "commit.gpgsign=false", *a], capture_output=True, text=True, check=True).stdout.strip()
+    git("init", "-q")
+    for f, b in (("scripts/check.py", "print('checker')\n"), ("lean-toolchain", TOOLCHAIN + "\n"),
+                 ("lake-manifest.json", json.dumps({"packages": [{"name": "mathlib", "rev": MATHLIB}]})),
+                 ("QPCP/Lemmas/.gitkeep", "")):
+        (g / f).parent.mkdir(parents=True, exist_ok=True)
+        (g / f).write_text(b)
+    git("add", "-A"); git("commit", "-q", "-m", "base")
+    base = git("rev-parse", "HEAD")
+    lemma = "import QPCP.Defs\n/- PROGRAM: gap\n   PLAIN: fixture -/\ndef QPCP.Lemma.L900901 : Prop := True\n"
+    (g / "QPCP/Lemmas/L900901.lean").write_text(lemma)
+    git("add", "-A"); git("commit", "-q", "-m", "one lemma")
+    head = git("rev-parse", "HEAD")
+    (g / "scripts/check.py").write_text("print('changed')\n")
+    git("commit", "-q", "-am", "and a script")
+    head2 = git("rev-parse", "HEAD")
+
+    def child(mode, content=b"def QPCP.Lemma.L900901 : Prop := True\n"):
+        """A head adding QPCP/Lemmas/L900901.lean with this Git mode, built as objects only (never checked out)."""
+        blob = subprocess.run(["git", "-C", str(g), "hash-object", "-w", "--stdin"], input=content,
+                              capture_output=True, check=True).stdout.decode().strip()
+        if mode == "160000":
+            blob = base
+        idx = Path(td) / f"index-{mode}"
+        envi = dict(os.environ, GIT_INDEX_FILE=str(idx))
+        subprocess.run(["git", "-C", str(g), "read-tree", base], env=envi, check=True)
+        subprocess.run(["git", "-C", str(g), "update-index", "--add", "--cacheinfo", f"{mode},{blob},QPCP/Lemmas/L900901.lean"],
+                       env=envi, check=True)
+        tree = subprocess.run(["git", "-C", str(g), "write-tree"], env=envi, capture_output=True, check=True).stdout.decode().strip()
+        return git("commit-tree", tree, "-p", base, "-m", f"mode {mode}")
+    heads_by_mode = {m: child(m) for m in ("120000", "100755", "160000")}
+    big = child("100644", b"-- " + b"x" * mc.MAX_BYTES + b"\n")
+    notutf8 = child("100644", b"def QPCP.Lemma.L900901 : Prop := True -- \xff\n")
+    git("checkout", "-q", base)
+    check("11. runner: a head adding exactly the one statement file, on a clean checkout of the base, passes the boundary",
+          mc.boundary(g, 4242, head, base, "L900901") == [], mc.boundary(g, 4242, head, base, "L900901"))
+    check("11. runner: a head that also changes a script is refused (nothing from the head runs)",
+          any("exactly one added file" in x for x in mc.boundary(g, 4242, head2, base, "L900901")))
+    check("11. runner: a statement id that is not the added file's is refused",
+          any("exactly one added file" in x for x in mc.boundary(g, 4242, head, base, "L900902")))
+    for m_, word in (("120000", "symbolic link"), ("100755", "executable"), ("160000", "submodule")):
+        b_ = mc.boundary(g, 4242, heads_by_mode[m_], base, "L900901")
+        check(f"11. runner: the statement path added with Git mode {m_} ({word}) is refused: only a regular-file blob",
+              any(word in x and "regular file" in x for x in b_), b_)
+    check("11. runner: a statement file over the size limit is refused",
+          any("larger than" in x for x in mc.boundary(g, 4242, big, base, "L900901")))
+    check("11. runner: a statement file that is not UTF-8 is refused",
+          any("UTF-8" in x for x in mc.boundary(g, 4242, notutf8, base, "L900901")))
+    check("11. runner: its size limit is the checker's", mc.MAX_BYTES == check_mod.MAX_BYTES
+          and mc.REGULAR_MODE == check_mod.REGULAR_MODE and ar.CAPTURE_MAX_BYTES == check_mod.MAX_BYTES)
+    git("checkout", "-q", head)
+    check("11. runner: a checkout that is not the base (a mismatched checker) is refused",
+          any("not the pull request's base" in x for x in mc.boundary(g, 4242, head, base, "L900901")))
+    git("checkout", "-q", base)
+    (g / "stray.txt").write_text("x")
+    check("11. runner: a checkout that is not clean is refused",
+          any("not clean" in x for x in mc.boundary(g, 4242, head, base, "L900901")))
+    (g / "stray.txt").unlink()
+
+    # The pinned toolchain, found through elan's toolchain folder (a stand-in elan home with executable stubs).
+    elan = Path(wd) / "elan"
+    tb = elan / "toolchains" / "leanprover--lean4---v4.36.0" / "bin"
+    tb.mkdir(parents=True)
+    for tool in ("lake", "lean"):
+        (tb / tool).write_text("#!/bin/sh\nexit 0\n")
+        (tb / tool).chmod(0o755)
+    check("11. runner: the toolchain folder is elan's name for the base's lean-toolchain",
+          mc.toolchain_dir_name(TOOLCHAIN) == "leanprover--lean4---v4.36.0" and mc.toolchain_bin(TOOLCHAIN, elan) == tb)
+    for bad_tc in ("leanprover/lean4:v0.0.1", "stable", "../x:y"):
+        try:
+            mc.toolchain_bin(bad_tc, elan)
+            r_ = False
+        except mc.Refused:
+            r_ = True
+        check(f"11. runner: a toolchain that is not installed or not pinned ({bad_tc}) is refused", r_)
+    env = mc.clean_env(Path(wd) / "home", Path(wd) / "work", tb)
+    check("11. runner: a verification step's environment carries no credential and names the pinned toolchain first",
+          set(env) == {"PATH", "HOME", "QPCP_WORK", "LANG"} and not any(mc.CREDENTIAL_VARS.search(k) for k in env)
+          and env["PATH"] == f"{tb}:/usr/bin:/bin")
+
+    # The work root: explicit, validated, outside /tmp; each capture gets fresh folders of its own.
+    wr = Path(wd) / "root"
+    wr.mkdir(mode=0o700)
+    check("11. runner: a private folder of this user's, outside /tmp and the checkout, is a valid work root",
+          mc.work_root_problems(wr, g) == [], mc.work_root_problems(wr, g))
+    for desc, path, word in (("/tmp itself", Path("/tmp"), "/tmp"), ("a folder under /tmp", Path("/tmp/qpcp-capture"), "/tmp"),
+                             ("a relative path", Path("rel"), "absolute"), ("a missing folder", wr / "nope", "does not exist"),
+                             ("the trusted checkout", g, "outside the trusted checkout")):
+        check(f"11. runner: {desc} is refused as a work root", any(word in x for x in mc.work_root_problems(path, g)),
+              mc.work_root_problems(path, g))
+    (Path(wd) / "link").symlink_to(wr)
+    check("11. runner: a symbolic link is refused as a work root",
+          any("symbolic link" in x for x in mc.work_root_problems(Path(wd) / "link", g)))
+    loose = Path(wd) / "loose"
+    loose.mkdir()
+    loose.chmod(0o777)
+    check("11. runner: a work root writable by others is refused",
+          any("writable" in x for x in mc.work_root_problems(loose, g)))
+    d1, d2 = mc.fresh_child(wr, "MC-"), mc.fresh_child(wr, "MC-")
+    check("11. runner: each capture's folder is fresh, private (0700), owned and distinct",
+          d1 != d2 and (os.stat(d1).st_mode & 0o777) == 0o700 and os.stat(d1).st_uid == os.getuid() and not any(d1.iterdir()))
+    check("11. runner: the default work root is $RUNNER_TEMP/qpcp-capture in CI, else the cache folder, never /tmp",
+          mc.default_work_root({"RUNNER_TEMP": "/home/runner/work/_temp"}) == Path("/home/runner/work/_temp/qpcp-capture")
+          and mc.default_work_root({"XDG_CACHE_HOME": "/c"}) == Path("/c/qpcp-capture")
+          and mc.default_work_root({"HOME": "/h"}) == Path("/h/.cache/qpcp-capture")
+          and not any(mc.under_tmp(mc.default_work_root(e)) for e in ({"HOME": "/h"}, {"XDG_CACHE_HOME": "/c"})))
+
+    wfile = Path(wd) / "witness.lean"
+    wfile.write_text("theorem QPCP.Witness.L900901 : ∃ (_ : Unit), True := ⟨(), trivial⟩\n")
+    # A stand-in verifier (no Lean): it applies the real verifier's own work-folder rule (sandbox_verify.Env: QPCP_WORK
+    # under /tmp is a FAULT), checks it was given the pinned toolchain on PATH, writes what sandbox_verify.py writes,
+    # and exits as told.
+    stub = Path(wd) / "stub_verify.py"
+    stub.write_text(textwrap.dedent(r"""
+        import json, os, sys, hashlib
+        from pathlib import Path
+        sys.path.insert(0, %r)
+        import sandbox_verify as sv
+        try:
+            sv.Env(False)
+        except sv.Fault as e:
+            print("FAULT: " + str(e)); sys.exit(2)
+        if not os.environ["PATH"].split(":")[0].endswith("leanprover--lean4---v4.36.0/bin"):
+            print("FAULT: cannot locate the toolchain"); sys.exit(2)
+        w = Path(os.environ["QPCP_WORK"]); (w / "result").mkdir(parents=True)
+        if sys.argv[1] == "contribution":
+            t = "def QPCP.Lemma.%%s : Prop :=\n  True" %% sys.argv[3]
+            (w / "result" / "statement-preview.txt").write_text(t + "\n")
+            (w / "result" / "statement-preview.json").write_text(json.dumps({"complete": True, "characters": len(t), "limit": 20000}))
+            print("ACCEPTED: statement " + sys.argv[3]); sys.exit(0)
+        d = Path(sys.argv[3]).read_bytes()
+        (w / "result" / "witness.json").write_text(json.dumps({"kind": "witness", "verdict": "ACCEPTED",
+            "witnessSha256": hashlib.sha256(d).hexdigest()}))
+        print("ACCEPTED: witness " + sys.argv[2]); sys.exit(1 if os.environ.get("QPCP_STUB_FAIL") else 0)
+    """ % str(ROOT / "scripts")))
+    kw = dict(_verifier=stub, _require_sandbox=False, elan_home=elan, work_root=wr)
+    try:
+        mc.capture(g, 4242, head, base, "L900901", wfile, "operator-maintainer", Path(wd) / "out0", "MC-L900902-1", **kw)
+        refused = False
+    except mc.Refused:
+        refused = True
+    check("11. runner: a capture id for another statement is refused before anything runs", refused)
+    try:
+        mc.capture(g, 4242, heads_by_mode["120000"], base, "L900901", wfile, "operator-maintainer", Path(wd) / "outL",
+                   "MC-L900901-1", **kw)
+        refused = False
+    except mc.Refused as e:
+        refused = "symbolic link" in str(e)
+    check("11. runner: a capture of a symbolic link at the statement path is refused before anything runs",
+          refused and not (Path(wd) / "outL").exists())
+    try:
+        mc.capture(g, 4242, head, base, "L900901", wfile, "operator-maintainer", Path(wd) / "outT", "MC-L900901-1",
+                   **dict(kw, work_root=Path("/tmp/qpcp-capture-test-refused")))
+        refused = False
+    except mc.Refused as e:
+        refused = "/tmp" in str(e)
+    check("11. runner: an explicit work root under /tmp is refused before anything runs", refused)
+    out1 = Path(wd) / "out1"
+    code, cap = mc.capture(g, 4242, head, base, "L900901", wfile, "operator-maintainer", out1, "MC-L900901-1",
+                           now=T(20, "03:00:00"), **kw)
+    raw = (out1 / "capture.json").read_bytes()
+    check("11. runner (stand-in verifier): the capture binds the base as trusted revision, its scripts tree, one staged "
+          "regular file with the head's blob, both steps with exit 0 and a complete rendering",
+          code == 0 and cap["schema"] == ar.CAPTURE_SCHEMA and set(cap) == ar.CAPTURE_KEYS
+          and cap["trusted"]["revision"] == base and cap["trusted"]["checkerTree"] == git("rev-parse", f"{base}:scripts")
+          and cap["staged"] == [{"path": "QPCP/Lemmas/L900901.lean", "mode": "100644", "blob": ar.blob_id(lemma.encode()),
+                                 "sha256": sha(lemma)}]
+          and [s_["exit"] for s_ in cap["steps"]] == [0, 0] and cap["rendering"]["complete"] is True and cap["ci"] is None
+          and json.loads(raw) == cap, cap)
+    check("11. runner: the steps record the command against named roots, never a host path, with their verdicts",
+          [s_["argv"][1:2] + s_["argv"][3:5] for s_ in cap["steps"]] == [["-I", "contribution", "lemma"], ["-I", "witness", "L900901"]]
+          and all(s_["argv"][0] == "{python}" and set(s_) == ar.STEP_KEYS for s_ in cap["steps"])
+          and [s_["argv"][-1] for s_ in cap["steps"]] == ["{stage}/L900901.lean"] * 2
+          and all(s_["argv"][2] == str(stub) for s_ in cap["steps"])  # the stand-in; a real capture: {checker}/scripts/...
+          and not any(str(wd) in a or str(g) in a for s_ in cap["steps"] for a in s_["argv"][:2] + s_["argv"][3:])
+          and [s_["verdict"] for s_ in cap["steps"]] == ["ACCEPTED: statement L900901", "ACCEPTED: witness L900901"])
+    check("11. runner: every recorded output digest has its bytes retained, and the staged inputs are retained",
+          all(sha((out1 / "steps" / f"{s_['step']}.{k}").read_bytes()) == s_[f"{k}Sha256"]
+              for s_ in cap["steps"] for k in ("stdout", "stderr"))
+          and (out1 / "staged" / "L900901.lean").read_bytes() == lemma.encode()
+          and sha((out1 / "staged" / "L900901.witness.lean").read_bytes()) == cap["witness"]["sha256"])
+    check("11. runner: the capture's folders were made under the work root, fresh and private",
+          [p_.name.startswith("MC-L900901-1-") for p_ in wr.iterdir() if p_ not in (d1, d2)] == [True])
+    try:
+        mc.capture(g, 4242, head, base, "L900901", wfile, "operator-maintainer", out1, "MC-L900901-2", **kw)
+        reused = False
+    except mc.Refused:
+        reused = True
+    check("11. runner: an existing output folder is refused (a capture is never overwritten)", reused)
+
+    # Regression on the real default path: with $TMPDIR at /tmp (Linux's default) and no --work-root, the work folders
+    # must not land under /tmp, where the real verifier's own rule refuses them (it did before: FAULT, exit 2).
+    saved = {k: os.environ.get(k) for k in ("TMPDIR", "XDG_CACHE_HOME", "RUNNER_TEMP")}
+    os.environ.update(TMPDIR="/tmp", XDG_CACHE_HOME=str(Path(wd) / "cache"))
+    os.environ.pop("RUNNER_TEMP", None)
+    tempfile.tempdir = None
+    try:
+        code, cap = mc.capture(g, 4242, head, base, "L900901", wfile, "operator-maintainer", Path(wd) / "outD", "MC-L900901-3",
+                               **{k: v for k, v in kw.items() if k != "work_root"})
+        dflt = (code, [s_["exit"] for s_ in cap["steps"]], [s_["verdict"] for s_ in cap["steps"]])
+    except mc.Refused as e:
+        dflt = ("refused", str(e))
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        tempfile.tempdir = None
+    check("11. runner, real default path (TMPDIR=/tmp, no --work-root): both steps pass the verifier's work-folder rule "
+          "(no /tmp FAULT); the default root is created private",
+          dflt[:2] == (0, [0, 0]) and (os.stat(Path(wd) / "cache" / "qpcp-capture").st_mode & 0o777) == 0o700, dflt)
+    if sys.platform != "linux":
+        try:
+            mc.capture(g, 4242, head, base, "L900901", wfile, "operator-maintainer", Path(wd) / "out9", "MC-L900901-9")
+            nosb = False
+        except mc.Refused as e:
+            nosb = "bubblewrap" in str(e)
+        check("11. runner: without Linux and bubblewrap the real capture refuses (no unsandboxed verifier)", nosb)
+
+# The assessor binds the capture's execution details (cases a capture must not pass merely by its blob).
+_steps0, _ = mc_steps()
+for desc, over, retained, want, word in (
+        ("steps with no command, verdict or output digests", {"steps": [{"step": "statement", "exit": 0}, {"step": "witness", "exit": 0}]},
+         None, "invalid", "step fields"),
+        ("a command that is not the trusted verifier", {("steps", 0, "argv"): ["not-the-verifier", "--no-sandbox"]}, None,
+         "invalid", "trusted verifier"),
+        ("the witness step running another operation", {("steps", 1, "argv"): ar.capture_argv("statement", "L900901")}, None,
+         "invalid", "trusted verifier"),
+        ("an input outside the stage", {("steps", 0, "argv"): ar.capture_argv("statement", "L900901")[:-1] + ["/etc/passwd"]},
+         None, "invalid", "trusted verifier"),
+        ("a malformed output digest", {("steps", 0, "stdoutSha256"): "bad", ("steps", 1, "stderrSha256"): "bad"}, None,
+         "invalid", "not a SHA-256"),
+        ("an exit status that is not an integer (true)", {("steps", 0, "exit"): True}, None, "invalid", "integer exit"),
+        ("an exit status that is not an integer (\"0\")", {("steps", 1, "exit"): "0"}, None, "invalid", "integer exit"),
+        ("a verdict that is not ACCEPTED", {("steps", 1, "verdict"): "REJECTED: witness L900901"}, None, "invalid", "ACCEPTED"),
+        ("steps out of order", {"steps": list(reversed(_steps0))}, None, "invalid", "in that order"),
+        ("a staged SHA-256 that is not the retained bytes'", {("staged", 0, "sha256"): "0" * 64}, None, "invalid", "staged bytes"),
+        ("a staged file that is not a regular file", {("staged", 0, "mode"): "120000"}, None, "invalid", "regular file"),
+        ("an extra capture field", {"extra": 1}, None, "invalid", "capture schema"),
+        ("a retained statement that is not the staged blob", None, {"staged/L900901.lean": MC_LEMMA + b"\n"}, "invalid",
+         "staged bytes"),
+        ("a retained stdout that is not the recorded output", None, {"steps/witness.stdout": b"ACCEPTED: witness L900901\n"},
+         "invalid", "recorded output"),
+        ("a retained stdout without the recorded verdict", {("steps", 0, "verdict"): "ACCEPTED: something else"}, None,
+         "invalid", "last verdict line"),
+        ("a missing retained output", None, {"steps/statement.stderr": None}, "held", "not captured"),
+        ("a missing retained statement", None, {"staged/L900901.lean": None}, "held", "not captured")):
+    r_, e_, _ = mc_world(over, retained)
+    st, pb = mc_assess(r_, e_)
+    check(f"11. assessor: {desc} is {want}", st == want and word in " ".join(pb), (st, pb))
+
+check("11. one real Linux success (runner, capture, assessor) is still owed through CI: CAPTURE.md says so",
+      "real Linux" in (ROOT / "CAPTURE.md").read_text())
+PREPARED = "prepared; not enabled until the dated enabling decision"
+for f in ("admissions/register.md", "JOIN.md", "CONTRIBUTING.md", "MAINTAINERS.md", "CAPTURE.md", "docs/how.html",
+          ".github/ISSUE_TEMPLATE/propose-lemma.yml", ".github/workflows/proposal.yml",
+          "admissions/pilot-activation/AMENDMENT.md", "admissions/pilot-activation/ACCOUNTING.md",
+          "admissions/pilot-activation/DECLARATIONS.md", "admissions/pilot-activation/REGISTER-UPDATE.md",
+          "admissions/pilot-activation/ENABLING.md"):
+    t = re.sub(r"\s+", " ", (ROOT / f).read_text())
+    check(f"11. {f} says the pilot is {PREPARED!r}", PREPARED in t.lower(), f)
+pkg = " ".join((ROOT / "admissions" / "pilot-activation" / n).read_text() for n in ("DECLARATIONS.md", "REGISTER-UPDATE.md"))
+check("11. the declaration and register-update templates leave the declarants' fields blank (no declaration is invented)",
+      pkg.count("«BLANK") >= 30 and "declarant's own dated post required" in pkg)
+check("11. the registry is still empty with no policy: the activation package enables nothing",
+      main_reg["reviewers"] == [] and main_reg["proposers"] == [] and main_reg["policy"] is None)
+m_manual = re.search(r'var REVIEW_BASIS_MANUAL = REVIEW_BASIS \+ "([^"]*)";', site_js)
+check("11. the site's manual-capture basis is the feed's, and the class line uses it",
+      m_manual is not None and ar.BASIS + m_manual.group(1) == ar.BASIS_MANUAL
+      and "REVIEW_BASIS_MANUAL" in site_js.split("function reviewClassLine")[1][:600])
 
 print(f"{'FAILED' if fails else 'passed'}: {fails} failure(s)")
 sys.exit(1 if fails else 0)

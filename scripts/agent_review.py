@@ -58,8 +58,15 @@ admissions/agent-review/history/<id>.json and must match the bound blob. A depen
 mechanically (`stale`, above). Changing only `registryVersion` never revalidates a record: it must be the
 registry file at the recorded `registryCommit`, and that registry must itself authorize the approval.
 
-Maintainer-origin proposals are HELD: the check run prepares the statement preview only for an outside pull
-request, and no trusted capture route for a maintainer pull request is specified yet (see CAPTURE.md).
+Maintainer-origin proposals: the check run prepares the statement preview only for an outside pull request. A
+maintainer-origin record is therefore assessed only through the MANUAL-CAPTURE variant (prepared; not enabled until
+the dated enabling decision): its rendering names {"capture": {"kind": "manual-capture", "id", "digest"}} instead of
+a CI artifact, and the evidence folder holds capture.json, written by scripts/maintainer_capture.py on a pinned
+trusted checker in a fresh disposable Linux workspace (see CAPTURE.md). capture.json must bind the record's pull
+request, head, base, statement blob (the only staged file), witness, checker tree, toolchain and Mathlib; both
+verifier steps must have exited 0; its rendering must be the record's text and complete. A maintainer-origin record
+without that variant is HELD; an outside-origin record with it is invalid (an outside proposal uses the check run's
+artifact). Records with a CI artifact keep their meaning unchanged.
 
 The assessment rests on the evidence captured under CAPTURE.md and the maintainer's recorded final reread; it is
 not a continuous check of current GitHub state.
@@ -115,14 +122,40 @@ SHA1 = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 INSTANT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 RECORD_ID = re.compile(r"AR-L\d{1,9}-\d{1,4}")
+CAPTURE_ID = re.compile(r"MC-L\d{1,9}-\d{1,4}")
+CAPTURE_SCHEMA = "qpcp-agent-review-manual-capture/2"
+CAPTURE_MAX_BYTES = 200_000   # equal to check.MAX_BYTES and maintainer_capture.MAX_BYTES (tested)
+CAPTURE_KEYS = {"schema", "kind", "id", "operator", "at", "repository", "pr", "head", "base", "trusted", "interpreter",
+                "staged", "witness", "steps", "rendering", "witnessResultSha256", "ci"}
+STEP_KEYS = {"step", "argv", "exit", "verdict", "stdoutSha256", "stderrSha256"}
+
+
+def capture_argv(step, sid):
+    """The one command line a manual capture's step may record (maintainer_capture.py writes host paths as the
+    named roots {python}, {checker} and {stage}): the trusted checkout's own verifier, its operation, and only the
+    staged statement and witness as inputs."""
+    head = ["{python}", "-I", "{checker}/scripts/sandbox_verify.py"]
+    if step == "statement":
+        return head + ["contribution", "lemma", sid, f"{{stage}}/{sid}.lean"]
+    return head + ["witness", sid, f"{{stage}}/{sid}.witness.lean", f"{{stage}}/{sid}.lean"]
+
+
+def last_verdict(raw):
+    lines = [x for x in raw.decode("utf-8", "replace").splitlines() if re.match(r"(ACCEPTED|REJECTED|FAULT)\b", x)]
+    return lines[-1][:1000] if lines else ""
+REPOSITORY = "qpcpconjecture/qpcp-proofs"
 FIXED_INPUTS = ("lean-toolchain", "lake-manifest.json")
 TRUSTED_MODULES = ("QPCP/Defs.lean", "QPCP/Qudit.lean", "QPCP/Promise.lean", "QPCP/Statements.lean")
 REQUIRED_INPUTS = FIXED_INPUTS + TRUSTED_MODULES
 PREVIEW_LIMIT = 20000  # equal to sandbox_verify.PREVIEW_LIMIT (tested)
 BASIS = ("The assessment rests on captured evidence and the maintainer's recorded final reread, not on a continuous "
          "check of current GitHub state.")
+BASIS_MANUAL = (BASIS + " The rendering and witness were captured by hand on a pinned trusted checker in a disposable "
+                "Linux workspace (a manual capture), not taken from a CI artifact.")
 MAINTAINER_ORIGIN_HELD = ("a maintainer-origin proposal is held: the check run prepares no statement preview for a "
-                          "maintainer pull request, and no trusted capture route for it is specified yet")
+                          "maintainer pull request, and the record binds no manual capture")
+OUTSIDE_MANUAL = ("an outside proposal uses the check run's statement-preview artifact; the manual-capture variant is "
+                  "for maintainer-origin proposals only")
 
 
 def blob_id(data):
@@ -337,11 +370,20 @@ def record_problems(rec):
     need(set(ck) == {"scripts", "run", "attempt"} and SHA1.fullmatch(str(ck.get("scripts"))) and gh_id(ck.get("run"))
          and gh_id(ck.get("attempt")), "checker version (scripts tree), check run and attempt are required")
     rd = d("rendering")
-    art = rd.get("artifact") if isinstance(rd.get("artifact"), dict) else {}
-    need(set(rd) == {"textSha256", "artifact"} and SHA256.fullmatch(str(rd.get("textSha256")))
-         and set(art) == {"run", "id", "digest"} and gh_id(art.get("run")) and gh_id(art.get("id"))
-         and SHA256.fullmatch(str(art.get("digest"))) and art.get("run") == ck.get("run"),
-         "the rendering is bound by its text digest and the check run's statement-preview artifact (run, id, digest)")
+    if "capture" in rd:
+        cap = rd.get("capture") if isinstance(rd.get("capture"), dict) else {}
+        need(set(rd) == {"textSha256", "capture"} and SHA256.fullmatch(str(rd.get("textSha256")))
+             and set(cap) == {"kind", "id", "digest"} and cap.get("kind") == "manual-capture"
+             and CAPTURE_ID.fullmatch(str(cap.get("id"))) and str(cap.get("id")).startswith(f"MC-{sid}-")
+             and SHA256.fullmatch(str(cap.get("digest"))),
+             "a manual capture is bound by the rendering's text digest and the capture's kind, id MC-<statement>-<k> "
+             "and digest")
+    else:
+        art = rd.get("artifact") if isinstance(rd.get("artifact"), dict) else {}
+        need(set(rd) == {"textSha256", "artifact"} and SHA256.fullmatch(str(rd.get("textSha256")))
+             and set(art) == {"run", "id", "digest"} and gh_id(art.get("run")) and gh_id(art.get("id"))
+             and SHA256.fullmatch(str(art.get("digest"))) and art.get("run") == ck.get("run"),
+             "the rendering is bound by its text digest and the check run's statement-preview artifact (run, id, digest)")
     w = d("witness")
     need(set(w) == {"verdict", "sha256", "blob", "statementBlob", "resultSha256", "feasibility", "substantive"}
          and w.get("verdict") == "ACCEPTED" and SHA256.fullmatch(str(w.get("sha256"))) and SHA1.fullmatch(str(w.get("blob")))
@@ -454,9 +496,13 @@ def evidence_problems(rec, ev, git):
     captured evidence file or None; `git` is a GitView-like object or None."""
     held, bad = [], []
     sid = rec["statement"]["id"]
+    if is_manual(rec):
+        held, bad = manual_capture_problems(rec, ev)
     # The rendering: the check run's statement-preview artifact, as downloaded.
-    z = ev("statement-preview.zip")
-    if z is None:
+    z = None if is_manual(rec) else ev("statement-preview.zip")
+    if is_manual(rec):
+        pass
+    elif z is None:
         held.append("the statement-preview artifact is not captured")
     elif sha256(z) != rec["rendering"]["artifact"]["digest"]:
         bad.append("the captured statement-preview artifact is not the bound one (digest)")
@@ -541,6 +587,115 @@ def evidence_problems(rec, ev, git):
     return held, bad
 
 
+def is_manual(rec):
+    """The record binds a manual capture (the maintainer-origin variant) rather than a CI artifact."""
+    rd = rec.get("rendering") if isinstance(rec, dict) else None
+    return isinstance(rd, dict) and "capture" in rd
+
+
+def manual_capture_problems(rec, ev):
+    """(held, invalid) for the manual-capture variant: capture.json, written by scripts/maintainer_capture.py,
+    must be the bound one and must bind this record's inputs; its steps must have succeeded; its rendering must be
+    the record's and complete. Missing: held. Contradicting or failed: invalid. Incomplete rendering: held."""
+    held, bad = [], []
+    sid, st, cap_ref = rec["statement"]["id"], rec["statement"], rec["rendering"]["capture"]
+    raw = ev("capture.json")
+    if raw is None:
+        return ["the manual capture (capture.json) is not captured"], []
+    if sha256(raw) != cap_ref["digest"]:
+        return [], ["the captured manual capture is not the bound one (digest)"]
+    try:
+        c = json.loads(raw)
+    except ValueError:
+        c = None
+    if not isinstance(c, dict) or c.get("schema") != CAPTURE_SCHEMA or c.get("kind") != "manual-capture":
+        return [], [f"the manual capture is not a {CAPTURE_SCHEMA} capture"]
+    if set(c) != CAPTURE_KEYS:
+        return [], ["the manual capture's fields are not exactly the capture schema's "
+                    f"(missing {sorted(CAPTURE_KEYS - set(c))}, extra {sorted(set(c) - CAPTURE_KEYS)[:5]})"]
+    tr = c.get("trusted") if isinstance(c.get("trusted"), dict) else {}
+    staged = c.get("staged") if isinstance(c.get("staged"), list) else None
+    wt = c.get("witness") if isinstance(c.get("witness"), dict) else {}
+    steps = c.get("steps") if isinstance(c.get("steps"), list) else []
+    rnd = c.get("rendering") if isinstance(c.get("rendering"), dict) else {}
+    at = instant(c.get("at"))
+    s0 = staged[0] if staged and isinstance(staged[0], dict) else {}
+    for ok, why in (
+            (c.get("id") == cap_ref["id"], "the capture id is not the record's"),
+            (isinstance(c.get("operator"), str) and text(c["operator"]) and len(c["operator"]) <= 200,
+             "the capture names no operator (at most 200 characters)"),
+            (at is not None and at <= instant(rec["reread"]["at"]), "the capture has no valid time before the final reread"),
+            (c.get("repository") == REPOSITORY, "the capture is for another repository"),
+            (type(c.get("pr")) is int and c.get("pr") == rec["pr"] and c.get("head") == rec["head"] and c.get("base") == rec["base"],
+             "the capture's pull request, head or base is not the record's"),
+            (tr.get("revision") == rec["base"], "the capture did not run on the base as its trusted revision"),
+            (tr.get("checkerTree") == rec["checker"]["scripts"], "the capture's checker is not the record's"),
+            (tr.get("toolchain") == rec["toolchain"] and tr.get("mathlib") == rec["mathlib"],
+             "the capture's toolchain or Mathlib is not the record's"),
+            (isinstance(c.get("interpreter"), str) and re.fullmatch(r"3\.\d{1,3}\.\d{1,3}\S{0,20}", c["interpreter"]),
+             "the capture does not name the Python that ran the verifier"),
+            (staged is not None and len(staged) == 1 and set(s0) == {"path", "mode", "blob", "sha256"}
+             and s0.get("path") == st["path"] and s0.get("mode") == "100644" and s0.get("blob") == st["blob"]
+             and isinstance(s0.get("sha256"), str) and SHA256.fullmatch(s0["sha256"]),
+             "the capture must stage exactly the statement file, a regular file (mode 100644), with the record's blob"),
+            (wt.keys() == {"blob", "sha256"} and wt.get("blob") == rec["witness"]["blob"]
+             and wt.get("sha256") == rec["witness"]["sha256"], "the capture's witness is not the record's"),
+            (c.get("witnessResultSha256") == rec["witness"]["resultSha256"],
+             "the capture's witness result is not the record's"),
+            (c.get("ci") is None, "a manual capture names no CI run; CI metadata stays in the record's checker")):
+        if not ok:
+            bad.append(why)
+    # The retained inputs: the staged bytes are the bytes the digests name, and the record's.
+    for name, want_blob, want_sha in ((f"staged/{sid}.lean", st["blob"], s0.get("sha256")),
+                                      (f"staged/{sid}.witness.lean", rec["witness"]["blob"], wt.get("sha256"))):
+        b = ev(name)
+        if b is None:
+            held.append(f"the capture's retained input {name} is not captured")
+        elif len(b) > CAPTURE_MAX_BYTES or blob_id(b) != want_blob or sha256(b) != want_sha:
+            bad.append(f"the capture's retained input {name} is not the staged bytes (size, blob or SHA-256)")
+        else:
+            try:
+                b.decode("utf-8")
+            except UnicodeDecodeError:
+                bad.append(f"the capture's retained input {name} is not UTF-8")
+    # The steps: exactly the two verifier operations, as fixed command lines, each a success with retained output.
+    names = [x.get("step") for x in steps if isinstance(x, dict)]
+    if len(steps) != 2 or names != ["statement", "witness"]:
+        bad.append("the capture must record exactly the statement and witness steps, in that order")
+        steps = []
+    for x in steps:
+        n = x["step"]
+        if set(x) != STEP_KEYS:
+            bad.append(f"the capture's {n} step does not have exactly the step fields {sorted(STEP_KEYS)}")
+            continue
+        if x.get("argv") != capture_argv(n, sid):
+            bad.append(f"the capture's {n} step is not the trusted verifier's {n} operation on the staged inputs")
+        if type(x.get("exit")) is not int:
+            bad.append(f"the capture's {n} step has no integer exit status")
+        elif x["exit"] != 0:
+            bad.append("a capture step failed (a non-zero exit status): the statement or the witness was not accepted")
+        if not (isinstance(x.get("verdict"), str) and len(x["verdict"]) <= 1000 and x["verdict"].startswith("ACCEPTED")):
+            bad.append(f"the capture's {n} step does not record the verifier's ACCEPTED verdict")
+        for stream in ("stdout", "stderr"):
+            d = x.get(f"{stream}Sha256")
+            if not (isinstance(d, str) and SHA256.fullmatch(d)):
+                bad.append(f"the capture's {n} {stream} digest is not a SHA-256")
+                continue
+            raw_out = ev(f"steps/{n}.{stream}")
+            if raw_out is None:
+                held.append(f"the capture's retained {n} {stream} (steps/{n}.{stream}) is not captured")
+            elif sha256(raw_out) != d:
+                bad.append(f"the capture's retained {n} {stream} is not the recorded output (digest)")
+            elif stream == "stdout" and last_verdict(raw_out) != x.get("verdict"):
+                bad.append(f"the capture's {n} verdict is not the retained output's last verdict line")
+    if not (rnd.get("ident") == sid and isinstance(rnd.get("text"), str) and sha256(rnd["text"]) == rec["rendering"]["textSha256"]
+            and f"QPCP.Lemma.{sid}" in rnd["text"]):
+        bad.append("the captured rendering is not the record's (statement or text digest): it may be substituted")
+    elif not (rnd.get("complete") is True and rnd.get("characters") == len(rnd["text"]) and len(rnd["text"]) <= PREVIEW_LIMIT):
+        held.append("the captured rendering is over the supported limit or not confirmed complete, and admission is held")
+    return held, bad
+
+
 def review_time_registry_problems(rec, git):
     """Which registry decides the approval? The one on main when the review was made: load it from Git at the
     recorded commit, validate it, and check that its policy and its reviewer declarations permit this approval. Its existence as a blob, or a
@@ -615,8 +770,10 @@ def _assess(sid, rec, reg, actual, ev, git, now, disputed):
         return "invalid", [f"approval {verdict}: {why}"]
     pdecl = _covering(_one(reg["proposers"], rec["proposer"]["githubId"])["declarations"], "declared", "superseded",
                       ta, td)
-    if pdecl["maintainerOperated"]:
+    if pdecl["maintainerOperated"] and not is_manual(rec):
         return "held", [MAINTAINER_ORIGIN_HELD]
+    if is_manual(rec) and not pdecl["maintainerOperated"]:
+        return "invalid", [OUTSIDE_MANUAL]
     held, bad = evidence_problems(rec, ev, git)
     if bad:
         return "invalid", bad
@@ -662,7 +819,7 @@ def review_of(sid, rec, reg, *, actual, ev, git, now, disputed=False, record_com
                            rec["decided"])[1] == INTERNAL_NOTE
     return dict(out, reviewClass="agent-reviewed", reviewLabel=LABEL, reviewInternal=internal,
                 reviewClassification=rec["classification"], reviewSubstantive=rec["witness"]["substantive"]["status"],
-                reviewBasis=BASIS)
+                reviewBasis=BASIS_MANUAL if is_manual(rec) else BASIS)
 
 
 # ------------------------------------------------------------------ files

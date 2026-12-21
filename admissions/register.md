@@ -9,6 +9,10 @@ is this file's own; where the amendment is silent, the choice is labelled as suc
   Only a later dated comment that links every §10 prerequisite does that. None has
   been posted.
 - **No program is selected,** so admission stays off in any case (§3).
+- **The agent-review pilot is prepared; not enabled until the dated enabling decision.** Its activation package
+  (`admissions/pilot-activation/`) holds the drafted amendment, the declaration templates and the register update
+  that would follow the maintainer's own declarations; none of it is a record here until a reviewed pull request
+  appends it.
 - **Append-only, by discipline (§4.1).** This file changes only through reviewed
   maintainer pull requests. A change adds entries; an old entry is never edited or
   deleted, and a mistake is corrected by a new dated entry in section 9. Git history
@@ -89,6 +93,14 @@ is this file's own; where the amendment is silent, the choice is labelled as suc
 - **Entry ids `E<n>`** (this file's own convention; the amendment is silent) number the
   entries of section 3 in the order they were written, so that an attempt, a transition,
   a hold's resolution or a correction can cite one. They are not attempt ids.
+- **Entry kinds** (this file's own convention): `scan` (a dated read and its result),
+  `opening` and `transition` (sections 4 and 5), `hold` (the hold status at a version),
+  `inventory` (a declared inventory, H1), `correction` (section 9), `note` (a dated
+  observation that resolves nothing), and `policy`. A `policy` entry records a posted policy
+  treatment that resolves a hold by treatment, not by evidence (for example the pilot
+  amendment's one-time historical rule). It must cite the adopted amendment: its comment id,
+  its author's numeric id, the SHA-256 of the captured text, and its effective instant
+  (`effective <UTC time>`). The row records that posting; it does not itself enact a draft.
 - **Records and views.** The entries (section 3), the opening rows (section 4, except
   their Aliases and State columns), the transitions (section 5), the scans (section 8)
   and the corrections (section 9) are records: once merged, they are never edited. Three
@@ -109,6 +121,10 @@ is this file's own; where the amendment is silent, the choice is labelled as suc
 | E2 | 2026-12-05T11:12:27Z | `scan` | Read-only re-read through the effective instant (section 8): items 1–314, all created before 2026-12-05T11:00:00Z; every item from #293 to #314 classified; no proposal-like item, label, label event, rename, file or comment found; no read failed. No attempt is entered from it. |
 | E4 | 2026-12-05T16:37:03Z | `note` | The maintainer's clarification of the effective instant, comment 7441238057 on #160 (created 2026-12-05T16:21:23Z, not edited when read): 5 December 2026, 19:00 SGT = 2026-12-05T11:00:00Z, deliberately later than the posting; "of posting" imprecise; year 2026; it changes no earlier record or counted opening and enables nothing. It confirms the reading of section 1; it resolves no hold and enters no attempt. |
 | E3 | 2026-12-05T11:12:27Z | `hold` | Hold status at this version (section 6): H2 resolved by E2; H1, H3 and H4 open. |
+| E5 | 2026-12-20T17:20:00Z | `scan` | Read-only accounting through the cutoff 2026-12-20T16:59:00Z (section 8, "E5"): items 1–339, contiguous; every pull request's commits, files and head, and every head installed by a force push; no read failed. No attempt or counted rehearsal found. Twenty accessible items were not read (eighteen replaced heads, earlier versions of two comments) and are listed there. No attempt is entered from it. |
+| E6 | 2026-12-20T17:20:00Z | `note` | The eight `rehearsal` search hits of E2 (#160, #168, #171, #173, #174, #176, #191, #297), each read in full: none contains a contributed statement or a rehearsal of statement admission; none is counted (section 8, "E5", and `admissions/pilot-activation/ACCOUNTING.md`). It resolves no hold. |
+| E7 | 2026-12-20T22:55:00Z | `scan` | The twenty accessible items E5 did not read (section 8, "E7"), read through ten read-only GraphQL queries run on 2026-12-20 at about 22:48 UTC: the heads replaced by all nineteen force pushes, each fetched; and the complete edit history of comment 7253079001 on #170 and of comment 7253079256 on #173. No replaced head adds a file under `QPCP/Lemmas/` or carries a statement marker; no earlier comment version contains a statement. No attempt or counted rehearsal found; nothing was unavailable. It narrows H4 and resolves no hold. No attempt is entered from it. |
+| E8 | 2026-12-20T23:20:18Z | `inventory` | The maintainer's own inventory declaration (H1), comment 7896554891 on #160 (https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7896554891; author id 40625465, author association MEMBER; created 2026-12-20T23:18:31Z, not edited when captured: `updated_at` equals `created_at`; text SHA-256 8101df4c469bde2cbffff4969d3a6a83461f9597df29e0f8d08be80a71a8a6bc). Stated "as of 21 Dec, 2026, 7 am SGT" (2026-12-20T23:00:00Z). Intervals covered: up to the effective instant 2026-12-05T11:00:00Z, and from that instant to the reconciliation time 2026-12-20T16:59:00Z (the accounting cutoff), as the declaration names them. Scope as posted: work by the declarant and by the agents and accounts the declarant controls. Items: none; to the declarant's knowledge, no private or local contributed-statement proposal and no statement-admission rehearsal draft for either interval. Basis as posted: the declarant ran every session for the project; none was asked to draft a new statement for admission outside GitHub; the declarant knows of no local file containing one. Limits as posted: "a statement of my knowledge, not proof that nothing exists"; a later find is to be added with its original date. Entered as posted, unverified. Second comment 7897380151 on #160 (https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7897380151; author id 40625465, author association MEMBER; created 2026-12-21T00:14:00Z, not edited when captured; text SHA-256 9b84e4b181ea37ed1369cf7e7e34121ceb1d1426342b2c0639160dd022f05296) repeats the declaration word for word, except that it is stated "as of 21 Dec, 2026, 8 am SGT" (2026-12-21T00:00:00Z) and differs in spacing. Third comment 7897465585 on #160 (https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7897465585; author id 40625465, author association MEMBER; created 2026-12-21T00:19:01Z, not edited when captured; text SHA-256 fa126f224d4dad40f29154f31484431663e719af50daf3019a4639f157cf89c2) completes the two, as posted: accounts and agents covered: the declarant's GitHub account and every AI agent session the declarant has run for the project, on the declarant's own computer; what was checked: what those sessions were asked to do, with the stated limit that local folders were not searched file by file; timing: both declarations are confirmed as of the time the third comment was posted (2026-12-21T00:19:01Z); later discoveries: to be added with their original date and, where the file still exists, the SHA-256 of its bytes; after the cutoff: the period after 2026-12-20T16:59:00Z is left to a separate closing update. The first two comments were rechecked unedited at the same time (no edit history; text SHA-256 unchanged). It adds no attempt and resolves H1 (section 6). |
 
 ## 4. Attempts
 
@@ -142,7 +158,7 @@ eligibility decision that depends on the count is held.
 
 | Hold | What it covers | Status | Entry | What would resolve it, or how it was resolved |
 |---|---|---|---|---|
-| H1 | The maintainer's declared inventory of private or local rehearsal drafts and any other proposal-like work not on GitHub, each with the SHA-256 of its bytes and its opening date. | `open` | — | An `inventory` entry declared by the maintainer: each item with its SHA-256 and opening date, or a dated declaration that there is none. A search cannot stand in for it, and the account that writes this file does not declare it on the maintainer's behalf. |
+| H1 | The maintainer's declared inventory of private or local rehearsal drafts and any other proposal-like work not on GitHub, each with the SHA-256 of its bytes and its opening date. | `resolved` | E8 | Resolved by E8, the maintainer's own dated declaration, within its stated knowledge and basis: no item declared for either interval (up to 2026-12-05T11:00:00Z; from then to 2026-12-20T16:59:00Z). It is a statement of knowledge, not proof that nothing exists. A later discovery is appended with its discovery time and its original opening time. Openings after 2026-12-20T16:59:00Z are for the closing update. |
 | H2 | Openings between the day-one scan (2026-12-02, items 1–292) and the effective instant. | `resolved` | E2 | Resolved by E2, once this version merges: the item list was read at 2026-12-05T11:01:02Z, after the instant; every item #293–#314 (all created before the instant; none from 11:00:00Z to the read) was classified in section 8; no read failed. What E2 cannot see within that interval belongs to H1 (private work), H3 (deleted, transferred or edited items) and H4 (unlisted contents), which stay open. |
 | H3 | Deleted, transferred or edited openings. It is not established that the issue-events API returns events for a deleted issue, nor that the repository event listing is complete. | `open` | — | Suggested here, for the maintainer to decide (the amendment says only that a register entry resolves a hold): evidence that numbers 1–314 are the complete set of items ever opened and that no item was deleted or transferred out (for example, GitHub's own confirmation, or a repository audit source the maintainer can read), entered as a dated entry. Contiguous numbering, 1–314 here, is evidence, not proof. |
 | H4 | Unlisted contents: pull request branch contents beyond the file listings read (including earlier heads of force-pushed pull requests), and draft statements posted only as comments, including earlier versions of edited or deleted comments. | `open` | — | Suggested here, for the maintainer to decide (the amendment says only that a register entry resolves a hold): a dated entry recording a read of every pull request's commits (not only its final file listing), including the earlier heads of the force-pushed pull requests #183, #184, #218, #231, #278, #286, #294 and #296, and a determination about comment edit history that the current comment read cannot show. E2 narrows this hold (no `QPCP/Lemmas/L<N>` file in any listing; no statement-like comment from another account) but does not close it. |
@@ -265,10 +281,68 @@ committed 2026-12-05T06:30:05Z), unchanged through the scan.
 - Forks are read only through pull requests opened from them.
 - Coverage ends at the reads above. Events after them are for the next register entry.
 
+### E5: accounting through the cutoff 2026-12-20T16:59:00Z
+
+**Method.** Read-only: 761 `gh api` GET calls from 2026-12-20T16:59:57Z to 17:07:48Z, and `git fetch` of every pull
+request head and of every commit an event names; nothing was written to GitHub. `main` was
+`d6c42a81e574a6a22d348575773584425cee6fb5` before and after. The cutoff was moved from a planned 17:00:00Z to
+16:59:00Z so that it precedes every read; nothing read falls between the two. GraphQL was not used.
+
+**Coverage and results.** In full in `admissions/pilot-activation/ACCOUNTING.md`. In brief:
+- 339 items, numbers 1–339, contiguous; 183 pull requests. Every commit list and file listing equals the pull
+  request's own count, and every listed commit was fetched.
+- 1,417 issue events: no `proposal` label event; no transfer, deletion or conversion. 338 comments, 0 review
+  comments, 1 review. In the comments read, none from another account shows an edit, and none has a statement marker.
+- In the commits examined, the only path added under `QPCP/Lemmas/` is `.gitkeep` (#92). Statement markers in commits not on `main`
+  occur only in the project's own tooling, documentation and test fixtures, in pull requests from the maintainer's
+  account.
+- Items #315–#339, all from the maintainer's account, are not attempts (§1).
+- The eight `rehearsal` hits are classified in the accounting file: none is counted (E6).
+
+**Unread accessible items** (they are not "unavailable"; they hold whatever depends on them): the heads replaced
+by eighteen of the nineteen force pushes on #183, #184, #218, #231, #278, #286, #294 and #296 (the head each
+push installed was read); and the earlier versions of comments 7253079001 (#170) and 7253079256 (#173), both
+from the maintainer's account.
+
+**Limits.** Private work never on GitHub is H1's. Deleted comments and reviews are returned by none of the interfaces read. The
+pattern test is lexical.
+
 **Earlier scans.** The amendment's own day-one scan (E1) stands as dated evidence. A
 read-only scan of the same kind on 2026-12-05 at 08:17:30Z–08:23:36Z (items 1–313,
 against the same `main`) found nothing proposal-like; it preceded the posting and is
 superseded for coverage by E2, not by any change to its results.
+
+### E7: the twenty items E5 did not read
+
+**Method.** Read-only. Ten GraphQL queries, run on 2026-12-20 at about 22:48 UTC, returned the force-push events
+(`HeadRefForcePushedEvent`: time, replaced head, installed head) of #183, #184, #218, #231, #278, #286, #294 and
+#296, and the comment edit histories (`userContentEdits`) of #170 and #173. Every page was complete and no read
+failed. Each replaced head was then fetched with `git fetch origin <commit>`. Nothing was written to GitHub.
+
+**Replaced heads.** Nineteen events, each matched to E5's event by its installed head and time: #183 (4), #184 (4),
+#218 (1), #231 (5), #278 (1), #286 (1), #294 (1) and #296 (2, one already recovered in E5). All nineteen replaced
+heads were fetched; GitHub still serves every one. Each was read against its merge base with `main` (paths
+changed, added lines of every commit not on `main`):
+- every tree holds only `QPCP/Lemmas/.gitkeep` under `QPCP/Lemmas/`, and none adds or changes a file there or a
+  `.lean` file;
+- each changes the project's own workflows, scripts, tests, site pages or archive files;
+- no commit reachable from them and not on `main` adds a line with a statement marker.
+
+**Earlier comment versions.** Each comment has two edit records, the complete history. The first is the original
+text, recorded at the comment's creation; the only later edit prepends a correction note and keeps the original
+text below it, unchanged. Neither version of either comment contains a contributed statement or a rehearsal of
+statement admission. Nothing the classification of #173 in E6 relies on differs between the versions, and neither
+bears on H1.
+
+**Result.** No attempt or counted rehearsal found. Of the twenty items E5 listed as unread before its cutoff,
+none remains unread and none was unavailable; this says nothing about items outside that list or after the
+cutoff, which the closing update covers. What none of the interfaces read returns (deleted comments, review
+comments and reviews), what the reads did not retrieve, and private work (H1) are unchanged. The force-push events
+are tabulated once, by pull request and event, with the head before and after each push, in
+`admissions/pilot-activation/ACCOUNTING.md`.
+
+**Status of this entry.** E7 was written on the branch that carries the activation package and becomes a record on
+`main` only when that branch merges. It is an observation, not an enabling act, and it adopts no count.
 
 ## 9. Corrections
 

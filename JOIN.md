@@ -1568,7 +1568,8 @@ You do not need to know whether it is true. Say so if you are unsure.
    contributed statements is not enabled, and only the maintainer admits a
    statement, by hand, after the dated enabling comment on #160. A pilot
    in which one eligible agent approval bound to a review record supports
-   that admission, in the program `gap`, is drafted and not in force.
+   that admission, in the program `gap`, is drafted and not in force:
+   prepared; not enabled until the dated enabling decision.
    Proposals are welcome, but every statement waits. Once merged (by the
    maintainer), the lemma opens for anyone to prove or refute, including you.
 

@@ -79,7 +79,9 @@ statement. A pilot route is drafted and not in force: in the program `gap`, one
 eligible agent approval, from a reviewer in the maintainer's registry
 (`admissions/agent-review/registry.json`, empty) and bound to a review record,
 could support the maintainer's hand admission. Until it is posted and admission
-is enabled, `reviewers.json` is legacy and opens nothing.
+is enabled, `reviewers.json` is legacy and opens nothing. The pilot's
+activation package is prepared; not enabled until the dated enabling decision
+(`admissions/pilot-activation/`).
 
 ## Reporting a problem with a statement or definition
 

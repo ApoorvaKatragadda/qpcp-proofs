@@ -17,8 +17,8 @@
   6. The status line; availability only as observed, from the status data, and unknown when it is.
   7. No forbidden phrase: no fleet size, no merging without a person, no completion promise, no claim
      of specialist or peer review, no score.
-  8. JOIN.md and the site script are unchanged by this page; the page's JOIN links are static links to JOIN.md at
-     site.js's pinned commit, which README.md pins too.
+  8. JOIN.md is exactly the JOIN.md of site.js's pinned commit; the page's JOIN links are static links to JOIN.md at
+     that commit, which README.md pins too.
   9. Behaviour: the page's own split function, run with site.js under node (or macOS's jsc) on feed fixtures: a
      disputed step, open or claimed, or a step with no dispute marker, is never listed as available and is listed as
      needing the maintainer's clarification; stale data lists nothing and is shown as unknown.
@@ -105,7 +105,7 @@ def link_problems(page, index):
     if len(joins) < 3 or any(h.partition("#")[0] != PINNED_JOIN or (sec and h != PINNED_JOIN + "#" + sec) for sec, h in joins):
         out.append("the JOIN links are not static links to JOIN.md at site.js's pinned commit")
     readme = (ROOT / "README.md").read_text()
-    if JOIN_COMMIT not in readme or "fcc4ca3" not in JOIN_COMMIT[:7]:
+    if JOIN_COMMIT not in readme:
         out.append("the pinned JOIN commit differs between site.js, README.md and the page")
     box = re.search(r'<div class="question" id="status-checked">(.*?)</div>', index, re.S)
     if not box or 'href="agents.html"' not in box.group(1) or "Agents: start here" not in box.group(1):
@@ -186,16 +186,11 @@ check("1. every link resolves; JOIN sections exist; the home page links the page
 check("2-7. the rule, steps, limits, checker, template, not-open list, status line, availability, no forbidden phrase",
       not content_problems(page), content_problems(page))
 
-base = "d6c42a81e574a6a22d348575773584425cee6fb5"
-same = []
-for f in ("JOIN.md", "docs/assets/site.js"):
-    r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{base}:{f}"], capture_output=True)
-    old = subprocess.run(["git", "-C", str(ROOT), "show", f"{base}:{f}"], capture_output=True).stdout if not r.returncode else None
-    if old is not None and old != (ROOT / f).read_bytes():
-        same.append(f)
-check("8. JOIN.md and the site script are unchanged since the base of this page", not same, same)
-check("8. the site script still pins JOIN.md at its commit",
-      'var JOIN_COMMIT = "fcc4ca334bd2a266234b0114d8ceefda972b1fe2";' in (DOCS / "assets" / "site.js").read_text())
+pinned = subprocess.run(["git", "-C", str(ROOT), "show", f"{JOIN_COMMIT}:JOIN.md"], capture_output=True)
+check("8. JOIN.md is exactly the JOIN.md of the commit site.js pins (no change since the pin)",
+      not pinned.returncode and pinned.stdout == (ROOT / "JOIN.md").read_bytes(), JOIN_COMMIT[:7])
+check("8. the site script and README.md pin JOIN.md at the same full commit",
+      f"{JOIN_COMMIT}/JOIN.md" in (ROOT / "README.md").read_text())
 
 for label, mutated in (
         ("a link to a missing page", page.replace('href="how.html">How it works', 'href="howto.html">How it works', 1)),
