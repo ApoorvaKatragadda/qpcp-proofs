@@ -960,7 +960,10 @@ SCRATCH = ROOT / ".lake"
 if str(SCRATCH.resolve()).startswith(("/tmp/", "/private/tmp/")):  # a checkout under /tmp: work outside it
     SCRATCH = Path.home() / ".cache" / "qpcp-tests"
 SCRATCH.mkdir(parents=True, exist_ok=True)
-with tempfile.TemporaryDirectory() as td, tempfile.TemporaryDirectory(dir=str(SCRATCH), prefix="test-capture-") as wd:
+# The trusted checkout is made outside /tmp too, so that each refusal checked below is reached on its own
+# (on Linux the default temporary folder is /tmp, whose rule would otherwise be reported first).
+with tempfile.TemporaryDirectory(dir=str(SCRATCH), prefix="test-trusted-") as td, \
+        tempfile.TemporaryDirectory(dir=str(SCRATCH), prefix="test-capture-") as wd:
     g = Path(td) / "trusted"
     g.mkdir()
     git = lambda *a: subprocess.run(["git", "-C", str(g), "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
