@@ -209,7 +209,7 @@ UNCHANGED = {
     "admissions/S118.md": "44ae2390dbf91afa03297c8cc0c8b2b388f80ee8da7e446f3906173269811236",
     "admissions/S119.md": "0777c03639669248b7d35c2dcf48d1f5f21b11074fb7a3924bd444549c46aa85",
     "admissions/S120.md": "90172d61feb5e112075ca163a5b3e8f3453f5a254c31ec0e48cf733835708ea3",
-    "admissions/register.md": "3fa5675addbd588bd3e80d181a9714569f5df421dcd3f37cca00cd30ef39f17e",
+    "admissions/register.md": "e15a5193e42f2ef7d03eff7ae9b1abc8934dc2b0a183185b5e7a42be33733ad9",
     "docs/volumes/quantum_pcp_continuation_IX_codex_agents.pdf": "8c852a45bfae82ae75b770c4b1ecd507a62aecfa95a95a61de4fcb3983da4021",
     "docs/volumes/quantum_pcp_continuation_VIII_openai_agents.pdf": "fbae2dcce6a0600b845e02cd4fce8d9fa8bc356621265ba50f65a031ed28c35b",
     "docs/volumes/quantum_pcp_continuation_XII.pdf": "d965da71ade741700ac84ebec97ae6fba9647ccf784c218e59659dbf9c2c61cb",

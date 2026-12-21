@@ -1,7 +1,7 @@
 # Capturing the evidence for an agent-reviewed statement (pilot, not in force)
 
 **Status.** Prepared; not enabled until the dated enabling decision. The agent-reviewed statement pilot is drafted and not in force:
-- the registry `admissions/agent-review/registry.json` is empty;
+- the registry `admissions/agent-review/registry.json` lists declared accounts only;
 - its `policy` is null;
 - admission of contributed statements is off.
 

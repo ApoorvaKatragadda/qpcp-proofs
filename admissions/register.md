@@ -140,8 +140,8 @@ proposed (blob or SHA-256); program named; current state (a view, section 2).
 None found by this scan (entry E2).
 
 This is not a declaration that there were none (§4.9: "The register does not declare
-zero attempts. A search that found nothing establishes nothing beyond itself."). Holds
-H1, H3 and H4 (section 6) stay open.
+zero attempts. A search that found nothing establishes nothing beyond itself."). H1 is
+resolved by E8, within its stated knowledge and basis; H3 and H4 (section 6) stay open.
 
 ## 5. State transitions
 

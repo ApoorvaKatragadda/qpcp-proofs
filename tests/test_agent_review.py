@@ -7,7 +7,7 @@ Table-driven, standard library only, no network. Fixture accounts, operators, co
 invented (ids 9000001...); none is a real account. A fake Git and captured-evidence files make one coherent
 fixture world in which the good record is `valid`; every case changes one thing.
 
-  1. Main: the registry is valid, EMPTY, says declarations are unverified, and has no effective policy (so no
+  1. Main: the registry is valid, lists declared accounts only, says declarations are unverified, and has no effective policy (so no
      record could be valid); no review record or evidence exists; `validate` on main reports `missing`.
   2. Registry (chronology, robustness): one entry per account, whatever the order; explicit non-overlapping periods, in any
      order; a malformed or impossible instant is a validation error, never an exception.
@@ -216,8 +216,13 @@ GOOD, EV, ACT = world()
 # 1. main ---------------------------------------------------------------------------------------
 main_reg = json.loads((ROOT / ar.REGISTRY).read_text())
 check("1. the registry on main is valid", not ar.registry_problems(main_reg), ar.registry_problems(main_reg))
-check("1. it is shipped empty, with no effective policy",
-      main_reg["reviewers"] == [] and main_reg["proposers"] == [] and main_reg["sharedControl"] == [] and main_reg["policy"] is None)
+check("1. it has no effective policy and no shared control, and every listed account is distinct",
+      main_reg["policy"] is None and main_reg["sharedControl"] == []
+      and len({e["githubId"] for e in main_reg["reviewers"] + main_reg["proposers"]})
+      == len(main_reg["reviewers"]) + len(main_reg["proposers"]))
+check("1. a listed reviewer is not maintainer-operated, and a listed proposer's declaration is open",
+      all(not p_["maintainerOperated"] for r_ in main_reg["reviewers"] for p_ in r_["periods"])
+      and all(e["declarations"][-1]["superseded"] is None for e in main_reg["proposers"]))
 check("1. it labels declarations unverified", "unverified" in main_reg["note"])
 check("1. no review record, evidence or history exists on main",
       sorted(p.name for p in (ROOT / ar.RECORD_DIR).iterdir()) == ["registry.json"])
@@ -678,7 +683,7 @@ main_bytes = (ROOT / ar.REGISTRY).read_bytes()
 EMPTY_COMMIT = "f3" * 20
 r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(main_bytes)), ("registryCommit",), EMPTY_COMMIT)
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: main_bytes}))
-check("10. review-time registry probe: a review-time registry with no policy and no reviewers cannot authorize the approval, "
+check("10. review-time registry probe: a review-time registry with no policy cannot authorize the approval, "
       "whatever the current registry says", st == "invalid" and "no effective policy" in " ".join(pb), (st, pb))
 no_rev = dict(REG, reviewers=[x for x in REG["reviewers"] if x["githubId"] != 9000001])
 nb = json.dumps(no_rev).encode()
@@ -1232,8 +1237,8 @@ for f in ("admissions/register.md", "JOIN.md", "CONTRIBUTING.md", "MAINTAINERS.m
 pkg = " ".join((ROOT / "admissions" / "pilot-activation" / n).read_text() for n in ("DECLARATIONS.md", "REGISTER-UPDATE.md"))
 check("11. the declaration and register-update templates leave the declarants' fields blank (no declaration is invented)",
       pkg.count("«BLANK") >= 30 and "declarant's own dated post required" in pkg)
-check("11. the registry is still empty with no policy: the activation package enables nothing",
-      main_reg["reviewers"] == [] and main_reg["proposers"] == [] and main_reg["policy"] is None)
+check("11. the registry has no policy: listing declared accounts enables nothing",
+      main_reg["policy"] is None)
 m_manual = re.search(r'var REVIEW_BASIS_MANUAL = REVIEW_BASIS \+ "([^"]*)";', site_js)
 check("11. the site's manual-capture basis is the feed's, and the class line uses it",
       m_manual is not None and ar.BASIS + m_manual.group(1) == ar.BASIS_MANUAL
