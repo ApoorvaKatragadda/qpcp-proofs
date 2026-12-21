@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""The draft archive batch: Volumes XVII–XLIX and a companion note, on docs/volumes-batch.html.
+"""The draft archive batch: Volumes XVII–XLIX and a companion note, as rows of the single table of Volumes I–XLIX on
+docs/volumes.html (the former batch page, docs/volumes-batch.html, is now a pointer that keeps every old address
+working); and Continuation 50, the consolidated report after Continuation 49, above that table.
 
 The first decision published 34 files bound by MANIFEST; Volume XLII was added later, as one file, by a second
 decision under the archive overlap policy amendment, bound by the supplemental record SUPPLEMENT. CURRENT is the
@@ -35,7 +37,32 @@ manifest docs/volumes/batch-xvii-xlix-manifest.json, the tracked PDFs and the pa
   9. Admission, counts and credit are unchanged: the files that decide them, the ledgers, the older decisions and
      the older volume PDFs are byte for byte what they were at main 075de68, and none of them names a batch file or
      hash.
- 10. The page and the manifest name no maintainer account, email address or local home path.
+ 10. The pages and the file records name no maintainer account (as recorded in maintainers.json), no email address
+     and no local home path; the project's public organization and repository may be linked.
+ 11. Continuation 50: the tracked file is the source bytes (SHA-256, size, 405 pages), bound by its own file record in
+     the supplement scheme (digest, pages, bytes) that names the first manifest's and the XLII record's SHA-256, its
+     decision and the policy, and the base commit; both earlier records are unchanged. Its block comes first, above the
+     table, with its exact label, the standing words (unreviewed, no specialist review, no Lean proof status, no
+     credit), its own sentence that the conjecture remains unresolved with the PDF page, the Part F wording
+     (presented as internally reviewed; outside scrutiny invited) and no endorsement or replacement wording; its
+     decision is recorded: a full UTC instant, the maintainer (no name), the exact-file decision, its provenance,
+     the screening baseline and what screening cannot establish; it shows the file's and the record's SHA-256.
+ 12. The single table: one table, after the Continuation 50 block and before the Volumes I–VII part; rows I to XLIX
+     in numeric order (the companion note after XL; XLIII's two files together); rows X and XIV each carry the
+     neutral note citing the report's PDF page 16, and every other row is kept.
+ 13. The former batch page is a pointer: it sends visitors to the single table, keeping the fragment, and every id
+     the old page had is still on it, each linking to the same place on volumes.html (the table under its new id);
+     every page linked from the pointer exists, and no tracked page links to an id the volumes page lacks.
+ 14. Totals: the table's inventory (43 PDFs), the inventory with Continuation 50 (44 PDFs) and the batch's own
+     inventory are each the sum of the bound pages and bytes.
+ 15. The home page's status block, directly under "The conjecture: open": the open-and-unresolved sentence with its
+     date; a machine-checked box whose step counts are written only by the page script from the live data (with a
+     plain fallback, and no number in the HTML); and a separate manuscript box, "Results reported in the research
+     series", whose label (internal agent review reported; not machine-checked or externally refereed) and archive
+     standing sit next to its three bullets, each with the report's pages, the first and third scoped to general
+     quantum verification and the third saying the missing step would not settle the conjecture by itself; it links
+     the consolidated report. The manuscript box never says proved, verified, novel, strongest or new, never
+     mentions Part F, and shows no score.
   Negative cases, on in-memory copies: a missing, changed, extra or swapped PDF; a dropped, reordered or altered
   row; a missing XLIII entry; Volume XLII's row dropped or its disclosure shortened to "near-proof"; the
   present-tense XLII sentence restored; the policy reworded or undated; the second decision's date a placeholder; the
@@ -55,7 +82,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "075de6892b911969cd57142eab7d67e60126da74"
-PAGE = ROOT / "docs" / "volumes-batch.html"
+PAGE = ROOT / "docs" / "volumes.html"
+POINTER = ROOT / "docs" / "volumes-batch.html"
+C50 = ("qpcp_continuation_50-consolidated.pdf", "Continuation 50", 405, 8760959,
+       "1bd267ba8d8a0302ed5dd49fc7c2fc89c1e827028b370d55bb4a5c16e8c74e65")
+C50_RECORD = ROOT / "docs" / "volumes" / "supplement-continuation-50.json"
+C50_BASE = "d6c42a81e574a6a22d348575773584425cee6fb5"
+C50_LABEL = ("Consolidated report after Continuation 49 (session 50), 19 December 2026: a 16-page assessment and nine proof "
+             "manuscripts")
+C50_OWN = "The report’s own words (PDF page 1): “The conjecture remains unresolved.”"
+C50_PART_F = "The report presents its Part F result as internally reviewed and invites outside scrutiny of it (PDF page 13)."
+C50_STANDING = ("It has not been reviewed by a specialist.", "It has no Lean proof status:",
+                "No credit is claimed or conferred:", "<b>Unreviewed manuscript.</b>")
+EXCLUDED_NOTE = ("says, on its PDF page 16: “Continuations 10 and 14 are excluded as evidence.” This note records that "
+                 "statement; it changes nothing about this row.")
+XLII_RECORD_DIGEST = "80fdcb954b9ffa3e5b807104322471c4884f5cafa40b6701f5223eeddc6b4e79"
 MANIFEST_FILE = ROOT / "docs" / "volumes" / "batch-xvii-xlix-manifest.json"
 # (file, label, pages, bytes, sha256), in page order.
 MANIFEST = (
@@ -287,8 +328,8 @@ def file_problems(contents, tracked):
     """contents: file name -> bytes (or None if missing); tracked: the tracked docs/volumes PDF names."""
     out = []
     want = {m[0] for m in CURRENT}
-    if tracked != OLD | want:
-        out.append(f"tracked PDFs differ: extra {sorted(tracked - OLD - want)}, missing {sorted((OLD | want) - tracked)}")
+    if tracked != OLD | want | {C50[0]}:
+        out.append(f"tracked PDFs differ: extra {sorted(tracked - OLD - want - {C50[0]})}, missing {sorted((OLD | want | {C50[0]}) - tracked)}")
     for name, _label, _pages, size, digest in CURRENT:
         b = contents.get(name)
         if b is None:
@@ -353,6 +394,15 @@ check("4. the supplemental record lists exactly SUPPLEMENT and names the first m
       and supplement["policy"] == "volumes-batch.html#archive-overlap-policy" and supplement["screened_at_main"] == BASE)
 
 
+def without_own_scores(page):
+    for anchor in ("volume-xv", "volume-xvi"):
+        start = page.find(f'<h2 id="{anchor}"')
+        if start >= 0:
+            end = page.find("<h2", start + 1)
+            page = page[:start] + page[end if end >= 0 else len(page):]
+    return page
+
+
 def page_problems(page, manifest_digest, supplement_digest=None):
     out = []
     rows = re.findall(r'<tr id="batch-([^"]+)" data-file="([^"]+)">(.*?)</tr>', page, re.S)
@@ -396,7 +446,7 @@ def page_problems(page, manifest_digest, supplement_digest=None):
                    "not a specialist review or a Lean verification", "075de68"):
         if needle not in norm(sec):
             out.append(f"second decision lacks: {needle[:60]}")
-    i_standing, i_table = page.find('<section id="batch-standing"'), page.find('<table id="batch-table"')
+    i_standing, i_table = page.find('<section id="batch-standing"'), page.find('<table id="volumes-table"')
     standing = page[i_standing:page.find("</section>", i_standing)] if i_standing >= 0 else ""
     if not (0 <= i_standing < i_table) or page.count('<section id="batch-standing"') != 1:
         out.append("the standing explanation is not one block before the table")
@@ -415,8 +465,9 @@ def page_problems(page, manifest_digest, supplement_digest=None):
     if NOTE_TEXT not in norm(nrow) or 'href="#xli-edit"' not in nrow or "<td>Companion note</td>" not in nrow \
             or "Not a numbered volume." not in norm(nrow):
         out.append("the companion note's row lacks its provenance wording, cross-reference or note label")
-    text, attrs = shown(page)
-    for form, t in (("source", flat), ("displayed", text), ("attributes", attrs)):
+    scoped = without_own_scores(page)  # Volumes XV and XVI quote their own scores in their own sections only
+    text, attrs = shown(scoped)
+    for form, t in (("source", norm(scoped)), ("displayed", text), ("attributes", attrs)):
         if SCORE.search(t):
             out.append(f"a score on the page ({form}): {SCORE.search(t).group(0)}")
     dec = page[page.find('<h2 id="batch-decision">'):page.find('<h2 id="archive-overlap-policy">')]
@@ -455,14 +506,281 @@ changed = {f: sha((ROOT / f).read_bytes())[:16] for f in UNCHANGED
 check(f"9. the {len(UNCHANGED)} files that decide admission, counts and credit, the ledgers, the older decisions and "
       "the older volume PDFs are unchanged since main 075de68", not changed, changed)
 
-owner = re.search(r'owner:\s*"([^"]+)"', (ROOT / "docs" / "assets" / "site.js").read_text()).group(1)
-stem = re.match(r"[A-Za-z]+", owner).group(0)
-for name, t in (("volumes-batch.html", page), ("batch-xvii-xlix-manifest.json", manifest_bytes.decode()),
-                ("batch-xvii-xlix-supplement-xlii.json", supplement_bytes.decode())):
+# The private identifiers: the maintainer accounts recorded in maintainers.json (read here, never written into this
+# file), any email address and any local home path. The project's public organization and repository are not private:
+# a page may link them (the agents page's pinned JOIN link does).
+PRIVATE_LOGINS = [m["login_at_review"].lower() for m in json.loads((ROOT / "maintainers.json").read_text())
+                  if m.get("login_at_review")]
+
+
+def private_hits(t):
     vis = re.sub(r"<[^>]+>", " ", t)
-    check(f"10. {name}: no maintainer account or name, no email address, no local home path",
-          owner.lower() not in t.lower() and stem.lower() not in t.lower() and not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", vis)
-          and not any(x in t for x in ("/Users/", "/home/", "/private/")))
+    low = t.lower()
+    return ([f"maintainer account no. {i + 1}" for i, x in enumerate(PRIVATE_LOGINS) if x in low]
+            + (["an email address"] if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", vis) else [])
+            + [f"a local path {x}" for x in ("/Users/", "/home/", "/private/") if x in t])
+
+
+for name, t in (("volumes.html", page), ("volumes-batch.html", POINTER.read_text()), ("agents.html", (ROOT / "docs" / "agents.html").read_text()),
+                ("batch-xvii-xlix-manifest.json", manifest_bytes.decode()),
+                ("batch-xvii-xlix-supplement-xlii.json", supplement_bytes.decode()),
+                (C50_RECORD.name, C50_RECORD.read_text())):
+    check(f"10. {name}: no maintainer account, no email address, no local home path", not private_hits(t), private_hits(t))
+check("10. the private identifiers are read from maintainers.json (at least one account)", len(PRIVATE_LOGINS) >= 1)
+_agents = (ROOT / "docs" / "agents.html").read_text()
+for label, mutated in (("a maintainer account", _agents.replace("</main>", f"<p>{PRIVATE_LOGINS[0] if PRIVATE_LOGINS else 'x'}</p></main>", 1)),
+                       ("an email address", _agents.replace("</main>", "<p>someone@example.org</p></main>", 1)),
+                       ("a local home path", _agents.replace("</main>", "<p>/Users/someone/x</p></main>", 1))):
+    check(f"negative: agents.html with {label} fails the privacy check", bool(private_hits(mutated)))
+check("10. the public organization link is allowed", not private_hits('<a href="https://github.com/qpcpconjecture/qpcp-proofs">'))
+
+# ------------------------------------------------------------------ Continuation 50, the single table, the pointer
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"]
+TABLE_ORDER = ROMAN + [label.split(" (")[0].replace("Volume ", "") if not label.startswith("Companion") else "Companion note"
+                       for _f, label, *_ in CURRENT]
+
+
+def c50_problems(page, record_bytes):
+    out = []
+    c50_bytes = (ROOT / "docs" / "volumes" / C50[0]).read_bytes()
+    if sha(c50_bytes) != C50[4] or len(c50_bytes) != C50[3] or c50_bytes[:5] != b"%PDF-":
+        out.append("Continuation 50: the tracked bytes are not the source bytes")
+    counts = [int(x) for x in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", c50_bytes)]
+    if not counts or max(counts) != C50[2]:
+        out.append(f"Continuation 50: page tree count {counts and max(counts)} is not {C50[2]}")
+    try:
+        rec = json.loads(record_bytes)
+    except ValueError:
+        return out + ["Continuation 50: the file record is not JSON"]
+    if [(f["file"], f["label"], f["pages"], f["bytes"], f["sha256"]) for f in rec.get("files", [])] != [C50] \
+            or rec.get("supplements") != MANIFEST_FILE.name or rec.get("supplements_sha256") != FIRST_DIGEST \
+            or rec.get("follows") != SUPPLEMENT_FILE.name or rec.get("follows_sha256") != XLII_RECORD_DIGEST \
+            or rec.get("decision") != "volumes.html#continuation-50-decision" \
+            or rec.get("policy") != "volumes.html#archive-overlap-policy" or rec.get("screened_at_main") != C50_BASE:
+        out.append("Continuation 50: the file record does not bind the file, the earlier records, the decision and the base")
+    h2 = '<h2 id="continuation-50">'
+    i_c50, i_table, i_h1 = page.find(h2), page.find('<table id="volumes-table"'), page.find("<h1>")
+    if page.count(h2) != 1 or not (0 <= i_h1 < i_c50 < i_table):
+        out.append("Continuation 50: its block is not once, after the heading and above the table")
+    block = page[i_c50:page.find("<h2", i_c50 + 1)] if i_c50 >= 0 else ""
+    flat = norm(block)
+    if f"{h2}{C50_LABEL}</h2>" not in block.replace("\n", " ") and f"{h2}{C50_LABEL}</h2>" not in norm(block):
+        out.append("Continuation 50: the label is not exactly the agreed label")
+    for needle in (*C50_STANDING, C50_OWN, C50_PART_F, f'<a href="volumes/{C50[0]}">',
+                   f'<span class="mono" id="continuation-50-sha256">{C50[4]}</span>', "not a replacement for them"):
+        if norm(needle) not in flat:
+            out.append(f"Continuation 50 block lacks: {needle[:60]}")
+    for bad in (r"\breplaces?\b", r"supersede[sd]?\b", r"\bendorse[sd]?\b", r"Part F (?:proves|establishes|shows)",
+                r"\bQMA-complete", r"\bis (?:a )?(?:correct|valid|complete)\b"):
+        if re.search(bad, re.sub(r"not a replacement for them", "", flat), re.I):
+            out.append(f"Continuation 50 block makes a claim: {bad}")
+    if not norm(block).count("informal self-assessed rating, which is not reproduced"):
+        out.append("Continuation 50 block does not say its score is not reproduced")
+    dec = page[page.find('<h2 id="continuation-50-decision">'):]
+    date = re.search(r'<span id="continuation-50-decision-date">([^<]*)</span>', dec)
+    if not date or not INSTANT_SHAPE.fullmatch(date.group(1)) or not date.group(1).endswith("UTC (+00:00)"):
+        out.append(f"Continuation 50: the decision date is not a full UTC instant: {date and date.group(1)}")
+    dflat = norm(re.sub(r"<[^>]+>", " ", dec))
+    for needle in ("Decision-maker: the maintainer, for this one file.",
+                   "Decision: to publish this exact file on this site as an archival manuscript that has not been reviewed.",
+                   "produced by agents that the maintainer operates; the file credits it to Agents of Codex",
+                   "To the maintainer’s knowledge it contains no third-party material.",
+                   "What the screening cannot establish:", "Scope: archival publication only."):
+        if norm(needle) not in dflat:
+            out.append(f"Continuation 50: the decision lacks: {needle[:50]}")
+    if f'<span class="mono" id="continuation-50-record-sha256">{sha(record_bytes)}</span>' not in dec \
+            or f'<span class="mono" id="continuation-50-decision-sha256">{C50[4]}</span>' not in dec:
+        out.append("Continuation 50: the decision does not show the file's and the record's SHA-256")
+    return out
+
+
+def table_problems(page):
+    out = []
+    if page.count("<table") != 1:
+        out.append(f"{page.count('<table')} tables, not one")
+    i_table, i_vii = page.find('<table id="volumes-table"'), page.find('<h2 id="volumes-i-vii">')
+    if not (0 <= i_table < i_vii < page.find('<h2 id="volume-viii">')):
+        out.append("the table is not before the Volumes I–VII part and the older sections")
+    body = page[i_table:page.find("</table>", i_table)]
+    rows = re.findall(r'<tr id="([^"]+)"[^>]*>\s*<td>([^<]+)</td>', body)
+    if [r[1] for r in rows] != TABLE_ORDER:
+        out.append(f"the rows are not I to XLIX in numeric order: {[r[1] for r in rows]}")
+    for n in (10, 14):
+        row = re.search(rf'<tr id="vol-{n}">.*?</tr>', body, re.S)
+        if not row or EXCLUDED_NOTE not in norm(row.group(0)) or "Not published on this site." not in row.group(0):
+            out.append(f"row {ROMAN[n - 1]} lacks the not-published cell or the note citing the report's page")
+    for n in range(2, 8):
+        if not re.search(rf'<tr id="vol-{n}">\s*<td>{ROMAN[n - 1]}</td>\s*<td colspan="7">In the one file for Volumes I–VII: see <a href="#vol-1">row I</a>.</td>', body):
+            out.append(f"row {ROMAN[n - 1]} does not point to the one file for Volumes I–VII")
+    for f in OLD:
+        b = (ROOT / "docs" / "volumes" / f).read_bytes()
+        row = re.search(rf'<tr id="vol-\d+" data-file="{re.escape(f)}">(.*?)</tr>', body, re.S)
+        if not row or f'<span data-bytes>{len(b):,}</span>' not in row.group(1) \
+                or f'<span class="mono small" data-sha256>{sha(b)}</span>' not in row.group(1):
+            out.append(f"{f}: no row, or its size or SHA-256 differs from the file")
+    if "<td>Quantum PCP continuation — Volume XV, working draft</td>" not in body:
+        out.append("Volume XV's row lost its working-draft marker")
+    return out
+
+
+def pointer_problems(pointer, page, old_ids):
+    out = []
+    script = re.search(r"<script>\s*\(function.*?</script>", pointer, re.S)
+    if not script or 'location.replace("volumes.html#"' not in script.group(0) or "location.hash" not in script.group(0) \
+            or '"batch-table": "volumes-table"' not in script.group(0):
+        out.append("the pointer does not redirect to volumes.html keeping the fragment")
+    if 'href="volumes.html#volumes-list"' not in pointer:
+        out.append("the pointer does not link the single table")
+    for i in old_ids:
+        target = "volumes-table" if i == "batch-table" else i
+        if f'<li id="{i}"><a href="volumes.html#{target}">' not in pointer or f'id="{target}"' not in page:
+            out.append(f"old address #{i} no longer resolves")
+    return out
+
+
+old_page = git("show", f"{C50_BASE}:docs/volumes-batch.html")
+OLD_IDS = sorted(set(re.findall(r'id="([^"]+)"', old_page)) - {"site-header", "site-footer"})
+record_bytes = C50_RECORD.read_bytes()
+pointer = POINTER.read_text()
+check("11. Continuation 50: bytes, record, block above the table, label, standing words, own sentence, Part F, decision",
+      not c50_problems(page, record_bytes), c50_problems(page, record_bytes))
+check("11. the first manifest and the XLII record are unchanged by the addition",
+      sha(manifest_bytes) == FIRST_DIGEST and sha(supplement_bytes) == XLII_RECORD_DIGEST)
+check("12. one table, rows I to XLIX in numeric order, X and XIV with their notes, every older file's row bound",
+      not table_problems(page), table_problems(page))
+check(f"13. the former batch page points to the single table and keeps all {len(OLD_IDS)} of its old addresses",
+      len(OLD_IDS) >= 50 and not pointer_problems(pointer, page, OLD_IDS), pointer_problems(pointer, page, OLD_IDS))
+broken = []
+for f in sorted((ROOT / "docs").glob("*.html")):
+    for target, frag in re.findall(r'href="(volumes(?:-batch)?\.html)#([^"]+)"', f.read_text()):
+        if f'id="{frag}"' not in (ROOT / "docs" / target).read_text():
+            broken.append(f"{f.name} -> {target}#{frag}")
+for rec in (SUPPLEMENT_FILE, C50_RECORD):
+    for key in ("decision", "policy"):
+        target, frag = json.loads(rec.read_text())[key].split("#")
+        if f'id="{frag}"' not in (ROOT / "docs" / target).read_text():
+            broken.append(f"{rec.name} {key} -> {target}#{frag}")
+check("13. no link into the volumes pages, from any page or file record, points to a missing id", not broken, broken)
+old_pages = sum(int(x) for x in re.findall(r'<tr id="vol-\d+" data-file="[^"]+">.*?data-pages>(\d+)<', page, re.S))
+old_bytes = sum((ROOT / "docs" / "volumes" / f).stat().st_size for f in OLD)
+t_pages, t_bytes = old_pages + 5235, old_bytes + 42186043
+want_table = f"{len(OLD) + 35} PDFs, {t_pages:,} pages, {t_bytes:,} bytes"
+want_all = f"{len(OLD) + 36} PDFs, {t_pages + C50[2]:,} pages, {t_bytes + C50[3]:,} bytes"
+check("14. the table's inventory, the inventory with Continuation 50 and the batch's own inventory are the sums",
+      f'<span id="table-inventory">{want_table}</span>' in page and f'<span id="all-inventory">{want_all}</span>' in page
+      and f'<span id="batch-inventory">{INVENTORY}</span>' in page and old_pages == 1439,
+      (want_table, want_all, old_pages))
+for label, mutated in (
+        ("the label reworded", page.replace(C50_LABEL, C50_LABEL.replace("nine proof", "ten proof"), 1)),
+        ("replacement wording", page.replace("not a replacement for them", "a replacement for them", 1)),
+        ("the Part F wording endorsed", page.replace('<li id="continuation-50-excluded">',
+                                                      '<li>Part F proves QMA-completeness.</li><li id="continuation-50-excluded">', 1)),
+        ("the Part F wording dropped", page.replace("invites outside scrutiny of it", "is complete", 1)),
+        ("the own sentence dropped", page.replace(C50_OWN, "", 1)),
+        ("a standing word dropped", page.replace(C50_STANDING[1], "", 1)),
+        ("the block moved below the table", page.replace('<h2 id="continuation-50">', '<h2 id="c50-moved">', 1)),
+        ("a placeholder decision date", re.sub(r'(<span id="continuation-50-decision-date">)[^<]*', r"\g<1>[date]", page, count=1)),
+        ("the decision left unrecorded", re.sub(r'(<span id="continuation-50-decision-date">)[^<]*', r"\g<1>" + UNDECIDED, page, count=1)),
+        ("a decision time not in UTC", re.sub(r'(<span id="continuation-50-decision-date">)[^<]*', r"\g<1>Dec 21, 2026, 7:05 AM SGT (+08:00)", page, count=1)),
+        ("the provenance dropped", page.replace("To the maintainer’s knowledge it contains no", "It contains no", 1)),
+        ("the screening limits dropped", page.replace("What the screening cannot establish:", "Also:", 1))):
+    check(f"negative: Continuation 50 {label} fails", mutated != page and bool(c50_problems(mutated, record_bytes)))
+check("negative: a rewritten Continuation 50 record fails", bool(c50_problems(page, record_bytes.replace(b"405", b"406", 1))))
+rows_all = re.findall(r'      <tr id="[^"]+"[^>]*>.*?</tr>\n', page, re.S)
+for label, mutated in (
+        ("two older rows swapped", page.replace(rows_all[7] + rows_all[8], rows_all[8] + rows_all[7], 1)),
+        ("row XIV's note dropped", page.replace(rows_all[13], rows_all[13].replace(EXCLUDED_NOTE.split(":")[0], "says", 1), 1)),
+        ("row X dropped", page.replace(rows_all[9], "", 1)),
+        ("a second table", page.replace("</main>", "<table></table></main>", 1)),
+        ("the working-draft marker dropped", page.replace("Volume XV, working draft</td>", "Volume XV</td>", 1))):
+    check(f"negative: {label} fails", mutated != page and bool(table_problems(mutated)))
+for label, mutated in (
+        ("an old address dropped", pointer.replace('<li id="xlii-decision">', '<li id="xlii-gone">', 1)),
+        ("the redirect dropped", re.sub(r"<script>\s*\(function.*?</script>", "", pointer, count=1, flags=re.S))):
+    check(f"negative: pointer with {label} fails", mutated != pointer and bool(pointer_problems(mutated, page, OLD_IDS)))
+check("negative: an id removed from the volumes page fails",
+      bool(pointer_problems(pointer, page.replace('id="xlii-decision"', 'id="xlii-gone"', 1), OLD_IDS)))
+
+# ------------------------------------------------------------------ the home page's status block
+
+INDEX = ROOT / "docs" / "index.html"
+STATUS_OPEN = "<b>The quantum PCP conjecture is open. This project has not resolved it.</b>"
+STATUS_LABEL = "<b>Manuscripts: internal agent review reported; not machine-checked or externally refereed</b>"
+STATUS_STANDING = ("They are part of this project’s research archive. What they report sits apart from the machine-checked "
+                   "record, and nothing on this site has checked it independently.")
+SCOPE = "For general quantum verification"
+STATUS_PAGES = ("(report page 1; page 4 cites Continuation 33, Theorem 5.1)", "(report pages 1 and 6)", "(report page 1)")
+FORBIDDEN_IN_MANUSCRIPTS = re.compile(r"\bprov(?:ed|en|es|ing)\b|\bverifi(?:ed|es)\b|\bverify|\bnovel\b|\bnew result|\bPart F\b|"
+                                      r"\bcomplete(?:ness)?\b|\b(?:resolves|settles|solves) the conjecture\b|\bstrongest\b|\bbest result", re.I)
+
+
+def status_problems(index):
+    out = []
+    verdict = '<p class="verdict sans">The conjecture: open</p>\n'
+    i_v, i_s = index.find(verdict), index.find('<section id="status-block"')
+    if index.count('<section id="status-block"') != 1 or i_v < 0 or i_s != i_v + len(verdict) + 2:
+        out.append("the status block is not once, directly under the statement that the conjecture is open")
+        return out
+    block = index[i_s:index.index("</section>", i_s)]
+    if STATUS_OPEN not in block or not re.search(r'<span id="status-date">\d{1,2} [A-Z][a-z]+ \d{4}</span>', block):
+        out.append("the open-and-unresolved sentence or its date is missing")
+    i_c, i_r = block.find('<div class="question" id="status-checked">'), block.find('<div class="note" id="status-research">')
+    if not (0 <= i_c < i_r) or block[i_c:i_r].count("</div>") != 1:
+        out.append("the machine-checked and manuscript parts are not two separate boxes in that order")
+    checked = block[i_c:i_r]
+    counts = re.search(r'<span id="status-counts"[^>]*>(.*?)</span>', checked, re.S)
+    if not counts or re.search(r"\d", counts.group(1)) or 'href="#map"' not in checked or 'id="map"' not in index:
+        out.append("the counts are written into the HTML, or the link to the open steps is missing")
+    script = index[index.index("<script>\n(function"):]
+    hook = re.search(r'getElementById\("status-counts"\)\.textContent =\s*d\.count\.proved \+ "[^"]*" \+ d\.count\.open', script)
+    fallback = re.search(r'function \(\) \{\s*document\.getElementById\("status-counts"\)\.textContent =\s*"[^"\d]+";', script)
+    if not hook or not fallback or "core.then" not in script[max(0, script.find("status-counts") - 200):script.find("status-counts")]:
+        out.append("the counts are not read from the live data with a plain fallback")
+    research = block[i_r:]
+    lbl, items = research.find(STATUS_LABEL), research.find('<ul class="small sans" id="status-research-items">')
+    heading = '<b id="status-research-heading">Results reported in the research series</b>'
+    if heading not in research or not (0 <= lbl < items) or research[lbl:items].count("</p>") != 1 \
+            or "<p" in research[lbl:items]:
+        out.append("the manuscript label is not next to the manuscript bullets")
+    bullets = re.findall(r"<li>(.*?)</li>", research[items:research.find("</ul>", items)], re.S)
+    if len(bullets) != 3 or any(pg not in norm(b) for pg, b in zip(STATUS_PAGES, bullets)):
+        out.append("the three bullets, each with the report's pages, are not there")
+    elif not norm(bullets[0]).startswith(SCOPE + ",") or "general quantum verification" not in norm(bullets[2]) \
+            or "would not settle the conjecture by itself" not in norm(bullets[2]):
+        out.append("the general-verification scope or the missing step's limit is not stated")
+    if STATUS_STANDING not in norm(re.sub(r"<[^>]+>", " ", research)) or "not results of this project" in research:
+        out.append("the archive standing sentence is missing or the old ownership sentence is back")
+    if 'href="volumes.html#continuation-50"' not in research or 'id="continuation-50"' not in PAGE.read_text():
+        out.append("the manuscript box does not link the consolidated report")
+    words = norm(re.sub(r"<[^>]+>", " ", research))
+    if FORBIDDEN_IN_MANUSCRIPTS.search(words) or SCORE.search(words):
+        hit = FORBIDDEN_IN_MANUSCRIPTS.search(words) or SCORE.search(words)
+        out.append(f"the manuscript box says: {hit.group(0)}")
+    return out
+
+
+index = INDEX.read_text()
+check("15. home page: the status block under the open statement, live counts, separate labelled manuscript box",
+      not status_problems(index), status_problems(index))
+for label, mutated in (
+        ("the block moved below the heading", index.replace('<section id="status-block"', '<section id="status-moved"', 1)),
+        ("a count written into the HTML", index.replace('aria-live="polite">Step counts come', 'aria-live="polite">112 steps proved. Step counts come', 1)),
+        ("the live-data hook removed", index.replace('d.count.proved + " steps proved and " + d.count.open', '"some steps"', 1)),
+        ("the fallback removed", re.sub(r'"Step counts could not be loaded[^"]*"', '""', index, count=1)),
+        ("the label dropped", index.replace(STATUS_LABEL, "<b>Research series.</b>", 1)),
+        ("the label moved away from the bullets", index.replace(STATUS_LABEL, "", 1).replace("</section>", f"<p>{STATUS_LABEL}</p></section>", 1)),
+        ("'proved' in the manuscript box", index.replace("is what the report calls the missing step", "is proved to be the missing step", 1)),
+        ("the scope dropped from the first bullet", index.replace(SCOPE + ", with checks", "With checks", 1)),
+        ("the missing step said to settle the conjecture", index.replace("would not settle the conjecture by\n          itself", "would settle the conjecture", 1)),
+        ("the old ownership sentence back", index.replace(STATUS_STANDING.split(". ")[0], "These are the series’ own reports, not results of this project", 1)),
+        ("the old heading back", index.replace("Results reported in the research series", "Strongest result reported in the research series", 1)),
+        ("'verified' in the manuscript box", index.replace("the series reports a gap", "the series verified a gap", 1)),
+        ("Part F mentioned", index.replace("(report pages 1 and 6).</li>", "(report pages 1 and 6). Part F is complete.</li>", 1)),
+        ("a score in the manuscript box", index.replace("(report pages 1 and 6).</li>", "(report pages 1 and 6). Rated " + "9" + "4" + "/" + "1" + "00" + ".</li>", 1)),
+        ("the two boxes merged", index.replace('    </div>\n    <div class="note" id="status-research">', '    <div class="note" id="status-research">', 1)),
+        ("a page reference dropped", index.replace(" (report pages 1 and 6)", "", 1))):
+    check(f"negative: home page with {label} fails", mutated != index and bool(status_problems(mutated)))
 
 # ------------------------------------------------------------------ negative cases
 
