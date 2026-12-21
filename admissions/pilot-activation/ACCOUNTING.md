@@ -1,6 +1,6 @@
 # Historical accounting through a fixed cutoff (agent-review pilot activation)
 
-**Status.** Prepared; not enabled until the dated enabling decision. This is a read-only accounting, made for the
+**Status.** Prepared; not enabled until the dated enabling decision (policy adopted; admission remains off pending the dated enabling decision). This is a read-only accounting, made for the
 activation package. It changes no setting, enables nothing and declares no attempt on anyone's behalf.
 
 ## Cutoff and reads
@@ -136,14 +136,14 @@ No item has statement bytes to identify, so no byte identity or opening time is 
 
 ## Result
 
-- **Zero found in the material examined; a conditional remainder of ten.** This is a provisional report under the
-  drafted historical rule (`AMENDMENT.md`, P11), not an operative allowance: an accounted total under this rule, not
-  a verified total.
+- **Zero found in the material examined; a remainder of ten.** This is an accounted total under the historical rule
+  of the adopted amendment (its P11; register E9), not a verified total.
 - No item on the unread list remains unread. The maintainer's own dated inventory declaration (register E8, which
-  resolves H1 within its stated knowledge and basis) declares no item for either interval. The figure is still
-  conditional on the residual-history treatment being adopted (P11, register E9) and on the closing update from the
-  cutoff to the enabling decision (E10).
-- Until those records exist, the register states no count and no remaining-slot figure is in force. A later
-  discovery keeps its original opening time and its charge.
+  resolves H1 within its stated knowledge and basis) declares no item for either interval. The residual-history
+  treatment is adopted (P11, register E9), and the closing update (register E10) covers the cutoff to
+  2026-12-21T12:53:50Z.
+- The register states the figure (section 7, entry E11): 0 accounted openings and 10 remaining slots through
+  2026-12-21T12:53:50Z. The interval after that is read again before enabling. A later discovery keeps its original
+  opening time and its charge.
 
 The raw responses are kept with the maintainer, outside the repository.

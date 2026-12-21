@@ -498,8 +498,8 @@ esac
     r3, body3 = run("[]", api_ok=False)
     check("5. reviewers.json unreadable: the same reply, and it still comments",
           r3.returncode == 0 and body3 == body, (r3.returncode, r3.stderr, body3))
-    check("5. it says every approval is advice and the pilot is not in force",
-          "Every approval is advice" in body and "drafted and not in force" in body, body)
+    check("5. it says every approval is advice and the pilot's policy is adopted with admission off",
+          "Every approval is advice" in body and "policy adopted; admission remains off pending the dated enabling decision" in body, body)
 
 
 # ----------------------------------------------- 6. the manual route, option (b) (#169)

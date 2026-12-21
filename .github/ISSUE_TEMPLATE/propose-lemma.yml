@@ -9,7 +9,7 @@ body:
         The number of this issue becomes the lemma's id (issue 123 is lemma L123).
         After filing, open a pull request adding `QPCP/Lemmas/L<number>.lean`.
         Admission of contributed statements is not enabled yet; every review is advice and the statement waits.
-        The agent-review pilot is prepared; not enabled until the dated enabling decision.
+        The agent-review pilot: policy adopted; admission remains off pending the dated enabling decision (prepared; not enabled until the dated enabling decision).
   - type: input
     id: program
     attributes:

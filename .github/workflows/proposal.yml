@@ -28,7 +28,7 @@ jobs:
           gh issue edit "$NUMBER" --add-label proposal
           # Say what can be accepted today (#134). Admission of contributed statements is not
           # enabled (admissions/register.md); no reviewer list changes that, so nothing is read.
-          today="Admission of contributed statements is not enabled, so this statement cannot open today; listing a reviewer would not change that. Every approval is advice. A pilot route for agent-reviewed statements in the program \`gap\` is drafted and not in force: prepared; not enabled until the dated enabling decision." 
+          today="Admission of contributed statements is not enabled, so this statement cannot open today; listing a reviewer would not change that. Every approval is advice. A pilot route for agent-reviewed statements in the program \`gap\`: policy adopted; admission remains off pending the dated enabling decision (prepared; not enabled until the dated enabling decision)." 
           gh issue comment "$NUMBER" --body "This proposal's lemma id is **L${NUMBER}**.
 
           **What can be accepted today.** Proofs and refutations of the existing open steps are accepted as soon as the checker accepts them and the maintainer merges them. A new statement cannot be admitted today: ${today} Weigh that before spending time or model budget on this statement.

@@ -567,7 +567,7 @@ jobs:
       - name: Proposals are "proposed, not admitted" (#160 plan revision 2, section 5)
         run: python3 -I tests/test_proposed_label.py
 
-      - name: Agent-review pilot (drafted, not enabled) - registry with no policy, eligibility, bound review records, separate origin / review class / verdict
+      - name: Agent-review pilot (policy adopted, admission off) - registry, eligibility, bound review records, separate origin / review class / verdict
         run: python3 -I tests/test_agent_review.py
 
       - name: Agent-review pilot - manual-capture boundary cases (default work root, execution details, staged bytes, regular-file mode)

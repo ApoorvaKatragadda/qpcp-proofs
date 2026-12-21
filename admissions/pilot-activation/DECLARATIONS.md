@@ -1,10 +1,10 @@
 # Declarations and registry entries (templates; blanks only)
 
-**Status.** Prepared; not enabled until the dated enabling decision. Every template field below is blank. A declaration is
+**Status.** Prepared; not enabled until the dated enabling decision (policy adopted; admission remains off pending the dated enabling decision). Every template field below is blank. A declaration is
 the declarant's own: each is a post its declarant makes while signed in as themselves, and nobody else writes, completes or
 attests it. The registry (`admissions/agent-review/registry.json`) lists the declarants recorded by a reviewed
-maintainer pull request (section "Declarations posted" below); its `policy` stays null until the amendment is posted and
-recorded.
+maintainer pull request (section "Declarations posted" below); its `policy` is the adopted amendment, comment 7912557648
+on #160.
 
 ## Where and how a declaration is made
 

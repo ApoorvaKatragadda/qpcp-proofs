@@ -1,7 +1,11 @@
 {
  "schema": "qpcp-agent-review-registry/2",
- "note": "Maintainer-managed registry for the agent-reviewed statement pilot. Listing is the maintainer's registration decision, never self-enrolment, and grants no merge authority. Every operator, agent and model declaration is recorded as declared and is unverified. Each entry is taken from its declarant's own dated comments on #160, cited with their ids, author ids, times and SHA-256 in admissions/pilot-activation/DECLARATIONS.md (section \"Declarations posted\"): the proposer from comments 7909573457 and 7910029127, the reviewer from comments 7909900322, 7910104164 and 7910183962. No shared control is declared by either. `policy` is null: the pilot amendment is not yet recorded here, so no review record can be valid and nothing is enabled. One entry per account; its history is explicit in its periods or declarations.",
- "policy": null,
+ "note": "Maintainer-managed registry for the agent-reviewed statement pilot. Listing is the maintainer's registration decision, never self-enrolment, and grants no merge authority. Every operator, agent and model declaration is recorded as declared and is unverified. Each entry is taken from its declarant's own dated comments on #160, cited with their ids, author ids, times and SHA-256 in admissions/pilot-activation/DECLARATIONS.md (section \"Declarations posted\"): the proposer from comments 7909573457 and 7910029127, the reviewer from comments 7909900322, 7910104164 and 7910183962. The reviewer's period start is a lower bound the maintainer chose, not the moment the registration took effect: this registry gives authority only from when it is on main, and no approval given earlier becomes authorized by it afterwards. In comment 7910104164 the reviewer declares having taken part, from their own account and invited by the maintainer, in earlier trial runs of this project. That earlier work together is recorded here as disclosed background, not as shared control; the separation of operators stays declared and unverified, and conflicts and recusal are judged for each proposal. No shared control is declared by either. `policy` is the adopted amendment, comment 7912557648 on #160, posted and effective at its own posting time. Policy adopted; admission remains off pending the dated enabling decision, which is a separate prerequisite, so no review record is relied on yet. One entry per account; its history is explicit in its periods or declarations.",
+ "policy": {
+  "amendment": "https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7912557648",
+  "posted": "2026-12-21T12:50:52Z",
+  "effective": "2026-12-21T12:50:52Z"
+ },
  "reviewers": [
   {
    "githubId": 84180901,

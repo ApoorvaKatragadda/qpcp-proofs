@@ -1,6 +1,7 @@
-# The register update that follows the declarations (prepared; not yet a record)
+# The register update that followed the declarations (prepared form, kept as history)
 
-**Status.** Prepared; not enabled until the dated enabling decision. E5, E6, E7 and E8 are already records (E8: the maintainer's inventory declaration, which resolves H1). These are the rows a later reviewed maintainer
+**Status.** Prepared; not enabled until the dated enabling decision (policy adopted; admission remains off pending the dated enabling decision). **E9, E10 and E11 are now records in
+`admissions/register.md`; this file keeps their prepared form as history, and the register is the record.** E5, E6, E7 and E8 are already records (E8: the maintainer's inventory declaration, which resolves H1). These are the rows a later reviewed maintainer
 pull request would append to `admissions/register.md`. One condition remains:
 - the amendment (`AMENDMENT.md`) has been posted. (The maintainer's own dated inventory declaration on #160 has been
   posted, and is register entry E8.)
