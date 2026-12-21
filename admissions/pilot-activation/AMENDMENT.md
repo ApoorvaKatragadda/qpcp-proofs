@@ -341,10 +341,9 @@ captured by hand. Prepared; not enabled until the dated enabling decision.
 - **An approval is not the decision.** A reviewer's P3 approval is advice to the admitter. It is never by itself the
   replacement admitter's decision, even when the same account gives both: then two separate posts are needed, the
   review and the decision record.
-- **Proposed replacement admitter.** The maintainer proposes the GitHub account `ApoorvaKatragadda` (numeric id
-  84180901). This is a proposal only. It takes effect only with both of:
-  - (a) the account holder's own dated agreement, posted from that account: «BLANK: link and date of the account
-    holder's own post»;
+- **Replacement admitter.** «BLANK: the replacement admitter is to be named from that person's own dated declaration on #160; none is named in this draft». A replacement admitter takes effect only with both of:
+  - (a) that person's own dated agreement, posted from their own account: «BLANK: link and date of that person's
+    own post»;
   - (b) a dated authorization in this amendment as adopted: «BLANK: the maintainer's dated authorization, written
     into the posted text».
 - **Until both exist,** no replacement admitter is named, and a maintainer-origin attempt stays held (§6.7: with no

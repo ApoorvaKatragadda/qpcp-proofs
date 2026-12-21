@@ -48,8 +48,8 @@ Every «BLANK» comes from that real state.
 > **Who does what.** I, «BLANK: the maintainer's account», capture the evidence by `CAPTURE.md` and make the final
 > reread. For an attempt in which I have no material interest, I decide, and I merge by hand. For a
 > maintainer-origin attempt, or any other attempt in which I have a material interest, I am recused (§6.7, P13):
-> the decision is the replacement admitter's, «BLANK: the replacement admitter named and authorized in the adopted
-> amendment (proposed: `ApoorvaKatragadda`, id 84180901), with the account holder's own dated agreement linked»,
+> the decision is the replacement admitter's, «BLANK: the replacement admitter is to be named from that person's own dated declaration on #160; none is named in this draft; once named, the
+> replacement admitter authorized in the adopted amendment, with that person's own dated agreement linked»,
 > posted from their own account, and my merge only publishes it. With no such admitter, the attempt stays held.
 >
 > No bot, label or bare approval admits a statement. Only the prescribed hand merge of exactly the head named in
