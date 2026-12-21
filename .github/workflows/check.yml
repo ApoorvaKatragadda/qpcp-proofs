@@ -541,7 +541,7 @@ jobs:
         run: scripts/install_sandbox.sh
 
       # Before any step writes into the checkout: the capture's trusted base is this clean checkout's own commit.
-      # Read-only towards GitHub (no token, no ref written, nothing posted); synthetic fixtures; the registry stays empty.
+      # Read-only towards GitHub (no token, no ref written, nothing posted); synthetic fixtures; the production registry is untouched.
       - name: Agent-review pilot - manual capture end to end on Linux (one-file child of this commit, the runner, the real sandboxed verifier, the assessor; synthetic policy and reviewer)
         if: matrix.tree == 'as-is'
         run: python3 -I tests/capture_linux_e2e.py
@@ -567,7 +567,7 @@ jobs:
       - name: Proposals are "proposed, not admitted" (#160 plan revision 2, section 5)
         run: python3 -I tests/test_proposed_label.py
 
-      - name: Agent-review pilot (drafted, not enabled) - empty registry, eligibility, bound review records, separate origin / review class / verdict
+      - name: Agent-review pilot (policy adopted, admission off) - registry, eligibility, bound review records, separate origin / review class / verdict
         run: python3 -I tests/test_agent_review.py
 
       - name: Agent-review pilot - manual-capture boundary cases (default work root, execution details, staged bytes, regular-file mode)

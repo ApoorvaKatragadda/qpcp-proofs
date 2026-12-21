@@ -1,4 +1,9 @@
-# Draft: the pilot amendment, revised for activation
+# Draft: the pilot amendment, revised for activation (kept as history)
+
+**Adopted text.** The amendment was adopted as posted: [comment 7912557648 on #160](https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7912557648), created 2026-12-21T12:50:52Z, text
+SHA-256 `fda9ea8f4bef043e2e8f7a4dc3d7d50770065f244008457c7e17e93162e72413` (register E9). That comment is the record. The
+posted text adopts all seven P1 replacements, names the replacement admitter in P13 and corrects P9 item 4; this
+draft below is unchanged. Pilot status: policy adopted; admission remains off pending the dated enabling decision.
 
 **Status.** Prepared; not enabled until the dated enabling decision. This is the text the maintainer would post on
 #160, from the maintainer's own account. Nothing in it is in force until it is posted, and posting it enables

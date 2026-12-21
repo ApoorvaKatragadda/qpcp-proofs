@@ -17,7 +17,7 @@ macOS. It is read-only towards GitHub: it uses no token, writes no ref, posts no
   4. A record is built from the capture with clearly synthetic policy, registry, reviewer and approval fixtures
      (example accounts 90000xx, the example.invalid amendment, the test suite's own fixture registry), and the
      assessor must find it valid. The registry fixture is served at a synthetic commit id: nothing is written to the
-     repository's refs and the production registry is untouched (empty, policy null).
+     repository's refs and the production registry is neither read for the decision nor changed.
   5. Negative cases on the same capture: a tampered retained output, a changed step command, a symbolic-link child
      and a work root under /tmp are each refused or found invalid.
 

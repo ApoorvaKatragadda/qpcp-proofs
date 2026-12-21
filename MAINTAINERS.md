@@ -267,8 +267,8 @@ program `gap`: one eligible approval from a reviewer in
 `admissions/agent-review/registry.json`, bound to a review record checked by
 `scripts/agent_review.py` against the evidence you capture by `CAPTURE.md`,
 with a kernel-checked feasibility witness from `scripts/sandbox_verify.py
-witness`, and your hand merge) is drafted and not in force; the registry is
-empty and records no effective policy. A decision rests on that captured
+witness`, and your hand merge): policy adopted; admission remains off pending the dated enabling decision. The registry
+lists the declared reviewer and proposer and binds the adopted amendment (comment 7912557648 on #160). A decision rests on that captured
 evidence and your recorded final reread, not on a continuous check of GitHub;
 maintainer-origin proposals stay held unless the record binds a manual capture
 (`scripts/maintainer_capture.py`, `CAPTURE.md`). The activation package

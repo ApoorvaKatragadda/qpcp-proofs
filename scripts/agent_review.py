@@ -9,8 +9,8 @@
         statement file as it is now. Prints the review state and every problem; exit 0 only for `valid`.
 
 NOTHING HERE ENABLES ANYTHING. Admission of contributed statements stays off until the maintainer posts the
-dated enabling comment the #160 amendment requires (its section 10) and the pilot amendment, drafted for
-18 December 2026, is posted and recorded in the registry's `policy` (shipped null: no record can be valid).
+dated enabling comment the #160 amendment requires (its section 10). The pilot amendment is adopted (comment
+7912557648 on #160) and recorded in the registry's `policy`; with no `policy` no record can be valid.
 This module only reads files and Git: it calls no API, holds no credential and never merges.
 
 A SCHEMA-VALID RECORD IS NOT A SUPPORTED DECISION. `record_problems` checks shape only. `assess` checks that
@@ -749,7 +749,7 @@ def _assess(sid, rec, reg, actual, ev, git, now, disputed):
         return "invalid", ["the record is for another statement"]
     pol = reg["policy"]
     if pol is None:
-        return "held", ["no effective pilot policy is recorded in the registry (the amendment is not posted)"]
+        return "held", ["no effective pilot policy is recorded in the registry"]
     ta, tr, td = instant(rec["review"]["submitted"]), instant(rec["reread"]["at"]), instant(rec["decided"])
     out = []
     if rec["policyVersion"] != pol["amendment"]:

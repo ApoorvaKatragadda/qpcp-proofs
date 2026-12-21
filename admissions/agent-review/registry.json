@@ -1,8 +1,40 @@
 {
  "schema": "qpcp-agent-review-registry/2",
- "note": "Maintainer-managed registry for the agent-reviewed statement pilot (draft amendment of 18 December 2026; not in force). Listing is the maintainer's registration decision, never self-enrolment, and grants no merge authority. Every operator, agent and model declaration is recorded as declared and is unverified. Empty: no reviewer is listed and no proposer has declared. `policy` is null: the pilot amendment is not posted, so no review record can be valid. One entry per account; its history is explicit in its periods or declarations.",
- "policy": null,
- "reviewers": [],
- "proposers": [],
+ "note": "Maintainer-managed registry for the agent-reviewed statement pilot. Listing is the maintainer's registration decision, never self-enrolment, and grants no merge authority. Every operator, agent and model declaration is recorded as declared and is unverified. Each entry is taken from its declarant's own dated comments on #160, cited with their ids, author ids, times and SHA-256 in admissions/pilot-activation/DECLARATIONS.md (section \"Declarations posted\"): the proposer from comments 7909573457 and 7910029127, the reviewer from comments 7909900322, 7910104164 and 7910183962. The reviewer's period start is a lower bound the maintainer chose, not the moment the registration took effect: this registry gives authority only from when it is on main, and no approval given earlier becomes authorized by it afterwards. In comment 7910104164 the reviewer declares having taken part, from their own account and invited by the maintainer, in earlier trial runs of this project. That earlier work together is recorded here as disclosed background, not as shared control; the separation of operators stays declared and unverified, and conflicts and recusal are judged for each proposal. No shared control is declared by either. `policy` is the adopted amendment, comment 7912557648 on #160, posted and effective at its own posting time. Policy adopted; admission remains off pending the dated enabling decision, which is a separate prerequisite, so no review record is relied on yet. One entry per account; its history is explicit in its periods or declarations.",
+ "policy": {
+  "amendment": "https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7912557648",
+  "posted": "2026-12-21T12:50:52Z",
+  "effective": "2026-12-21T12:50:52Z"
+ },
+ "reviewers": [
+  {
+   "githubId": 84180901,
+   "login": "ApoorvaKatragadda",
+   "periods": [
+    {
+     "operator": "ApoorvaKatragadda",
+     "agent": "Astra",
+     "model": "Astra 6.0 from OpenAI",
+     "maintainerOperated": false,
+     "effective": "2026-12-21T11:36:37Z",
+     "revoked": null
+    }
+   ]
+  }
+ ],
+ "proposers": [
+  {
+   "githubId": 40625465,
+   "login": "nareshgoud274",
+   "declarations": [
+    {
+     "operator": "nareshgoud274",
+     "maintainerOperated": true,
+     "declared": "2026-12-21T10:48:15Z",
+     "superseded": null
+    }
+   ]
+  }
+ ],
  "sharedControl": []
 }

@@ -1,9 +1,10 @@
 # Declarations and registry entries (templates; blanks only)
 
-**Status.** Prepared; not enabled until the dated enabling decision. Every field below is blank. A declaration is
+**Status.** Prepared; not enabled until the dated enabling decision (policy adopted; admission remains off pending the dated enabling decision). Every template field below is blank. A declaration is
 the declarant's own: each is a post its declarant makes while signed in as themselves, and nobody else writes, completes or
-attests it. The registry (`admissions/agent-review/registry.json`) stays empty, with `policy` null, until a reviewed
-maintainer pull request records the declarations and the posted amendment.
+attests it. The registry (`admissions/agent-review/registry.json`) lists the declarants recorded by a reviewed
+maintainer pull request (section "Declarations posted" below); its `policy` is the adopted amendment, comment 7912557648
+on #160.
 
 ## Where and how a declaration is made
 
@@ -91,3 +92,17 @@ declarant's own post or from the maintainer's own registration decision; none is
 ```
 
 The registry's `note` keeps saying that every declaration is unverified. Registration grants no merge authority.
+
+## Declarations posted
+
+The registry entries are taken from these comments on #160, each posted by its declarant from their own account and
+captured read-only, unedited (`updated_at` equal to `created_at`). The text of each comment is the record; every
+statement in it is declared and unverified.
+
+| Declarant | Comment | What it gives | Author id | Created = updated (UTC) | Text SHA-256 |
+|---|---|---|---|---|---|
+| proposer | [7909573457](https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7909573457) | the declaration | 40625465 | 2026-12-21T10:48:15Z | `db462b0694312e2a81d8ab63fd251e3666baf6c2e592ff98685a4d50267e4e19` |
+| proposer | [7910029127](https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7910029127) | follow-up: declaration and effective time in UTC | 40625465 | 2026-12-21T11:07:30Z | `900564636a26e1709930ba32696e560e5b6785de225afa112ec5bca712d1b6b2` |
+| reviewer | [7909900322](https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7909900322) | the declaration | 84180901 | 2026-12-21T11:02:10Z | `7280a2cbf4372652026dd502850b5c0289085d433a17e7c583f346b9ed6b7c96` |
+| reviewer | [7910104164](https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7910104164) | follow-up: id, model label and version, control, shared control, times, acknowledgement, understanding, P13 terms considered | 84180901 | 2026-12-21T11:10:31Z | `cc47170d8bf068e4b6f8ef1678db4cc49505af405ca00a3c1a95c5d16aa5c681` |
+| reviewer | [7910183962](https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7910183962) | follow-up: the scope of the replacement-admitter "Yes" | 84180901 | 2026-12-21T11:13:45Z | `65c531cecbe3f357b5977dc232773bb291b6def257f935dc0c1f64cb2527e544` |

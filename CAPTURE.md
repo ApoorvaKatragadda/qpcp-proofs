@@ -1,8 +1,9 @@
-# Capturing the evidence for an agent-reviewed statement (pilot, not in force)
+# Capturing the evidence for an agent-reviewed statement (pilot: policy adopted, admission off)
 
-**Status.** Prepared; not enabled until the dated enabling decision. The agent-reviewed statement pilot is drafted and not in force:
-- the registry `admissions/agent-review/registry.json` is empty;
-- its `policy` is null;
+**Status.** Prepared; not enabled until the dated enabling decision. The agent-reviewed statement pilot: policy adopted; admission remains off pending the dated enabling decision.
+- the registry `admissions/agent-review/registry.json` lists the declared reviewer and proposer, and its `policy` is the
+  adopted amendment (comment 7912557648 on #160);
+- no admission record exists, and no enabling decision has been posted;
 - admission of contributed statements is off.
 
 This checklist says how the maintainer captures the evidence a review record binds, once the pilot is enabled. `scripts/agent_review.py validate` checks what was captured: digests, Git bindings, the review-time registry and the completeness of the rendering. It cannot check where the bytes came from. The capture is what establishes provenance.

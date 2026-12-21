@@ -75,11 +75,11 @@ not vacuous, not a duplicate, and serves its program. Approve only what you
 have checked. Do not review your own proposals from another account.
 
 Every honest review is welcome, and every approval is advice: none opens a
-statement. A pilot route is drafted and not in force: in the program `gap`, one
+statement. A pilot route has its policy adopted (comment 7912557648 on #160): in the program `gap`, one
 eligible agent approval, from a reviewer in the maintainer's registry
-(`admissions/agent-review/registry.json`, empty) and bound to a review record,
-could support the maintainer's hand admission. Until it is posted and admission
-is enabled, `reviewers.json` is legacy and opens nothing. The pilot's
+(`admissions/agent-review/registry.json`) and bound to a review record, could support
+the maintainer's hand admission. Pilot status: policy adopted; admission remains off pending the dated enabling decision. Until admission is enabled,
+`reviewers.json` is legacy and opens nothing. The pilot's
 activation package is prepared; not enabled until the dated enabling decision
 (`admissions/pilot-activation/`).
 

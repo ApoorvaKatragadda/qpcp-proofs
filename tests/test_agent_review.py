@@ -7,7 +7,8 @@ Table-driven, standard library only, no network. Fixture accounts, operators, co
 invented (ids 9000001...); none is a real account. A fake Git and captured-evidence files make one coherent
 fixture world in which the good record is `valid`; every case changes one thing.
 
-  1. Main: the registry is valid, EMPTY, says declarations are unverified, and has no effective policy (so no
+  1. Main: the registry is valid, lists declared accounts only, says declarations are unverified, and binds exactly the posted
+     amendment as its policy, while admission stays off (no admission record, no enabling decision; so no
      record could be valid); no review record or evidence exists; `validate` on main reports `missing`.
   2. Registry (chronology, robustness): one entry per account, whatever the order; explicit non-overlapping periods, in any
      order; a malformed or impossible instant is a validation error, never an exception.
@@ -216,8 +217,19 @@ GOOD, EV, ACT = world()
 # 1. main ---------------------------------------------------------------------------------------
 main_reg = json.loads((ROOT / ar.REGISTRY).read_text())
 check("1. the registry on main is valid", not ar.registry_problems(main_reg), ar.registry_problems(main_reg))
-check("1. it is shipped empty, with no effective policy",
-      main_reg["reviewers"] == [] and main_reg["proposers"] == [] and main_reg["sharedControl"] == [] and main_reg["policy"] is None)
+# This deployment phase: the adopted amendment (comment 7912557648 on #160) is bound as the policy, posted and
+# effective at its own creation time; admission remains off pending the dated enabling decision.
+POSTED_POLICY = {"amendment": "https://github.com/qpcpconjecture/qpcp-proofs/issues/160#issuecomment-7912557648",
+                 "posted": "2026-12-21T12:50:52Z", "effective": "2026-12-21T12:50:52Z"}
+check("1. its policy is exactly the posted amendment (URL, posted and effective instants)", main_reg["policy"] == POSTED_POLICY,
+      main_reg["policy"])
+check("1. no shared control is recorded (the declared state), and every listed account is distinct",
+      main_reg["sharedControl"] == []
+      and len({e["githubId"] for e in main_reg["reviewers"] + main_reg["proposers"]})
+      == len(main_reg["reviewers"]) + len(main_reg["proposers"]))
+check("1. a listed reviewer is not maintainer-operated, and a listed proposer's declaration is open",
+      all(not p_["maintainerOperated"] for r_ in main_reg["reviewers"] for p_ in r_["periods"])
+      and all(e["declarations"][-1]["superseded"] is None for e in main_reg["proposers"]))
 check("1. it labels declarations unverified", "unverified" in main_reg["note"])
 check("1. no review record, evidence or history exists on main",
       sorted(p.name for p in (ROOT / ar.RECORD_DIR).iterdir()) == ["registry.json"])
@@ -228,7 +240,8 @@ check("1. the fixture registry is valid", not ar.registry_problems(REG), ar.regi
 st, pb = assess(GOOD, EV, ACT)
 check("1. the fixture world: the good record is valid", st == "valid", (st, pb))
 st, pb = assess(GOOD, EV, ACT, reg=dict(REG, policy=None))
-check("1. with no effective policy (as on main), the same record is held", st == "held" and "policy" in pb[0], (st, pb))
+check("1. with no effective policy (the registry before the amendment was bound), the same record is held",
+      st == "held" and "policy" in pb[0], (st, pb))
 
 # 2. registry -----------------------------------------------------------------------------------
 dup = copy.deepcopy(REG)
@@ -674,11 +687,13 @@ st, pb = assess(r, dict(EV, **{"substantive.json": other}), ACT)
 check("10. substantive case probe: a receipt naming another statement never gives a stronger label", st != "valid", (st, pb))
 check("10. substantive case: assessed, unknown and not-applicable remain", set(ar.SUBSTANTIVE) == {"assessed", "unknown", "not-applicable"})
 
-main_bytes = (ROOT / ar.REGISTRY).read_bytes()
+# The no-policy registry as a historical (review-time) registry: an explicit fixture, the bound main registry with its
+# policy removed, as it stood before the amendment was bound. It never authorizes an approval, whatever the current one says.
+main_bytes = json.dumps(dict(main_reg, policy=None)).encode()
 EMPTY_COMMIT = "f3" * 20
 r = mutate(mutate(GOOD, ("registryVersion",), ar.blob_id(main_bytes)), ("registryCommit",), EMPTY_COMMIT)
 st, pb = assess(r, EV, ACT, git=FakeGit({EMPTY_COMMIT: main_bytes}))
-check("10. review-time registry probe: a review-time registry with no policy and no reviewers cannot authorize the approval, "
+check("10. review-time registry probe: a review-time registry with no policy cannot authorize the approval, "
       "whatever the current registry says", st == "invalid" and "no effective policy" in " ".join(pb), (st, pb))
 no_rev = dict(REG, reviewers=[x for x in REG["reviewers"] if x["githubId"] != 9000001])
 nb = json.dumps(no_rev).encode()
@@ -1222,6 +1237,10 @@ for desc, over, retained, want, word in (
 check("11. one real Linux success (runner, capture, assessor) is still owed through CI: CAPTURE.md says so",
       "real Linux" in (ROOT / "CAPTURE.md").read_text())
 PREPARED = "prepared; not enabled until the dated enabling decision"
+# This deployment phase: the amendment is adopted and bound as the policy; admission stays off.
+ADOPTED = "policy adopted; admission remains off pending the dated enabling decision"
+STALE = ("drafted and not in force", "drafted, not in force", "no policy yet", "registry is empty", "stays null",
+         "is drafted and not", "amendment is not posted")
 for f in ("admissions/register.md", "JOIN.md", "CONTRIBUTING.md", "MAINTAINERS.md", "CAPTURE.md", "docs/how.html",
           ".github/ISSUE_TEMPLATE/propose-lemma.yml", ".github/workflows/proposal.yml",
           "admissions/pilot-activation/AMENDMENT.md", "admissions/pilot-activation/ACCOUNTING.md",
@@ -1229,11 +1248,20 @@ for f in ("admissions/register.md", "JOIN.md", "CONTRIBUTING.md", "MAINTAINERS.m
           "admissions/pilot-activation/ENABLING.md"):
     t = re.sub(r"\s+", " ", (ROOT / f).read_text())
     check(f"11. {f} says the pilot is {PREPARED!r}", PREPARED in t.lower(), f)
+    check(f"11. {f} says {ADOPTED!r}", ADOPTED in t.lower(), f)
+    stale = [w for w in STALE if w in t.lower()]
+    check(f"11. {f} carries no stale phase wording (drafted or not in force, empty registry, no policy yet)", not stale, stale)
 pkg = " ".join((ROOT / "admissions" / "pilot-activation" / n).read_text() for n in ("DECLARATIONS.md", "REGISTER-UPDATE.md"))
 check("11. the declaration and register-update templates leave the declarants' fields blank (no declaration is invented)",
       pkg.count("«BLANK") >= 30 and "declarant's own dated post required" in pkg)
-check("11. the registry is still empty with no policy: the activation package enables nothing",
-      main_reg["reviewers"] == [] and main_reg["proposers"] == [] and main_reg["policy"] is None)
+check("11. policy adopted; admission remains off: the registry binds the posted amendment, no admission record exists",
+      main_reg["policy"] == POSTED_POLICY
+      and sorted(p.name for p in (ROOT / ar.RECORD_DIR).iterdir()) == ["registry.json"])
+reg_text = re.sub(r"\s+", " ", (ROOT / "admissions" / "register.md").read_text())
+check("11. no enabling decision exists: the register says admission is not enabled and none has been posted, "
+      "and the enabling comment is still a draft with blanks",
+      "Admission is not enabled." in reg_text and "None has been posted." in reg_text
+      and "«BLANK" in (ROOT / "admissions" / "pilot-activation" / "ENABLING.md").read_text())
 m_manual = re.search(r'var REVIEW_BASIS_MANUAL = REVIEW_BASIS \+ "([^"]*)";', site_js)
 check("11. the site's manual-capture basis is the feed's, and the class line uses it",
       m_manual is not None and ar.BASIS + m_manual.group(1) == ar.BASIS_MANUAL
