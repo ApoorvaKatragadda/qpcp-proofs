@@ -53,7 +53,7 @@ check("1. Git stores exactly these bytes (index blob == hash-object of the file)
       len(blob) >= 2 and blob[1] == git("hash-object", rel), (blob, git("hash-object", rel)))
 
 decision = (ROOT / "docs" / "volumes-decision.html").read_text()
-download = page[page.index("volumes/quantum_pcp"):page.index('id="volumes-sha256"')]
+download = page[page.index('<p><a href="volumes/quantum_pcp_research_volumes_I_VII'):page.index('id="volumes-sha256"')]  # the I–VII download, below the table
 for desc, needle in (
         ("an unreviewed archival snapshot of internal work", "an unreviewed archival snapshot of internal written work"),
         ("beside the download: unreviewed and unverified", "<b>Unreviewed and unverified.</b>"),

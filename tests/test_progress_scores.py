@@ -22,9 +22,10 @@ and not a progress figure for the project.
      <p>Progress: 10<span title="x > y">/</span>100</p>, cannot hide it (REVIEW322-R2 R1); the raw-source scan and
      the regex no-gap reading are kept as well. This is a check of the tracked source; it does not show that
      arbitrary JavaScript-generated output is free of scores.
-  3a. The draft archive batch page (docs/volumes-batch.html, Volumes XVII–XLIX and a companion note) shows no
-     score at all, in any of the same readings: it is scanned like every other file outside the two permitted
-     sections, and inserting a score into it (literal, entity-encoded, tag-split or in an attribute) must fail.
+  3a. The single table of Volumes I–XLIX (whose XVII–XLIX rows were the draft archive batch page), the
+     Continuation 50 block above it, and the former batch page (docs/volumes-batch.html, now a pointer) show no score
+     at all, in any of the same readings: they lie outside the two permitted sections, and inserting a score into
+     them (literal, entity-encoded, tag-split or in an attribute) must fail.
      The older sections keep their exceptions unchanged.
   4. A feed built offline with the real scripts/build_status.py (stand-in GitHub data, as in
      test_feed_archive_io.py) contains no score, in its JSON text or in its decoded and displayed strings.
@@ -208,12 +209,14 @@ problems = repo_problems(files)
 check("1-2. each score only once, in its own volume section; no score anywhere else", not problems, problems)
 
 page = files["docs/volumes.html"]
-nav = re.search(r'<nav id="volumes-index".*?</nav>', page, re.S).group(0)
+nav = re.search(r'<table id="volumes-table".*?</table>', page, re.S).group(0)  # the single table of Volumes I–XLIX
 first = next(iter(ALLOWED.values()))
 ENCODED, SPLIT = "10&#47;100", "<span>12</span>/100"  # the two reproductions in REVIEW322 R1
 QUOTED_GT = '<p>Progress: 10<span title="x > y">/</span>100</p>'  # the reproduction in REVIEW322-R2 R1
 for label, mutate in (
-        ("the score in the index block", lambda f: {**f, "docs/volumes.html": page.replace(nav, nav.replace("</ul>", f"<li>{first}</li></ul>"), 1)}),
+        ("the score in the volumes table", lambda f: {**f, "docs/volumes.html": page.replace(nav, nav.replace("</tbody>", f"<tr><td>{first}</td></tr></tbody>"), 1)}),
+        ("the score in the Continuation 50 block", lambda f: {**f, "docs/volumes.html": page.replace(
+            '<li id="continuation-50-ledger">', f'<li>Progress: {first}</li><li id="continuation-50-ledger">', 1)}),
         ("the score in the Volume XIII section", lambda f: {**f, "docs/volumes.html": page.replace(
             '<li id="volume-xiii-ledger">', f'<li>Current progress: {first}</li><li id="volume-xiii-ledger">', 1)}),
         ("the score twice in its own section", lambda f: {**f, "docs/volumes.html": page.replace(
@@ -233,8 +236,8 @@ check("3. the source scan alone misses both reproductions (the displayed-text ch
 for form in (ENCODED, SPLIT, "10&#x2F;100", "1<em>2</em>&sol;100", "12/1<ins>0</ins>0", "**12**/100",
              "10\u200b/100", '<img src="x.png" alt="10&#47;100">', '10<span title="x > y">/</span>100'):
     for label, mutate in (
-            ("the volumes index block", lambda f: {**f, "docs/volumes.html": page.replace(
-                nav, nav.replace("</ul>", f"<li>Progress: {form}</li></ul>"), 1)}),
+            ("the volumes table", lambda f: {**f, "docs/volumes.html": page.replace(
+                nav, nav.replace("</tbody>", f"<tr><td>Progress: {form}</td></tr></tbody>"), 1)}),
             ("the Volume XIII section", lambda f: {**f, "docs/volumes.html": page.replace(
                 '<li id="volume-xiii-ledger">', f'<li>Progress: {form}</li><li id="volume-xiii-ledger">', 1)}),
             ("the Volume XVI section, as a second score", lambda f: {**f, "docs/volumes.html": page.replace(
@@ -249,8 +252,9 @@ batch = files.get("docs/volumes-batch.html", "")
 for form in (first, ENCODED, SPLIT, "12/1<ins>0</ins>0", '<img src="x.png" alt="10&#47;100">', QUOTED_GT):
     m = {**files, "docs/volumes-batch.html": batch.replace("</main>", f"<p>Progress: {form}</p></main>", 1)}
     check(f"negative: {form!r} on the batch page fails", "</main>" in batch and bool(repo_problems(m)), repo_problems(m)[:2])
-m = {**files, "docs/volumes-batch.html": batch.replace("</table>", f"<tr><td>Progress: {first}</td></tr></table>", 1)}
-check("negative: a score in a batch table row fails", "</table>" in batch and bool(repo_problems(m)), repo_problems(m)[:2])
+row17 = re.search(r'<tr id="batch-17".*?</tr>', page, re.S).group(0)
+m = {**files, "docs/volumes.html": page.replace(row17, row17.replace("</td>\n      </tr>", f" Progress: {first}</td>\n      </tr>"), 1)}
+check("negative: a score in a batch row of the volumes table fails", m != files and bool(repo_problems(m)), repo_problems(m)[:2])
 
 # REVIEW322-R2 R1: a quoted ">" inside an attribute must not end the tag for the readings. The exact fragment,
 # inserted where the reviewer's probe put it: before the homepage's </main>, and as a second score inside the

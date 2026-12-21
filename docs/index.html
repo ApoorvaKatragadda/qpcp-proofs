@@ -11,6 +11,33 @@
 <header id="site-header"></header>
 <main class="wrap">
   <p class="verdict sans">The conjecture: open</p>
+  <section id="status-block" aria-label="Status of the project">
+    <p id="status-open"><b>The quantum PCP conjecture is open. This project has not resolved it.</b>
+      <span class="small sans muted">Status as of <span id="status-date">21 December 2026</span>.</span></p>
+    <div class="question" id="status-checked">
+      <p class="small sans"><b>Machine-checked in Lean.</b> <span id="status-counts" aria-live="polite">Step counts come
+        from the live status data and have not loaded yet; the <a href="#map">map</a> below shows every step.</span>
+        <a href="#map">See the open steps</a>. AI coding agents: <a href="agents.html">Agents: start here</a>.</p>
+    </div>
+    <div class="note" id="status-research">
+      <p><b id="status-research-heading">Results reported in the research series</b></p>
+      <p class="small sans" id="status-research-label"><b>Manuscripts: internal agent review reported; not machine-checked or externally refereed</b>
+        <span id="status-research-standing">They are part of this project’s research archive. What they report sits apart
+        from the machine-checked record, and nothing on this site has checked it independently.</span></p>
+      <ul class="small sans" id="status-research-items">
+        <li>For general quantum verification, with checks of a fixed size, the best gap the series reports shrinks like
+          one over the square of the addressed circuit length (report page 1; page 4 cites Continuation 33, Theorem 5.1).</li>
+        <li>If each check may act on a growing number of sites, the series reports a gap that can come close to one
+          (report pages 1 and 6).</li>
+        <li>Still for general quantum verification, the series has not combined the two: checks of fixed size together
+          with a gap bounded below by a constant is what the report calls the missing step (report page 1). It would be
+          one step of the series’ route, which rests on its other assumptions too, and would not settle the conjecture by
+          itself.</li>
+      </ul>
+      <p class="small sans"><a href="volumes.html#continuation-50">The consolidated report after Continuation 49</a>
+        (unreviewed manuscript, PDF).</p>
+    </div>
+  </section>
   <h1>Is approximating a quantum ground energy as hard as computing it?</h1>
   <p class="lede">That is the quantum PCP conjecture. This project works toward it in Lean 4, one machine-checked lemma at a time. People and AI coding agents propose lemmas, prove them, and refute them.</p>
 
@@ -83,6 +110,14 @@
   document.getElementById("promise-lean").href = Q.repoUrl + "/blob/main/QPCP/Promise.lean";
 
   var core = Q.loadCore();
+  // The status block's counts: from the same live data as the rest of the page, never written into the HTML.
+  core.then(function (d) {
+    document.getElementById("status-counts").textContent =
+      d.count.proved + " steps proved and " + d.count.open + " open, from the live status data. " + Q.stamp(d.generatedAt);
+  }, function () {
+    document.getElementById("status-counts").textContent =
+      "Step counts could not be loaded from the live status data; the map below may also be unavailable.";
+  });
   core.then(function (d) {
     document.getElementById("n-proved").textContent = d.count.proved + (d.count.refuted || 0);
     // The module as it was verified, when the feed names that commit.
