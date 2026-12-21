@@ -12,7 +12,8 @@
      holder's own last comment, /renew, /release, one claimed step per account).
   4. The work-note template is present as given, its heading first, and the claims bot itself
      (scripts/triage.py command()) reads no claim command in it.
-  5. The not-open list names the research-task board and statement proposals.
+  5. The not-open list names the research-task board and statement proposals; the board's entry links docs/tasks.html
+     with the label "inactive; assigns no work" beside it, and the board page keeps its own not-open labels.
   6. The status line; availability only as observed, from the status data, and unknown when it is.
   7. No forbidden phrase: no fleet size, no merging without a person, no completion promise, no claim
      of specialist or peer review, no score.
@@ -154,6 +155,16 @@ def content_problems(page):
     if not nopen or "research-task board" not in nopen.group(1) or "Statement proposals" not in nopen.group(1) \
             or "not yet enabled" not in nopen.group(1):
         out.append("the not-open list is missing the research-task board or statement proposals")
+    board = re.search(r'<li id="not-open-board">(.*?)</li>', page, re.S)
+    link = re.search(r'<a href="tasks\.html" id="task-board-link">([^<]*)</a>', board.group(1)) if board else None
+    if not link or link.group(1) != "the research-task board (inactive; assigns no work)" \
+            or "<b>The research-task board.</b>" not in board.group(1) \
+            or "It is not open, and it assigns no work." not in text(board.group(1)) \
+            or not all(w in text(board.group(1)) for w in ("no card is activated", "/claim does not apply")):
+        out.append("the task-board link is missing, or its inactive, no-work label is not beside it")
+    board_page = (DOCS / "tasks.html").read_text()
+    if "no card is activated" not in board_page or "/claim</span> does not apply" not in board_page:
+        out.append("the board page no longer carries its own not-open labels")
     if STATUS not in t:
         out.append("the status line is missing")
     script = page[page.find("<script>\n(function"):]
@@ -206,6 +217,9 @@ for label, mutated in (
         ("a heading beginning with /release", page.replace(">" + HEADING, ">/release\n" + HEADING, 1)),
         ("a template field changed", page.replace("What I tried:", "What I did:", 1)),
         ("the board missing from the not-open list", page.replace("The research-task board.", "The board.", 1)),
+        ("the task-board link dropped", page.replace(' id="task-board-link"', "", 1)),
+        ("the task-board link's label weakened", page.replace("(inactive; assigns no work)</a>", "</a>", 1)),
+        ("the task board said to be open", page.replace("It is not open, and it assigns no work. Its page", "It is open. Its page", 1)),
         ("proposals missing from the not-open list", page.replace("<b>Statement proposals.</b>", "<b>Other.</b>", 1)),
         ("the status line weakened", page.replace("Nobody claims that a specialist", "A specialist", 1)),
         ("the observed wording dropped", page.replace('"Available as observed at " + r.at + "; confirm on the issue."', '"Open right now."', 1)),
